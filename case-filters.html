@@ -179,6 +179,10 @@
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
+  .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
+  .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
+  .flow.four figcaption{align-self:stretch;}
+  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .learned{padding:32px; border-radius:18px; background:var(--butter); color:var(--ink);}
   .body-section .learned ul{color:var(--ink);}
@@ -460,7 +464,7 @@
     <div class="card">
       <div class="k">Insight 01</div>
       <h3>63% gave up looking for an appointment</h3>
-      <p>The figure climbs to 71% among executives and 75% among 25–34-year-olds. Finding a slot isn't enough: it has to fit their schedule.</p>
+      <p>The figure climbs to 71% among executives and 75% among 25-34&nbsp;yo. Finding a slot isn't enough, it has to fit their schedule.</p>
       <p class="table-note">France Healthcare Access Map 2026</p>
     </div>
     <div class="card">
@@ -470,7 +474,25 @@
       <p class="table-note">Smoke test 2022, France &amp; Germany</p>
     </div>
   </div>
-  <div class="placeholder" style="margin-bottom:56px;">Screen to add: advanced availabilities</div>
+  <p style="margin-top:32px;">I explored three ways to add precise dates. Only the entry point changes: each one opens the same calendar.</p>
+  <div class="flow four" style="margin-bottom:56px;" tabindex="0" role="group" aria-label="Three directions for advanced availabilities">
+    <figure>
+      <figcaption><span class="label after">A. A link</span>“See the calendar” sits below the date options.</figcaption>
+      <a class="screen" href="assets/filters/dates-link.png"><img src="assets/filters/dates-link.png" width="375" height="789" loading="lazy" alt="Availability panel: four date options, then a “Voir le calendrier” link marked as new, and four times of day"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">B. One more option</span>“Specific date(s)” joins the list as a fifth choice.</figcaption>
+      <a class="screen" href="assets/filters/dates-option.png"><img src="assets/filters/dates-option.png" width="375" height="948" loading="lazy" alt="Availability panel: “Date(s) spécifique(s)” is a fifth radio button in the list, marked as new, followed by four times of day"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">C. A row</span>Same pattern as the fee sector, with a count of the dates selected.</figcaption>
+      <a class="screen" href="assets/filters/dates-row.png"><img src="assets/filters/dates-row.png" width="375" height="751" loading="lazy" alt="Availability panel: below the date options, a row reads “0 date sélectionnée” with a “Voir le calendrier” link"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Same calendar</span>A precise day, before a date or after it.</figcaption>
+      <a class="screen" href="assets/filters/dates-calendar.png"><img src="assets/filters/dates-calendar.png" width="375" height="812" loading="lazy" alt="Calendar for December 2026 and January 2027, with three tabs: precise day, before, after"></a>
+    </figure>
+  </div>
 </section>
 
 <section class="wrap cta-row">

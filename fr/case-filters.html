@@ -179,6 +179,10 @@
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
+  .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
+  .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
+  .flow.four figcaption{align-self:stretch;}
+  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .learned{padding:32px; border-radius:18px; background:var(--butter); color:var(--ink);}
   .body-section .learned ul{color:var(--ink);}
@@ -470,7 +474,25 @@
       <p class="table-note">Smoke test 2022, France &amp; Allemagne</p>
     </div>
   </div>
-  <div class="placeholder" style="margin-bottom:56px;">Écran à ajouter : disponibilités avancées</div>
+  <p style="margin-top:32px;">J’ai exploré trois manières d’ajouter des dates précises. Seul le point d’entrée change : chacune ouvre le même calendrier.</p>
+  <div class="flow four" style="margin-bottom:56px;" tabindex="0" role="group" aria-label="Trois pistes pour les disponibilités avancées">
+    <figure>
+      <figcaption><span class="label after">A. Un lien</span>« Voir le calendrier » se place sous les options de date.</figcaption>
+      <a class="screen" href="../assets/filters/dates-link.png"><img src="../assets/filters/dates-link.png" width="375" height="789" loading="lazy" alt="Panneau Disponibilités : quatre options de date, puis un lien « Voir le calendrier » marqué Nouveau, et quatre moments de la journée"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">B. Une option en plus</span>« Date(s) spécifique(s) » devient le cinquième choix de la liste.</figcaption>
+      <a class="screen" href="../assets/filters/dates-option.png"><img src="../assets/filters/dates-option.png" width="375" height="948" loading="lazy" alt="Panneau Disponibilités : « Date(s) spécifique(s) » est un cinquième bouton radio de la liste, marqué Nouveau, suivi de quatre moments de la journée"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">C. Une ligne</span>Même logique que le secteur, avec le nombre de dates choisies.</figcaption>
+      <a class="screen" href="../assets/filters/dates-row.png"><img src="../assets/filters/dates-row.png" width="375" height="751" loading="lazy" alt="Panneau Disponibilités : sous les options de date, une ligne indique « 0 date sélectionnée » avec un lien « Voir le calendrier »"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Même calendrier</span>Un jour précis, avant ou après une date.</figcaption>
+      <a class="screen" href="../assets/filters/dates-calendar.png"><img src="../assets/filters/dates-calendar.png" width="375" height="812" loading="lazy" alt="Calendrier de décembre 2026 et janvier 2027, avec trois onglets : jour précis, avant le, après le"></a>
+    </figure>
+  </div>
 </section>
 
 <section class="wrap cta-row">
