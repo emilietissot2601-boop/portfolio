@@ -149,6 +149,7 @@
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
   .pair figure{margin:0;}
   .pair .frame{height:100%;}
+  .pair .frame:has(.label){align-content:flex-start; row-gap:0;}
   .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
   .label.before{color:var(--ink-soft);}
   .label.after{color:var(--cobalt);}
@@ -274,17 +275,17 @@
 
 <section class="wrap body-section intro">
   <h2>Our proposal</h2>
-  <p>Each filter gets its own chip above the results. Tapping it opens only that filter, and the chip then shows what's selected.</p>
+  <p>Filters sit above the results as chips, always visible. “Filters” opens them all in one panel; the other chips go straight to a single filter.</p>
 </section>
 <div class="wide">
   <div class="pair">
     <figure>
-      <div class="frame"><span class="label after">1. Choose</span><a href="assets/filters/proposal-panel.png"><img class="phone" src="assets/filters/proposal-panel.png" width="373" height="810" style="height:auto;" alt="Results page with a panel open at the bottom: the availability filter alone, with a specific date selected"></a></div>
-      <figcaption><strong>One chip, one filter</strong>: patients set their availability without leaving the results.</figcaption>
+      <div class="frame"><span class="label after">1. See the filters</span><a href="assets/filters/proposal-srp.png"><img class="phone" src="assets/filters/proposal-srp.png" width="375" height="682" style="height:auto;" alt="French results page with three chips at the top: Filtres, Disponibilités and Secteur"></a></div>
+      <figcaption><strong>Results page</strong>: the most useful filters are one tap away.</figcaption>
     </figure>
     <figure>
-      <div class="frame"><span class="label after">2. See the results</span><a href="assets/filters/proposal-results.png"><img class="phone" src="assets/filters/proposal-results.png" width="373" height="810" style="height:auto;" alt="Results page with a bar of filter chips: the first one, now dark, shows the selected date"></a></div>
-      <figcaption><strong>Always visible</strong>: the active chip turns dark and shows the chosen value.</figcaption>
+      <div class="frame"><span class="label after">2. Choose</span><a href="assets/filters/proposal-filters.png"><img class="phone" src="assets/filters/proposal-filters.png" width="375" height="812" style="height:auto;" alt="French filter panel: availability from today to the next 14 days, fees, accessibility criteria, and a button to show results"></a></div>
+      <figcaption><strong>Filter panel</strong>: every filter in one place, applied with one button.</figcaption>
     </figure>
   </div>
 </div>

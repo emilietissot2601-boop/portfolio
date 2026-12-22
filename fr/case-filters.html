@@ -149,6 +149,7 @@
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
   .pair figure{margin:0;}
   .pair .frame{height:100%;}
+  .pair .frame:has(.label){align-content:flex-start; row-gap:0;}
   .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
   .label.before{color:var(--ink-soft);}
   .label.after{color:var(--cobalt);}
@@ -274,17 +275,17 @@
 
 <section class="wrap body-section intro">
   <h2>Notre proposition</h2>
-  <p>Chaque filtre a son chip au-dessus des résultats. Un tap ouvre uniquement ce filtre, puis le chip affiche ce qui est sélectionné.</p>
+  <p>Les filtres sont des chips placés au-dessus des résultats, toujours visibles. « Filtres » les ouvre tous dans un panneau ; les autres chips mènent directement à un seul filtre.</p>
 </section>
 <div class="wide">
   <div class="pair">
     <figure>
-      <div class="frame"><span class="label after">1. Choisir</span><a href="../assets/filters/proposal-panel.png"><img class="phone" src="../assets/filters/proposal-panel.png" width="373" height="810" style="height:auto;" alt="Page de résultats avec un panneau ouvert en bas : le filtre disponibilités seul, avec une date spécifique sélectionnée"></a></div>
-      <figcaption><strong>Un chip, un filtre</strong> : le patient règle ses disponibilités sans quitter les résultats.</figcaption>
+      <div class="frame"><span class="label after">1. Voir les filtres</span><a href="../assets/filters/proposal-srp.png"><img class="phone" src="../assets/filters/proposal-srp.png" width="375" height="682" style="height:auto;" alt="Page de résultats avec trois chips en haut : Filtres, Disponibilités et Secteur"></a></div>
+      <figcaption><strong>Page de résultats</strong> : les filtres les plus utiles sont à un tap.</figcaption>
     </figure>
     <figure>
-      <div class="frame"><span class="label after">2. Voir les résultats</span><a href="../assets/filters/proposal-results.png"><img class="phone" src="../assets/filters/proposal-results.png" width="373" height="810" style="height:auto;" alt="Page de résultats avec une barre de chips : le premier, devenu foncé, affiche la date choisie"></a></div>
-      <figcaption><strong>Toujours visible</strong> : le chip actif devient foncé et affiche la valeur choisie.</figcaption>
+      <div class="frame"><span class="label after">2. Choisir</span><a href="../assets/filters/proposal-filters.png"><img class="phone" src="../assets/filters/proposal-filters.png" width="375" height="812" style="height:auto;" alt="Panneau de filtres : disponibilités d’aujourd’hui aux 14 prochains jours, tarifs, critères d’accessibilité et bouton pour afficher les résultats"></a></div>
+      <figcaption><strong>Panneau de filtres</strong> : tous les filtres au même endroit, appliqués avec un seul bouton.</figcaption>
     </figure>
   </div>
 </div>
