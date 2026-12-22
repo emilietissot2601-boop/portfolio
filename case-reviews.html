@@ -181,6 +181,38 @@
   .ranks .top .bar{background:var(--accent);}
   .ranks .top .row{font-weight:600;}
   @media (max-width:760px){ .ranks{grid-template-columns:1fr;} .ranks > div{padding-right:0;} }
+  /* Screens */
+  .flow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin-top:32px;}
+  .flow figure{margin:0; display:flex; flex-direction:column;}
+  .flow figcaption{position:relative; flex:1; margin:0; padding-bottom:40px; font-size:0.8rem; line-height:1.45;}
+  .flow figcaption::before{content:""; position:absolute; left:16px; bottom:0; width:1px; height:28px; background:var(--cobalt);}
+  .flow figcaption::after{content:""; position:absolute; left:12px; bottom:-5px; width:9px; height:9px; border-radius:50%; background:var(--cobalt);}
+  .flow .label{text-align:left; margin-bottom:6px;}
+  .flow .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .flow .screen img{display:block; width:100%; height:auto;}
+  @media (max-width:760px){
+    .flow{grid-template-columns:repeat(5,200px); overflow-x:auto; scroll-snap-type:x proximity; margin-right:-20px; padding:0 20px 12px 0;}
+    .flow figure{scroll-snap-align:start;}
+  }
+  .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
+  .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
+  .flow.four figcaption{align-self:stretch;}
+  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} .flow.four.single{grid-template-columns:200px;} }
+  .flow.two{grid-template-columns:1fr 1fr; gap:0 24px;}
+  .flow.two figure{display:grid; grid-template-rows:subgrid; grid-row:span 2;}
+  @media (max-width:760px){ .flow.two{grid-template-columns:1fr; margin-right:0; padding:0; overflow:visible;} .flow.two figure + figure{margin-top:32px;} }
+  /* Image modal */
+  a:has(> img), a.screen{cursor:zoom-in;}
+  .lightbox{position:fixed; inset:0; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:transparent; cursor:zoom-out;}
+  .lightbox[open]{display:grid; place-items:center;}
+  .lightbox::backdrop{background:rgba(22,21,43,0.78);}
+  .lightbox img{display:block; width:auto; height:auto; max-width:min(375px,100%); max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); border-radius:16px; background:#fff; cursor:default;}
+  .lightbox button{position:absolute; top:20px; right:20px; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer;}
+  .lightbox button:focus-visible{outline:3px solid var(--cobalt); outline-offset:3px; box-shadow:0 0 0 3px #fff;}
+  .lightbox.wide-img img{max-width:min(1200px,100%);}
+  @media (max-width:560px){ .lightbox{padding:72px 20px;} .lightbox img{max-height:calc(100vh - 144px); max-height:calc(100dvh - 144px);} .lightbox button{top:14px; right:14px;} }
+  @media (prefers-reduced-motion:no-preference){ .lightbox[open], .lightbox[open]::backdrop{animation:lightbox-in .18s ease-out;} }
+  @keyframes lightbox-in{from{opacity:0;}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -382,17 +414,40 @@
   </div>
   <p style="margin-top:20px;">Sub-ratings bring the nuance Google reviews lacked: a patient can love the practitioner and still find the wait too long. Only the recommendation and the publication consent are required, so the form stays quick.</p>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure><div class="placeholder" style="margin-top:0;">Form: appointment summary and ratings</div></figure>
-    <figure><div class="placeholder" style="margin-top:0;">Form: free text, consent and thank-you page</div></figure>
+<div class="wrap" style="padding-bottom:56px;">
+  <div class="flow four" style="margin-top:0;" tabindex="0" role="group" aria-label="Review form, patient side">
+    <figure>
+      <figcaption><span class="label after">1. Context</span>The form recalls who, when, where and why.</figcaption>
+      <a class="screen" href="assets/reviews/form-summary.png"><img src="assets/reviews/form-summary.png" width="375" height="812" loading="lazy" alt="Review form opening on a summary of the appointment: practitioner, date, address and visit reason, then the first star ratings"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">2. Ratings</span>Five questions, one required. Skipping the others is fine.</figcaption>
+      <a class="screen" href="assets/reviews/form-ratings.png"><img src="assets/reviews/form-ratings.png" width="375" height="812" loading="lazy" alt="Review form: star ratings for recommendation, warmth, clarity, equipment and waiting time"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">3. Comment and consent</span>A reminder keeps medical details out, and consent comes before publication.</figcaption>
+      <a class="screen" href="assets/reviews/form-comment.png"><img src="assets/reviews/form-comment.png" width="375" height="812" loading="lazy" alt="Review form: free-text comment with a reminder about medical details, consent checkbox and Submit button"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">4. Thank you</span>The review helps patients and practitioners alike.</figcaption>
+      <a class="screen" href="assets/reviews/form-thanks.png"><img src="assets/reviews/form-thanks.png" width="375" height="812" loading="lazy" alt="Confirmation page: Thanks for your feedback"></a>
+    </figure>
   </div>
 </div>
 
 <section class="wrap body-section">
   <h2>Bringing practitioners along</h2>
   <p>Admins can switch the review email on or off in their settings, and practitioners are told 15 days before launch. Next, they’ll see their reviews aggregated into scores for each question, so they understand the value instead of switching it off.</p>
-  <div class="placeholder">Screen to add: practitioner settings and “Patient satisfaction” scores</div>
+  <div class="flow two">
+    <figure>
+      <figcaption><span class="label after">Next: before the first review</span>If the request email is off, the page invites practitioners to turn it on.</figcaption>
+      <a class="screen" href="assets/reviews/pro-empty.png"><img src="assets/reviews/pro-empty.png" width="1440" height="900" loading="lazy" alt="Patient satisfaction page without reviews: empty scores and an Ask for feedback button"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Next: with reviews</span>An overall score, one score per question, then each review with its visit reason.</figcaption>
+      <a class="screen" href="assets/reviews/pro-scores.png"><img src="assets/reviews/pro-scores.png" width="1440" height="900" loading="lazy" alt="Patient satisfaction page: 4.7 overall, a score for each question and the list of reviews"></a>
+    </figure>
+  </div>
 </section>
 
 <section class="wrap body-section">
@@ -429,5 +484,31 @@
   <a class="btn-outline" href="case-filters.html">Next project →</a>
 </section>
 
+<dialog class="lightbox" aria-label="Enlarged image">
+  <img alt="">
+  <button type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+</dialog>
+<script>
+  (function(){
+    var box = document.querySelector('.lightbox'), big = box.querySelector('img'), root = document.documentElement;
+    if (!box.showModal) return; // Older browsers keep the plain link
+    document.addEventListener('click', function(e){
+      var link = e.target.closest('a[href]');
+      if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var img = link.querySelector('img');
+      if (!img || !/\.(png|jpe?g|gif|webp)$/i.test(link.getAttribute('href'))) return;
+      e.preventDefault();
+      big.src = img.currentSrc || link.href;
+      big.alt = img.alt;
+      box.classList.toggle('wide-img', img.width > img.height);
+      if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable';
+      root.style.overflow = 'hidden';
+      box.showModal();
+    });
+    // Close on the button or anywhere outside the image; Esc is built in
+    box.addEventListener('click', function(e){ if (e.target !== big) box.close(); });
+    box.addEventListener('close', function(){ root.style.overflow = root.style.scrollbarGutter = ''; big.removeAttribute('src'); });
+  })();
+</script>
 </body>
 </html>
