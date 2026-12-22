@@ -78,14 +78,14 @@
   @media (max-width:640px){ .meta-strip{grid-template-columns:1fr; gap:18px;} }
 
   /* Key figures */
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:40px 0; border-bottom:1px solid var(--line);}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:40px 0; border-bottom:1px solid var(--line);}
   .stat{padding:0 20px; border-left:1px solid var(--line);}
   .stat:first-child{border-left:none; padding-left:0;}
   .stat .n{font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2rem,4vw,2.8rem); line-height:1; color:var(--accent);}
   .stat .l{font-size:0.86rem; color:var(--ink-soft); margin-top:10px; line-height:1.45;}
   @media (max-width:760px){
     .stats{grid-template-columns:1fr 1fr; gap:28px 0;}
-    .stat:nth-child(3){border-left:none; padding-left:0;}
+    .stat:nth-child(3){border-left:none; padding-left:0; grid-column:1 / -1;}
   }
 
   /* Acts */
@@ -109,7 +109,8 @@
   .card h3{font-size:1.12rem; margin:10px 0 8px; font-weight:600;}
   .card p{font-size:0.92rem; line-height:1.6; margin:0;}
   .card .so{margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:0.88rem; color:var(--ink);}
-  @media (max-width:760px){ .cards{grid-template-columns:1fr;} }
+  .cards.four{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:760px){ .cards, .cards.four{grid-template-columns:1fr;} }
 
   .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px;}
   .split .card ul{margin:8px 0 0; padding-left:18px; font-size:0.92rem; color:var(--ink-soft);}
@@ -135,6 +136,11 @@
   figure .frame.plain img{box-shadow:none; border:1px solid var(--line);}
   .phone{width:260px;}
   .phone-sm{width:220px;}
+  .apps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 24px; width:100%;}
+  .apps img{width:100%; height:auto;}
+  .apps a{text-decoration:none;}
+  .apps span{display:block; margin-top:10px; font-size:0.84rem; font-weight:500; text-align:center;}
+  @media (max-width:760px){ .apps{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px;} }
   figcaption{font-size:0.84rem; color:var(--ink-soft); margin-top:12px; max-width:680px;}
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
   .pair figure{margin:0;}
@@ -194,7 +200,6 @@
     <div class="stat"><div class="n">+55%</div><div class="l">filter usage in France (A/B test)</div></div>
     <div class="stat"><div class="n">+44%</div><div class="l">filter usage in Germany (A/B test)</div></div>
     <div class="stat"><div class="n">4.2/5</div><div class="l">average rating in moderated usability tests</div></div>
-    <div class="stat"><div class="n">90%</div><div class="l">of searches have at least one filter available</div></div>
   </div>
 </section>
 
@@ -208,16 +213,12 @@
   <h2>The problem</h2>
   <p>On Doctolib, patients search by specialty and city, then pick a practitioner from a long list. Filters (availability, fees, visit reason, language…) were among the most requested improvements in patient feedback. They existed, but behind a single floating “Filter” button at the bottom of the results.</p>
   <p>Only <strong>10% of mobile searches in France</strong> and <strong>14% in Germany</strong> used a filter when one was available. Before redesigning anything, the team needed to know which filters mattered, for whom, and whether better filters could actually help patients book.</p>
-  <figure>
-    <div class="frame plain"><a href="assets/filters/from-to.png"><img src="assets/filters/from-to.png" alt="From a floating “Filter” button at the bottom of the results to a bar of filter chips above them" style="width:100%;"></a></div>
-    <figcaption>V2: filters become a bar of chips above the results, always visible.</figcaption>
-  </figure>
 </section>
 
 <section class="wrap body-section">
   <h2>What the data told us</h2>
-  <p>We worked with the data team on a deep-dive into one week of mobile searches in France and Germany. Three findings shaped the design.</p>
-  <div class="cards">
+  <p>We worked with the data team on a deep-dive into one week of mobile searches in France and Germany. Four findings shaped the design.</p>
+  <div class="cards four">
     <div class="card">
       <div class="k">Insight 01</div>
       <h3>Usage depends on the specialty</h3>
@@ -236,7 +237,40 @@
       <p>Patients who used filters booked more often. That's a correlation, not proof, but it was enough to make filters a priority on the roadmap.</p>
       <div class="so">→ A/B test to check causality.</div>
     </div>
+    <div class="card">
+      <div class="k">Insight 04</div>
+      <h3>Filters are almost always there</h3>
+      <p>90% of searches have at least one filter available, yet few patients used them. The gap pointed to visibility, not to a lack of filters.</p>
+      <div class="so">→ Keep filters visible above the results.</div>
+    </div>
   </div>
+</section>
+
+<section class="wrap body-section intro">
+  <h2>How other apps show filters</h2>
+  <p>Eight search apps, from healthcare to travel, keep filters at the top of the results. Six of them show individual filters as chips to scroll through; Zocdoc and Booking.com use a single button.</p>
+  <p><strong>→ Follow a pattern patients already know: chips above the results.</strong></p>
+</section>
+<div class="wide" style="padding-bottom:0;">
+  <figure>
+    <div class="frame" style="background:#fff;"><div class="apps">
+      <a href="assets/filters/apps/zocdoc.png"><img src="assets/filters/apps/zocdoc.png" width="358" height="812" loading="lazy" alt="Zocdoc — search results with filters at the top"><span>Zocdoc</span></a>
+      <a href="assets/filters/apps/vinted.png"><img src="assets/filters/apps/vinted.png" width="358" height="812" loading="lazy" alt="Vinted — search results with filters at the top"><span>Vinted</span></a>
+      <a href="assets/filters/apps/uber-eats.png"><img src="assets/filters/apps/uber-eats.png" width="358" height="812" loading="lazy" alt="Uber Eats — search results with filters at the top"><span>Uber Eats</span></a>
+      <a href="assets/filters/apps/turo.png"><img src="assets/filters/apps/turo.png" width="358" height="812" loading="lazy" alt="Turo — search results with filters at the top"><span>Turo</span></a>
+      <a href="assets/filters/apps/booking.png"><img src="assets/filters/apps/booking.png" width="358" height="812" loading="lazy" alt="Booking.com — search results with filters at the top"><span>Booking.com</span></a>
+      <a href="assets/filters/apps/preply.png"><img src="assets/filters/apps/preply.png" width="358" height="812" loading="lazy" alt="Preply — search results with filters at the top"><span>Preply</span></a>
+      <a href="assets/filters/apps/airbnb.png"><img src="assets/filters/apps/airbnb.png" width="358" height="812" loading="lazy" alt="Airbnb — search results with filters at the top"><span>Airbnb</span></a>
+      <a href="assets/filters/apps/google-maps.png"><img src="assets/filters/apps/google-maps.png" width="358" height="812" loading="lazy" alt="Google Maps — search results with filters at the top"><span>Google Maps</span></a>
+    </div></div>
+    <figcaption>Results pages with filters at the top. Source: Mobbin.</figcaption>
+  </figure>
+</div>
+<section class="wrap body-section" style="padding-top:24px;">
+  <figure>
+    <div class="frame plain"><a href="assets/filters/from-to.png"><img src="assets/filters/from-to.png" alt="From a floating “Filter” button at the bottom of the results to a bar of filter chips above them" style="width:100%;"></a></div>
+    <figcaption>V2: filters become a bar of chips above the results, always visible.</figcaption>
+  </figure>
 </section>
 
 <section class="wrap body-section">
@@ -279,7 +313,6 @@
       <tbody>
         <tr><td>Any filter</td><td class="up">+55%</td><td class="up">+44%</td></tr>
         <tr><td>Availability</td><td class="up">+47%</td><td class="up">+54%</td></tr>
-        <tr><td>Visit reason</td><td class="up">+46%</td><td class="up">+7%</td></tr>
         <tr><td>Language</td><td class="up">+44%</td><td class="up">+25%</td></tr>
         <tr><td>Insurance</td><td>—</td><td class="up">+44%</td></tr>
       </tbody>
@@ -354,7 +387,7 @@
 </div>
 
 <section class="wrap body-section intro">
-  <h2>New filters</h2>
+  <h2>What’s next?</h2>
   <p>The same pattern made it easy to add filters that answer specific patient needs.</p>
   <h3>Payment means <span class="pill wip">In development</span></h3>
   <p>Card, cash, cheque, plus country-specific options such as bank transfer and Satispay in Italy.</p>
@@ -375,6 +408,15 @@
     </figure>
   </div>
 </div>
+
+<section class="wrap body-section intro" style="padding-top:0;">
+  <h3 style="margin-top:0;">Price</h3>
+  <p>Fees already mattered in the data, especially for patients looking for a psychiatrist. A dedicated price filter lets them narrow the list to what they can afford before opening a profile.</p>
+  <div class="placeholder">Screen to add: price filter</div>
+  <h3 style="margin-top:56px;">Advanced availabilities</h3>
+  <p>Availability is the filter patients reach for first. Going further means letting them combine a starting day or precise date with the days of the week and times of day that fit their schedule.</p>
+  <div class="placeholder" style="margin-bottom:56px;">Screen to add: advanced availabilities</div>
+</section>
 
 <section class="wrap body-section intro">
   <h2>Interaction details on desktop</h2>
