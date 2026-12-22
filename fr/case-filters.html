@@ -149,6 +149,7 @@
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
   .pair figure{margin:0;}
   .pair .frame{height:100%;}
+  .pair > figure:only-child{grid-column:1 / -1; justify-self:center; width:100%; max-width:520px;}
   .pair .frame:has(.label){align-content:flex-start; row-gap:0;}
   .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
   .label.before{color:var(--ink-soft);}
@@ -379,8 +380,9 @@
       </tbody>
     </table>
   </div>
-  <p class="table-note">Part des utilisateurs qui appliquent le filtre, version d’origine → nouvelle version. Parts arrondies ; « — » : filtre absent dans ce pays.</p>
-  <p style="margin-top:24px;">La conversion est restée stable. Les patients filtraient plus sans réserver moins : la nouvelle version a donc été déployée. Elle donnait plus de contrôle aux patients sans rien coûter, et posait les bases de la suite.</p>
+  <p class="table-note">Part des utilisateurs qui appliquent le filtre, version de contrôle → version test.</p>
+  <h3 style="font-size:1.6rem; margin:40px 0 12px;">Conclusion</h3>
+  <p>La conversion est restée stable. Les patients filtraient plus sans réserver moins : la nouvelle version a donc été déployée. Elle donnait plus de contrôle aux patients sans rien coûter, et posait les bases de la suite.</p>
 </section>
 
 <section class="wrap body-section intro">
@@ -396,108 +398,58 @@
 
 <!-- ============ ACT 2 ============ -->
 <section class="wrap act">
-  <div class="num" role="heading" aria-level="2">Et ensuite</div>
-  <p>Le panneau était devenu un long formulaire mêlant boutons radio, cases à cocher et toggles. Chaque nouveau filtre l’aurait encore allongé. J’ai conçu une structure qui passe à l’échelle.</p>
+  <div class="label" role="heading" aria-level="2" style="text-align:left; margin-bottom:0; color:var(--accent);">Et ensuite</div>
+  <p>L’étape suivante : ajouter de nouveaux filtres qui répondent aux besoins précis des patients et de chaque marché. Mais le panneau était déjà devenu un long formulaire mêlant boutons radio, cases à cocher et toggles, et chaque ajout l’aurait encore allongé. J’ai donc conçu une structure qui passe à l’échelle.</p>
 </section>
 
 <section class="wrap body-section intro">
   <h2>Une liste, un niveau de profondeur</h2>
   <p>Le nouveau panneau liste des <strong>catégories</strong> de filtres, regroupées par thème (disponibilités, prix &amp; assurance, autres). Chacune ouvre un sous-niveau avec le composant le plus adapté : un calendrier pour les dates, un champ de recherche pour les assurances, des cases à cocher pour les choix multiples. Le premier niveau affiche toujours la sélection en cours.</p>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure>
-      <div class="frame"><span class="label before">Avant</span><a href="../assets/filters/panel-current.jpg"><img class="phone" src="../assets/filters/panel-current.jpg" alt="Panneau de filtres actuel : un long formulaire avec boutons radio, cases à cocher, toggle et liens"></a></div>
-      <figcaption>Panneau actuel : chaque filtre affiché sous forme de formulaire.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><span class="label after">Vision</span><a href="../assets/filters/panel-vision.jpg"><img class="phone" src="../assets/filters/panel-vision.jpg" alt="Panneau de filtres vision : une liste de catégories groupées, chacune avec sa valeur"></a></div>
-      <figcaption>Vision : des catégories groupées, chacune avec sa valeur en cours.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <div class="frame"><a href="../assets/filters/availabilities-sub.jpg"><img src="../assets/filters/availabilities-sub.jpg" alt="Sous-niveaux de disponibilité : jour de départ, jour précis, liste des filtres, jour de la semaine, moment de la journée"></a></div>
-    <figcaption>Les disponibilités, découpées en sous-niveaux : à partir de, jour précis, jour de la semaine, moment de la journée.</figcaption>
-  </figure>
-</div>
-
 <section class="wrap body-section intro">
   <h2>Zoom : concevoir le filtre par note</h2>
   <p>Les notes arrivaient en Italie, il fallait donc pouvoir filtrer par note. J’ai commencé par un benchmark des autres apps : bouton radio, case à cocher ou chip, présélection par défaut, granularité, et filtre ou tri.</p>
 </section>
 <div class="wide">
-  <figure>
-    <div class="frame plain"><a href="../assets/filters/benchmark.jpg"><img src="../assets/filters/benchmark.jpg" alt="Benchmark des filtres par note : TripAdvisor, Airbnb, KAYAK, Booking.com et Hypelist"></a></div>
-    <figcaption>Benchmark : la plupart des apps traitent la note comme un tri, pas un filtre. TripAdvisor fait exception avec un filtre rapide « 5 étoiles ».</figcaption>
-  </figure>
-  <figure>
-    <div class="frame"><a href="../assets/filters/ratings-proposals.jpg"><img src="../assets/filters/ratings-proposals.jpg" alt="Quatre propositions de filtre par note : listes avec étoiles, chips"></a></div>
-    <figcaption>Quatre explorations, de la liste complète de 1 à 5 aux chips compactes.</figcaption>
-  </figure>
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="../assets/filters/ratings-final.jpg"><img src="../assets/filters/ratings-final.jpg" alt="Direction retenue : une note minimale (3, 4 ou 5 sur 5) affichée dans la liste des filtres"></a></div>
-      <figcaption>Direction retenue : une « note minimale » (3/5, 4/5, 5/5), visible dans la liste principale.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="../assets/filters/ratings-srp.jpg"><img class="phone-sm" src="../assets/filters/ratings-srp.jpg" alt="Résultats de recherche italiens avec un filtre rapide Notes"></a></div>
-      <figcaption>Un filtre rapide « Notes » dans la barre de résultats (Italie).</figcaption>
-    </figure>
-  </div>
 </div>
 
 <section class="wrap body-section intro">
-  <h2>Et la suite ?</h2>
-  <p>Le même modèle a permis d’ajouter facilement des filtres qui répondent à des besoins précis.</p>
-  <h3>Moyens de paiement <span class="pill wip">En développement</span></h3>
+  <h3 style="margin-top:0;">Moyens de paiement <span class="pill wip">Prévu au T1</span></h3>
   <p>Carte, espèces, chèque, et des options propres à chaque pays comme le virement et Satispay en Italie.</p>
 </section>
-<div class="wide">
-  <figure>
-    <div class="frame"><a href="../assets/filters/payment-flow.jpg"><img src="../assets/filters/payment-flow.jpg" alt="Parcours moyens de paiement en quatre écrans : résultats, panneau, sélection, résultats filtrés"></a></div>
-    <figcaption>De la barre de résultats à la liste filtrée en trois taps ; la chip affiche la sélection.</figcaption>
-  </figure>
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="../assets/filters/insurance.jpg"><img src="../assets/filters/insurance.jpg" alt="Filtre assurance : assurances suggérées, champ de recherche, liste des filtres"></a></div>
-      <figcaption><strong>Assurance</strong> : un champ de recherche et des suggestions d’abord, plutôt qu’une longue liste alphabétique.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="../assets/filters/accessibility.jpg"><img class="phone-sm" src="../assets/filters/accessibility.jpg" alt="Filtre accessibilité : accès fauteuil roulant, ascenseur, signalétique braille, aide auditive…"></a></div>
-      <figcaption><strong>Accessibilité</strong> <span class="pill">Exploration</span> : dans la continuité des tests avec des patients malvoyants.</figcaption>
-    </figure>
-  </div>
-</div>
-
-<section class="wrap body-section intro" style="padding-top:0;">
-  <h3 style="margin-top:0;">Prix</h3>
+<section class="wrap body-section intro" style="padding-top:56px;">
+  <h3 style="margin-top:0;">Prix <span class="pill wip">Prévu au T1</span></h3>
   <p>Les honoraires comptaient déjà dans la data, surtout pour les patients qui cherchent un psychiatre. Un filtre dédié au prix leur permet de réduire la liste selon leur budget, avant même d’ouvrir un profil.</p>
+  <p>C’est encore plus important en Italie, où les patients paient souvent leurs soins eux-mêmes.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">OCDE, profil de santé de l’Italie 2025</div>
+      <h3>24 % des dépenses de santé payées par les patients</h3>
+      <p>Contre 15,5 % en moyenne dans l’UE. Plus la part à leur charge est élevée, plus le prix d’une consultation pèse dans leur choix.</p>
+    </div>
+    <div class="card">
+      <div class="k">Université Bocconi, rapport OASI</div>
+      <h3>1 consultation de spécialiste sur 2 financée par le privé</h3>
+      <p>Pour ces consultations, les patients ont besoin de comparer les prix avant de réserver, pas après.</p>
+    </div>
+  </div>
   <div class="placeholder">Écran à ajouter : filtre par prix</div>
-  <h3 style="margin-top:56px;">Disponibilités avancées</h3>
+  <h3 style="margin-top:56px;">Disponibilités avancées <span class="pill wip">Prévu au T1</span></h3>
   <p>La disponibilité est le premier filtre vers lequel se tournent les patients. Aller plus loin, c’est leur permettre de combiner un jour de départ ou une date précise avec les jours de la semaine et les moments de la journée qui leur conviennent.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">Carte de l’accès aux soins en France 2026</div>
+      <h3>63 % ont renoncé à chercher un rendez-vous</h3>
+      <p>Le chiffre monte à 71 % chez les cadres et à 75 % chez les 25-34 ans. Trouver un créneau ne suffit pas : il doit convenir à leur emploi du temps.</p>
+    </div>
+    <div class="card">
+      <div class="k">Smoke test 2022, France &amp; Allemagne</div>
+      <h3>17 % veulent une date ou une heure précise</h3>
+      <p>Sur 116 000 sessions mobiles, 63 % voulaient le créneau le plus proche et 20 % n’avaient pas de préférence. Seuls les 17 % n’ont pas encore de filtre adapté à leur besoin.</p>
+    </div>
+  </div>
   <div class="placeholder" style="margin-bottom:56px;">Écran à ajouter : disponibilités avancées</div>
 </section>
-
-<section class="wrap body-section intro">
-  <h2>Détails d’interaction sur desktop</h2>
-  <p>Le desktop représente environ 20 % du trafic et partage la même logique. Deux petits changements rendent les filtres sélectionnés plus clairs :</p>
-  <ul>
-    <li><strong>Une croix sur les chips sélectionnées</strong>, pour retirer un filtre en un clic (desktop uniquement : sur mobile, la zone de tap serait trop petite).</li>
-    <li><strong>Une icône pleine pour l’état sélectionné</strong>, pour ne pas reposer sur la couleur seule.</li>
-  </ul>
-</section>
-<div class="wide">
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="../assets/filters/desktop-close.jpg"><img src="../assets/filters/desktop-close.jpg" alt="Amélioration 1 : croix de fermeture sur une chip de filtre sélectionnée"></a></div>
-      <figcaption>Amélioration 1 : une croix quand un filtre est sélectionné.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="../assets/filters/desktop-icon.jpg"><img src="../assets/filters/desktop-icon.jpg" alt="Amélioration 2 : icône pleine pour l’état sélectionné"></a></div>
-      <figcaption>Amélioration 2 : une icône pleine pour l’état sélectionné.</figcaption>
-    </figure>
-  </div>
-</div>
 
 <section class="wrap cta-row">
   <a class="back" href="index.html">← Retour au portfolio</a>

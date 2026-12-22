@@ -149,6 +149,7 @@
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
   .pair figure{margin:0;}
   .pair .frame{height:100%;}
+  .pair > figure:only-child{grid-column:1 / -1; justify-self:center; width:100%; max-width:520px;}
   .pair .frame:has(.label){align-content:flex-start; row-gap:0;}
   .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
   .label.before{color:var(--ink-soft);}
@@ -379,8 +380,9 @@
       </tbody>
     </table>
   </div>
-  <p class="table-note">Share of users applying the filter, original → new version. Shares are rounded; “—” means the filter doesn't exist in that country.</p>
-  <p style="margin-top:24px;">Booking conversion stayed flat. Patients filtered more without booking less, so the new version was rolled out: it gave patients more control at no cost, and laid the groundwork for everything that followed.</p>
+  <p class="table-note">Share of users applying the filter, control version → test version.</p>
+  <h3 style="font-size:1.6rem; margin:40px 0 12px;">Conclusion</h3>
+  <p>Booking conversion stayed flat. Patients filtered more without booking less, so the new version was rolled out: it gave patients more control at no cost, and laid the groundwork for everything that followed.</p>
 </section>
 
 <section class="wrap body-section intro">
@@ -396,108 +398,58 @@
 
 <!-- ============ ACT 2 ============ -->
 <section class="wrap act">
-  <div class="num" role="heading" aria-level="2">What came next</div>
-  <p>The panel had grown into a long form mixing radio buttons, checkboxes and toggles. Adding filters would only make it longer. I designed a structure that can scale.</p>
+  <div class="label" role="heading" aria-level="2" style="text-align:left; margin-bottom:0; color:var(--accent);">What came next</div>
+  <p>The next step was to add new filters that answer specific patient and market needs. But the panel had already grown into a long form mixing radio buttons, checkboxes and toggles, and each addition would only make it longer. So I designed a structure that can scale.</p>
 </section>
 
 <section class="wrap body-section intro">
   <h2>One list, one level deeper</h2>
   <p>The new panel lists filter <strong>categories</strong>, grouped by topic (availability, price &amp; insurance, other). Each opens a sub-level that uses the component best suited to its content: a calendar for dates, a search field for insurers, checkboxes for multiple choices. The main level always shows what's selected.</p>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure>
-      <div class="frame"><span class="label before">Before</span><a href="assets/filters/panel-current.jpg"><img class="phone" src="assets/filters/panel-current.jpg" alt="Current filter panel: a long form with radio buttons, checkboxes, a toggle and links"></a></div>
-      <figcaption>Current panel: every filter displayed as a form.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><span class="label after">Vision</span><a href="assets/filters/panel-vision.jpg"><img class="phone" src="assets/filters/panel-vision.jpg" alt="Vision filter panel: a list of grouped categories, each with its current value"></a></div>
-      <figcaption>Vision: grouped categories, each showing its current value.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <div class="frame"><a href="assets/filters/availabilities-sub.jpg"><img src="assets/filters/availabilities-sub.jpg" alt="Availability sub-levels: starting day, precise day, filters list, day of the week, time of the day"></a></div>
-    <figcaption>Availability, broken down into sub-levels: starting day, precise day, day of the week, time of the day.</figcaption>
-  </figure>
-</div>
-
 <section class="wrap body-section intro">
   <h2>Zoom: designing the rating filter</h2>
   <p>Ratings were being introduced in Italy, so we needed a way to filter by them. I started with a benchmark of how other apps handle it: radio vs. checkbox vs. chip, default selection, granularity, and whether rating should be a filter or a sort.</p>
 </section>
 <div class="wide">
-  <figure>
-    <div class="frame plain"><a href="assets/filters/benchmark.jpg"><img src="assets/filters/benchmark.jpg" alt="Benchmark of rating filters in TripAdvisor, Airbnb, KAYAK, Booking.com and Hypelist"></a></div>
-    <figcaption>Benchmark: most apps treat rating as a sort, not a filter. TripAdvisor is the exception, with a “5 star” quick filter.</figcaption>
-  </figure>
-  <figure>
-    <div class="frame"><a href="assets/filters/ratings-proposals.jpg"><img src="assets/filters/ratings-proposals.jpg" alt="Four proposals for the rating filter: lists with stars, chips"></a></div>
-    <figcaption>Four explorations, from a full 1-to-5 list to compact chips.</figcaption>
-  </figure>
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="assets/filters/ratings-final.jpg"><img src="assets/filters/ratings-final.jpg" alt="Selected direction: a minimum rating choice (3, 4 or 5 out of 5) shown in the filters list"></a></div>
-      <figcaption>Selected direction: a “minimum rating” (3/5, 4/5, 5/5), shown in the main list.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="assets/filters/ratings-srp.jpg"><img class="phone-sm" src="assets/filters/ratings-srp.jpg" alt="Italian search results with a Ratings quick filter pill"></a></div>
-      <figcaption>A “Ratings” quick filter in the results bar (Italy).</figcaption>
-    </figure>
-  </div>
 </div>
 
 <section class="wrap body-section intro">
-  <h2>What’s next?</h2>
-  <p>The same pattern made it easy to add filters that answer specific patient needs.</p>
-  <h3>Payment means <span class="pill wip">In development</span></h3>
+  <h3 style="margin-top:0;">Payment means <span class="pill wip">Planned for Q1</span></h3>
   <p>Card, cash, cheque, plus country-specific options such as bank transfer and Satispay in Italy.</p>
 </section>
-<div class="wide">
-  <figure>
-    <div class="frame"><a href="assets/filters/payment-flow.jpg"><img src="assets/filters/payment-flow.jpg" alt="Payment means flow in four screens: results, panel, selection, filtered results"></a></div>
-    <figcaption>From the results bar to the filtered list in three taps; the chip shows what's selected.</figcaption>
-  </figure>
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="assets/filters/insurance.jpg"><img src="assets/filters/insurance.jpg" alt="Insurance filter: suggested insurers, search field, filters list"></a></div>
-      <figcaption><strong>Insurance</strong>: a search field and suggested insurers first, instead of a long alphabetical list.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="assets/filters/accessibility.jpg"><img class="phone-sm" src="assets/filters/accessibility.jpg" alt="Accessibility filter: wheelchair access, elevator, braille signage, hearing assistance…"></a></div>
-      <figcaption><strong>Accessibility</strong> <span class="pill">Exploration</span>: a direct follow-up to testing with visually impaired patients.</figcaption>
-    </figure>
-  </div>
-</div>
-
-<section class="wrap body-section intro" style="padding-top:0;">
-  <h3 style="margin-top:0;">Price</h3>
+<section class="wrap body-section intro" style="padding-top:56px;">
+  <h3 style="margin-top:0;">Price <span class="pill wip">Planned for Q1</span></h3>
   <p>Fees already mattered in the data, especially for patients looking for a psychiatrist. A dedicated price filter lets them narrow the list to what they can afford before opening a profile.</p>
+  <p>It matters even more in Italy, where patients often pay for care themselves.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">OECD, Italy Country Health Profile 2025</div>
+      <h3>24% of health spending is out of pocket</h3>
+      <p>Against an EU average of 15.5%. With more of the bill on patients, the price of a visit weighs on who they choose.</p>
+    </div>
+    <div class="card">
+      <div class="k">Bocconi University, OASI report</div>
+      <h3>1 in 2 specialist visits is privately funded</h3>
+      <p>For these visits, patients need to compare prices before they book, not after.</p>
+    </div>
+  </div>
   <div class="placeholder">Screen to add: price filter</div>
-  <h3 style="margin-top:56px;">Advanced availabilities</h3>
+  <h3 style="margin-top:56px;">Advanced availabilities <span class="pill wip">Planned for Q1</span></h3>
   <p>Availability is the filter patients reach for first. Going further means letting them combine a starting day or precise date with the days of the week and times of day that fit their schedule.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">France Healthcare Access Map 2026</div>
+      <h3>63% gave up looking for an appointment</h3>
+      <p>The figure climbs to 71% among executives and 75% among 25–34-year-olds. Finding a slot isn't enough: it has to fit their schedule.</p>
+    </div>
+    <div class="card">
+      <div class="k">Smoke test 2022, France &amp; Germany</div>
+      <h3>17% want a specific date or time</h3>
+      <p>Across 116K mobile sessions, 63% wanted the earliest slot and 20% had no preference. Only the 17% still have no filter that meets their need.</p>
+    </div>
+  </div>
   <div class="placeholder" style="margin-bottom:56px;">Screen to add: advanced availabilities</div>
 </section>
-
-<section class="wrap body-section intro">
-  <h2>Interaction details on desktop</h2>
-  <p>Desktop represents about 20% of traffic and shares the same logic. Two small changes made selected filters clearer:</p>
-  <ul>
-    <li><strong>A close action on selected chips</strong>, to remove a filter in one click (desktop only: on mobile, the tap area would be too small).</li>
-    <li><strong>A solid icon for the selected state</strong>, so the chip doesn't rely on colour alone.</li>
-  </ul>
-</section>
-<div class="wide">
-  <div class="pair">
-    <figure>
-      <div class="frame"><a href="assets/filters/desktop-close.jpg"><img src="assets/filters/desktop-close.jpg" alt="Improvement 1: close action on a selected filter chip"></a></div>
-      <figcaption>Improvement 1: a close action when a filter is selected.</figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><a href="assets/filters/desktop-icon.jpg"><img src="assets/filters/desktop-icon.jpg" alt="Improvement 2: solid icon for the selected chip state"></a></div>
-      <figcaption>Improvement 2: a solid icon for the selected state.</figcaption>
-    </figure>
-  </div>
-</div>
 
 <section class="wrap cta-row">
   <a class="back" href="index.html">← Back to portfolio</a>
