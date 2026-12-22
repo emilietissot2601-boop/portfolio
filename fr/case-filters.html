@@ -179,6 +179,9 @@
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
+  .learned{padding:32px; border-radius:18px; background:var(--butter); color:var(--ink);}
+  .body-section .learned ul{color:var(--ink);}
+  .learned ul{margin-bottom:0;}
   .bridge .eyebrow{color:rgba(251,247,239,0.6);}
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
   .bridge strong{color:var(--paper);}
@@ -334,7 +337,7 @@
 
 <section class="wrap body-section">
   <h2>Notre proposition</h2>
-  <p>Les filtres sont des chips placés au-dessus des résultats, toujours visibles. « Filtres » les ouvre tous dans un panneau ; les autres chips mènent directement à un seul filtre.</p>
+  <p>Une proposition cohérente, du mobile au desktop. Les filtres sont des chips placés au-dessus des résultats, toujours visibles. « Filtres » les ouvre tous dans un panneau ; les autres chips mènent directement à un seul filtre.</p>
   <div class="flow" tabindex="0" role="group" aria-label="Notre proposition">
     <figure>
       <figcaption><span class="label after">1. Par défaut</span>Les filtres les plus utiles sont à un tap.</figcaption>
@@ -346,7 +349,7 @@
     </figure>
     <figure>
       <figcaption><span class="label after">3. Ouvert</span>Tous les filtres dans un seul panneau.</figcaption>
-      <a class="screen" href="../assets/filters/proposal-filters.png"><img src="../assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="Panneau de filtres : disponibilités d’aujourd’hui aux 14 prochains jours, tarifs, critères d’accessibilité et bouton pour afficher les résultats"></a>
+      <a class="screen" href="../assets/filters/proposal-filters.png"><img src="../assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="Panneau de filtres : disponibilités d’aujourd’hui aux 14 prochains jours, secteur de conventionnement et bouton pour afficher les résultats"></a>
     </figure>
     <figure>
       <figcaption><span class="label after">4. Sélectionné</span>Le bouton radio rempli signale le choix.</figcaption>
@@ -370,7 +373,7 @@
         <tr><td>Au moins un filtre</td><td class="up">+55%<span class="ab">6,7 % → 10,4 %</span></td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
         <tr><td>Disponibilités</td><td class="up">+47%<span class="ab">5,8 % → 8,5 %</span></td><td class="up">+54%<span class="ab">4,9 % → 7,5 %</span></td></tr>
         <tr><td>Langue</td><td class="up">+44%<span class="ab">0,1 % → 0,2 %</span></td><td class="up">+25%<span class="ab">0,8 % → 1 %</span></td></tr>
-        <tr><td>Téléconsultation</td><td>Non significatif<span class="ab">0,5 % → 0,5 %</span></td><td>Non significatif<span class="ab">0,16 % → 0,18 %</span></td></tr>
+        <tr><td>Téléconsultation</td><td class="up">+0%<span class="ab">0,5 % → 0,5 %</span></td><td class="up">+0,2%<span class="ab">0,16 % → 0,18 %</span></td></tr>
         <tr><td>Assurance</td><td>—</td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
         <tr><td>Secteur de conventionnement</td><td class="up">−8,9%<span class="ab">0,8 % → 0,7 %</span></td><td>—</td></tr>
       </tbody>
@@ -380,22 +383,20 @@
   <p style="margin-top:24px;">La conversion est restée stable. Les patients filtraient plus sans réserver moins : la nouvelle version a donc été déployée. Elle donnait plus de contrôle aux patients sans rien coûter, et posait les bases de la suite.</p>
 </section>
 
-<!-- ============ ACT 2 ============ -->
-<section class="wrap">
-  <div class="bridge">
-    <div class="eyebrow">Et ensuite</div>
-    <p>La barre de filtres fonctionnait, et son succès a soulevé de nouvelles questions :</p>
-    <ul>
-      <li>Les PM voulaient des données plus fines sur l’usage des filtres.</li>
-      <li>Les retours sur le comportement et l’utilisabilité continuaient d’arriver, surtout sur desktop.</li>
-      <li>De nouveaux filtres arrivaient, et mobile et desktop devaient partager une même logique.</li>
-    </ul>
+<section class="wrap body-section intro">
+  <div class="learned">
+  <h2>Ce que j’en retiens</h2>
+  <ul>
+    <li><strong>Un succès ne se mesure pas qu’en conversion.</strong> L’A/B test n’a pas fait bouger les réservations, mais a prouvé que les patients voulaient du contrôle. C’était suffisant pour déployer et investir davantage.</li>
+    <li><strong>La data dit où, les utilisateurs disent pourquoi.</strong> L’analyse a montré quels filtres comptaient ; les tests, où l’interface gênait.</li>
+    <li><strong>Concevoir le système avant la prochaine feature.</strong> Chaque nouveau filtre a été simple à ajouter parce que la structure était posée.</li>
+  </ul>
   </div>
 </section>
 
+<!-- ============ ACT 2 ============ -->
 <section class="wrap act">
-  <div class="num">Vision</div>
-  <h2>D’une feature à un système de filtres</h2>
+  <div class="num" role="heading" aria-level="2">Et ensuite</div>
   <p>Le panneau était devenu un long formulaire mêlant boutons radio, cases à cocher et toggles. Chaque nouveau filtre l’aurait encore allongé. J’ai conçu une structure qui passe à l’échelle.</p>
 </section>
 
@@ -497,15 +498,6 @@
     </figure>
   </div>
 </div>
-
-<section class="wrap body-section" style="border-bottom:none;">
-  <h2>Ce que j’en retiens</h2>
-  <ul class="tbd">
-    <li><strong>Un succès ne se mesure pas qu’en conversion.</strong> L’A/B test n’a pas fait bouger les réservations, mais a prouvé que les patients voulaient du contrôle. C’était suffisant pour déployer et investir davantage.</li>
-    <li><strong>La data dit où, les utilisateurs disent pourquoi.</strong> L’analyse a montré quels filtres comptaient ; les tests, où l’interface gênait.</li>
-    <li><strong>Concevoir le système avant la prochaine feature.</strong> Chaque nouveau filtre a été simple à ajouter parce que la structure était posée.</li>
-  </ul>
-</section>
 
 <section class="wrap cta-row">
   <a class="back" href="index.html">← Retour au portfolio</a>

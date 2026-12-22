@@ -179,6 +179,9 @@
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
+  .learned{padding:32px; border-radius:18px; background:var(--butter); color:var(--ink);}
+  .body-section .learned ul{color:var(--ink);}
+  .learned ul{margin-bottom:0;}
   .bridge .eyebrow{color:rgba(251,247,239,0.6);}
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
   .bridge strong{color:var(--paper);}
@@ -334,7 +337,7 @@
 
 <section class="wrap body-section">
   <h2>Our proposal</h2>
-  <p>Filters sit above the results as chips, always visible. “Filters” opens them all in one panel; the other chips go straight to a single filter.</p>
+  <p>A consistent proposal, from mobile to desktop. Filters sit above the results as chips, always visible. “Filters” opens them all in one panel; the other chips go straight to a single filter.</p>
   <div class="flow" tabindex="0" role="group" aria-label="Our proposal">
     <figure>
       <figcaption><span class="label after">1. Default</span>The most useful filters are one tap away.</figcaption>
@@ -346,7 +349,7 @@
     </figure>
     <figure>
       <figcaption><span class="label after">3. Open</span>Every filter in one panel.</figcaption>
-      <a class="screen" href="assets/filters/proposal-filters.png"><img src="assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="French filter panel: availability from today to the next 14 days, fees, accessibility criteria, and a button to show results"></a>
+      <a class="screen" href="assets/filters/proposal-filters.png"><img src="assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="French filter panel: availability from today to the next 14 days, fee sector (Secteur 1 and its variants), and a button to show results"></a>
     </figure>
     <figure>
       <figcaption><span class="label after">4. Selected</span>A filled radio button marks the choice.</figcaption>
@@ -370,7 +373,7 @@
         <tr><td>Any filter</td><td class="up">+55%<span class="ab">6.7% → 10.4%</span></td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
         <tr><td>Availability</td><td class="up">+47%<span class="ab">5.8% → 8.5%</span></td><td class="up">+54%<span class="ab">4.9% → 7.5%</span></td></tr>
         <tr><td>Language</td><td class="up">+44%<span class="ab">0.1% → 0.2%</span></td><td class="up">+25%<span class="ab">0.8% → 1%</span></td></tr>
-        <tr><td>Teleconsultation</td><td>Not significant<span class="ab">0.5% → 0.5%</span></td><td>Not significant<span class="ab">0.16% → 0.18%</span></td></tr>
+        <tr><td>Teleconsultation</td><td class="up">+0%<span class="ab">0.5% → 0.5%</span></td><td class="up">+0.2%<span class="ab">0.16% → 0.18%</span></td></tr>
         <tr><td>Insurance</td><td>—</td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
         <tr><td>Regulation sector</td><td class="up">−8.9%<span class="ab">0.8% → 0.7%</span></td><td>—</td></tr>
       </tbody>
@@ -380,22 +383,20 @@
   <p style="margin-top:24px;">Booking conversion stayed flat. Patients filtered more without booking less, so the new version was rolled out: it gave patients more control at no cost, and laid the groundwork for everything that followed.</p>
 </section>
 
-<!-- ============ ACT 2 ============ -->
-<section class="wrap">
-  <div class="bridge">
-    <div class="eyebrow">What came next</div>
-    <p>The filter bar worked, and its success raised new questions:</p>
-    <ul>
-      <li>Product managers wanted more detailed data on filter usage.</li>
-      <li>Feedback on behaviour and usability kept coming, especially on desktop.</li>
-      <li>New filters were in the pipeline, and mobile and desktop needed one consistent logic.</li>
-    </ul>
+<section class="wrap body-section intro">
+  <div class="learned">
+  <h2>What I learned</h2>
+  <ul>
+    <li><strong>A win isn't always conversion.</strong> The A/B test didn't move bookings, but proved patients wanted control. That was enough to ship and to invest further.</li>
+    <li><strong>Data tells you where, users tell you why.</strong> Analytics showed which filters mattered; tests showed where the interface got in the way.</li>
+    <li><strong>Design the system before the next feature.</strong> Each new filter was easy to add because the structure was set first.</li>
+  </ul>
   </div>
 </section>
 
+<!-- ============ ACT 2 ============ -->
 <section class="wrap act">
-  <div class="num">Vision</div>
-  <h2>From a feature to a filter system</h2>
+  <div class="num" role="heading" aria-level="2">What came next</div>
   <p>The panel had grown into a long form mixing radio buttons, checkboxes and toggles. Adding filters would only make it longer. I designed a structure that can scale.</p>
 </section>
 
@@ -497,15 +498,6 @@
     </figure>
   </div>
 </div>
-
-<section class="wrap body-section" style="border-bottom:none;">
-  <h2>What I learned</h2>
-  <ul class="tbd">
-    <li><strong>A win isn't always conversion.</strong> The A/B test didn't move bookings, but proved patients wanted control. That was enough to ship and to invest further.</li>
-    <li><strong>Data tells you where, users tell you why.</strong> Analytics showed which filters mattered; tests showed where the interface got in the way.</li>
-    <li><strong>Design the system before the next feature.</strong> Each new filter was easy to add because the structure was set first.</li>
-  </ul>
-</section>
 
 <section class="wrap cta-row">
   <a class="back" href="index.html">← Back to portfolio</a>
