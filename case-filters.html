@@ -181,15 +181,10 @@
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
-  .demo{display:grid; grid-template-columns:280px minmax(0,1fr); gap:32px; align-items:center; margin:32px 0 0;}
-  .demo img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:16px; background:#fff;}
-  .demo figcaption{margin:0; max-width:320px;}
-  .demo .label{text-align:left; margin-bottom:6px;}
-  @media (max-width:760px){ .demo{grid-template-columns:minmax(0,260px); gap:16px;} }
   .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
   .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
   .flow.four figcaption{align-self:stretch;}
-  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} }
+  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} .flow.four.single{grid-template-columns:200px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .learned{padding:32px; border-radius:18px; background:var(--butter); color:var(--ink);}
   .body-section .learned ul{color:var(--ink);}
@@ -487,10 +482,12 @@
       <p class="table-note">Bocconi University, OASI report</p>
     </div>
   </div>
-  <figure class="demo">
-    <picture><source srcset="assets/filters/price-filter-still.png" media="(prefers-reduced-motion: reduce)"><img src="assets/filters/price-filter.gif" width="750" height="1624" loading="lazy" alt="Animation: in the Filters panel, scroll to Price, bring the range from 33–180 € down to 50–80 €, then show the results"></picture>
-    <figcaption><span class="label after">Price range</span>Two handles set a minimum and a maximum budget, right in the Filters panel.</figcaption>
-  </figure>
+  <div class="flow four single" role="group" aria-label="Price filter">
+    <figure>
+      <figcaption><span class="label after">Price range</span>Two handles set a minimum and a maximum budget, right in the Filters panel.</figcaption>
+      <a class="screen" href="assets/filters/price-filter.gif"><picture><source srcset="assets/filters/price-filter-still.png" media="(prefers-reduced-motion: reduce)"><img src="assets/filters/price-filter.gif" width="750" height="1624" loading="lazy" alt="Animation: in the Filters panel, scroll to Price, bring the range from 33–180 € down to 50–80 €, then show the results"></picture></a>
+    </figure>
+  </div>
   <h3 style="margin-top:56px;">Advanced availabilities <span class="pill wip">Ongoing</span> <span class="pill wip">Planned for Q1</span></h3>
   <p>Availability is the filter patients reach for first. Going further means letting them combine a starting day or precise date with the days of the week and times of day that fit their schedule.</p>
   <div class="split">
