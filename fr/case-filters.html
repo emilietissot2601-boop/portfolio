@@ -181,6 +181,11 @@
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
+  .demo{display:grid; grid-template-columns:280px minmax(0,1fr); gap:32px; align-items:center; margin:32px 0 0;}
+  .demo img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:16px; background:#fff;}
+  .demo figcaption{margin:0; max-width:320px;}
+  .demo .label{text-align:left; margin-bottom:6px;}
+  @media (max-width:760px){ .demo{grid-template-columns:minmax(0,260px); gap:16px;} }
   .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
   .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
   .flow.four figcaption{align-self:stretch;}
@@ -482,7 +487,10 @@
       <p class="table-note">Université Bocconi, rapport OASI</p>
     </div>
   </div>
-  <div class="placeholder">Écran à ajouter : filtre par prix</div>
+  <figure class="demo">
+    <picture><source srcset="../assets/filters/price-filter-still.png" media="(prefers-reduced-motion: reduce)"><img src="../assets/filters/price-filter.gif" width="750" height="1624" loading="lazy" alt="Animation : dans le panneau Filtres, on défile jusqu’à Prix, on réduit la fourchette de 33–180 € à 50–80 €, puis on affiche les résultats"></picture>
+    <figcaption><span class="label after">Fourchette de prix</span>Deux poignées fixent un budget minimum et maximum, directement dans le panneau Filtres.</figcaption>
+  </figure>
   <h3 style="margin-top:56px;">Disponibilités avancées <span class="pill wip">En cours</span> <span class="pill wip">Prévu au T1</span></h3>
   <p>La disponibilité est le premier filtre vers lequel se tournent les patients. Aller plus loin, c’est leur permettre de combiner un jour de départ ou une date précise avec les jours de la semaine et les moments de la journée qui leur conviennent.</p>
   <div class="split">
