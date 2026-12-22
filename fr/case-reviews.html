@@ -168,6 +168,19 @@
   .lang span{background:var(--ink); color:var(--paper); font-weight:600;}
   .lang a{opacity:0.65; color:inherit;}
   .lang a:hover{opacity:1;}
+  /* Card sorting results */
+  .ranks{display:grid; grid-template-columns:repeat(3,1fr); gap:32px 16px;}
+  .ranks > div{padding-right:12px;}
+  .rank-title{font-family:'Inter', sans-serif; font-size:0.92rem; font-weight:600; color:var(--ink); line-height:1.4;}
+  .rank-n{font-size:0.8rem; color:var(--ink-soft); margin-top:2px;}
+  .body-section .ranks ul{list-style:none; margin:16px 0 0; padding:0; font-size:0.84rem; line-height:1.4;}
+  .ranks li + li{margin-top:12px;}
+  .ranks .row{display:flex; justify-content:space-between; gap:12px; color:var(--ink);}
+  .ranks .row b{font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .ranks .bar{display:block; height:6px; margin-top:5px; border-radius:0 4px 4px 0; background:rgba(184,134,11,0.38);}
+  .ranks .top .bar{background:var(--accent);}
+  .ranks .top .row{font-weight:600;}
+  @media (max-width:760px){ .ranks{grid-template-columns:1fr;} .ranks > div{padding-right:0;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -289,7 +302,50 @@
       <div class="so">→ Collecter des notes structurées pour les afficher ensuite.</div>
     </div>
   </div>
-  <div class="placeholder">Visuel à ajouter : résultats du tri de cartes</div>
+  <figure>
+    <div class="ranks">
+      <div>
+        <div class="rank-title">Choisir un praticien</div>
+        <div class="rank-n">62 patients</div>
+        <ul>
+          <li class="top"><span class="row"><span>Écoute avec empathie</span><b>93,5 %</b></span><span class="bar" style="width:93.5%"></span></li>
+          <li class="top"><span class="row"><span>Explique clairement</span><b>85,5 %</b></span><span class="bar" style="width:85.5%"></span></li>
+          <li><span class="row"><span>Équipement de pointe</span><b>54,8 %</b></span><span class="bar" style="width:54.8%"></span></li>
+          <li><span class="row"><span>Ponctualité</span><b>35,5 %</b></span><span class="bar" style="width:35.5%"></span></li>
+          <li><span class="row"><span>Cabinet propre et accueillant</span><b>17,7 %</b></span><span class="bar" style="width:17.7%"></span></li>
+          <li><span class="row"><span>Personnel aimable</span><b>12,9 %</b></span><span class="bar" style="width:12.9%"></span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="rank-title">Ce qui rend un avis utile</div>
+        <div class="rank-n">49 patients</div>
+        <ul>
+          <li class="top"><span class="row"><span>Visite vérifiée</span><b>67,3 %</b></span><span class="bar" style="width:67.3%"></span></li>
+          <li class="top"><span class="row"><span>Profil vérifié</span><b>55,1 %</b></span><span class="bar" style="width:55.1%"></span></li>
+          <li><span class="row"><span>Avis récent</span><b>51,0 %</b></span><span class="bar" style="width:51.0%"></span></li>
+          <li><span class="row"><span>Détaillé et précis</span><b>49,0 %</b></span><span class="bar" style="width:49.0%"></span></li>
+          <li><span class="row"><span>Type de soin précisé</span><b>28,6 %</b></span><span class="bar" style="width:28.6%"></span></li>
+          <li><span class="row"><span>Réponse du praticien</span><b>26,5 %</b></span><span class="bar" style="width:26.5%"></span></li>
+          <li><span class="row"><span>Jugé utile par d’autres</span><b>18,4 %</b></span><span class="bar" style="width:18.4%"></span></li>
+          <li><span class="row"><span>Avec photos</span><b>4,1 %</b></span><span class="bar" style="width:4.1%"></span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="rank-title">Fonctionnalités les plus utilisées</div>
+        <div class="rank-n">44 patients</div>
+        <ul>
+          <li class="top"><span class="row"><span>Répartition des notes</span><b>68,2 %</b></span><span class="bar" style="width:68.2%"></span></li>
+          <li class="top"><span class="row"><span>Tri par note</span><b>63,6 %</b></span><span class="bar" style="width:63.6%"></span></li>
+          <li><span class="row"><span>Tri par date</span><b>54,5 %</b></span><span class="bar" style="width:54.5%"></span></li>
+          <li><span class="row"><span>Filtre par type de soin</span><b>43,2 %</b></span><span class="bar" style="width:43.2%"></span></li>
+          <li><span class="row"><span>Barre de recherche</span><b>34,1 %</b></span><span class="bar" style="width:34.1%"></span></li>
+          <li><span class="row"><span>Filtre par mot-clé</span><b>18,2 %</b></span><span class="bar" style="width:18.2%"></span></li>
+          <li><span class="row"><span>Résumé des thèmes</span><b>18,2 %</b></span><span class="bar" style="width:18.2%"></span></li>
+        </ul>
+      </div>
+    </div>
+    <figcaption style="margin-top:24px;">Part des patients qui ont placé chaque élément dans leur top 3, parmi ceux qui ont terminé le classement. Tri de cartes non modéré sur Maze, Italie, août 2026.</figcaption>
+  </figure>
 </section>
 
 <!-- ============ ACTE 3 ============ -->
@@ -361,7 +417,7 @@
 
 <section class="wrap body-section" style="border-bottom:none;">
   <h2>Ce que j’ai appris</h2>
-  <ul class="tbd">
+  <ul>
     <li><strong>La collecte est aussi un sujet de design.</strong> Ce qu’on demande, et quand, décide de ce qu’on pourra montrer ensuite.</li>
     <li><strong>La confiance vient de la preuve.</strong> Les patients se soucient moins du nombre d’avis que de savoir qu’ils sont réels.</li>
     <li><strong>Concevoir pour les deux côtés.</strong> Sans les praticiens, il n’y a pas d’avis à montrer.</li>
