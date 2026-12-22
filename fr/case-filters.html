@@ -95,7 +95,7 @@
   .act p{color:var(--ink-soft); max-width:640px; margin-top:14px;}
 
   .body-section{padding-top:48px; padding-bottom:48px; border-bottom:1px solid var(--line);}
-  .body-section h2{font-size:clamp(1.5rem, 3vw, 2rem); font-weight:600; margin-bottom:16px;}
+  .body-section h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:16px;}
   .body-section h3{font-size:1.2rem; font-weight:600; margin:32px 0 10px;}
   .body-section p{color:var(--ink-soft); max-width:680px;}
   .body-section p + p{margin-top:12px;}
@@ -203,12 +203,6 @@
   </div>
 </section>
 
-<!-- ============ ACT 1 ============ -->
-<section class="wrap act">
-  <div class="num">Partie 1 · 2022</div>
-  <h2>Rendre les filtres visibles</h2>
-</section>
-
 <section class="wrap body-section">
   <h2>Le problème</h2>
   <p>Sur Doctolib, les patients cherchent par spécialité et par ville, puis choisissent un praticien dans une longue liste. Les filtres (disponibilités, honoraires, motif de consultation, langue…) faisaient partie des améliorations les plus demandées par les patients. Ils existaient, mais derrière un unique bouton flottant « Filtrer » en bas des résultats.</p>
@@ -251,9 +245,9 @@
   <p>Huit apps de recherche, de la santé au voyage, placent les filtres en haut des résultats. Six d’entre elles affichent les filtres un par un, sous forme de chips à faire défiler ; Zocdoc et Booking.com utilisent un seul bouton.</p>
   <p><strong>→ Reprendre un modèle que les patients connaissent déjà : des chips au-dessus des résultats.</strong></p>
 </section>
-<div class="wide" style="padding-bottom:0;">
+<div class="wrap">
   <figure>
-    <div class="frame" style="background:#fff;"><div class="apps">
+    <div class="frame" style="background:none; padding:0;"><div class="apps">
       <a href="../assets/filters/apps/zocdoc.png"><img src="../assets/filters/apps/zocdoc.png" width="358" height="812" loading="lazy" alt="Zocdoc — page de résultats avec les filtres en haut"><span>Zocdoc</span></a>
       <a href="../assets/filters/apps/vinted.png"><img src="../assets/filters/apps/vinted.png" width="358" height="812" loading="lazy" alt="Vinted — page de résultats avec les filtres en haut"><span>Vinted</span></a>
       <a href="../assets/filters/apps/uber-eats.png"><img src="../assets/filters/apps/uber-eats.png" width="358" height="812" loading="lazy" alt="Uber Eats — page de résultats avec les filtres en haut"><span>Uber Eats</span></a>
@@ -335,7 +329,7 @@
 </section>
 
 <section class="wrap act">
-  <div class="num">Partie 2 · Vision</div>
+  <div class="num">Vision</div>
   <h2>D’une feature à un système de filtres</h2>
   <p>Le panneau était devenu un long formulaire mêlant boutons radio, cases à cocher et toggles. Chaque nouveau filtre l’aurait encore allongé. J’ai conçu une structure qui passe à l’échelle.</p>
 </section>

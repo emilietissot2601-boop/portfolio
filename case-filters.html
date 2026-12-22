@@ -95,7 +95,7 @@
   .act p{color:var(--ink-soft); max-width:640px; margin-top:14px;}
 
   .body-section{padding-top:48px; padding-bottom:48px; border-bottom:1px solid var(--line);}
-  .body-section h2{font-size:clamp(1.5rem, 3vw, 2rem); font-weight:600; margin-bottom:16px;}
+  .body-section h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:16px;}
   .body-section h3{font-size:1.2rem; font-weight:600; margin:32px 0 10px;}
   .body-section p{color:var(--ink-soft); max-width:680px;}
   .body-section p + p{margin-top:12px;}
@@ -203,12 +203,6 @@
   </div>
 </section>
 
-<!-- ============ ACT 1 ============ -->
-<section class="wrap act">
-  <div class="num">Part 1 · 2022</div>
-  <h2>Making filters visible</h2>
-</section>
-
 <section class="wrap body-section">
   <h2>The problem</h2>
   <p>On Doctolib, patients search by specialty and city, then pick a practitioner from a long list. Filters (availability, fees, visit reason, language…) were among the most requested improvements in patient feedback. They existed, but behind a single floating “Filter” button at the bottom of the results.</p>
@@ -251,9 +245,9 @@
   <p>Eight search apps, from healthcare to travel, keep filters at the top of the results. Six of them show individual filters as chips to scroll through; Zocdoc and Booking.com use a single button.</p>
   <p><strong>→ Follow a pattern patients already know: chips above the results.</strong></p>
 </section>
-<div class="wide" style="padding-bottom:0;">
+<div class="wrap">
   <figure>
-    <div class="frame" style="background:#fff;"><div class="apps">
+    <div class="frame" style="background:none; padding:0;"><div class="apps">
       <a href="assets/filters/apps/zocdoc.png"><img src="assets/filters/apps/zocdoc.png" width="358" height="812" loading="lazy" alt="Zocdoc — search results with filters at the top"><span>Zocdoc</span></a>
       <a href="assets/filters/apps/vinted.png"><img src="assets/filters/apps/vinted.png" width="358" height="812" loading="lazy" alt="Vinted — search results with filters at the top"><span>Vinted</span></a>
       <a href="assets/filters/apps/uber-eats.png"><img src="assets/filters/apps/uber-eats.png" width="358" height="812" loading="lazy" alt="Uber Eats — search results with filters at the top"><span>Uber Eats</span></a>
@@ -335,7 +329,7 @@
 </section>
 
 <section class="wrap act">
-  <div class="num">Part 2 · Vision</div>
+  <div class="num">Vision</div>
   <h2>From a feature to a filter system</h2>
   <p>The panel had grown into a long form mixing radio buttons, checkboxes and toggles. Adding filters would only make it longer. I designed a structure that can scale.</p>
 </section>
