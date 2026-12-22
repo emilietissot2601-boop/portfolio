@@ -153,19 +153,17 @@
   .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
   .label.before{color:var(--ink-soft);}
   .label.after{color:var(--cobalt);}
-  .annotated{display:flex; align-items:flex-start;}
-  .annotated .screen{flex:none; width:260px; max-width:100%; aspect-ratio:375/812; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:18px;}
-  .annotated .screen img{width:100%;}
-  .annotated figcaption{position:relative; flex:1; min-width:0; margin-top:64px; padding-left:56px;}
-  .annotated figcaption::before{content:""; position:absolute; left:0; top:9px; width:44px; height:1px; background:var(--cobalt);}
-  .annotated figcaption::after{content:""; position:absolute; left:-5px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--cobalt);}
-  .annotated .label{text-align:left; margin-bottom:6px;}
-  @media (max-width:960px){
-    .pair:has(.annotated){align-items:end; row-gap:40px;}
-    .annotated{flex-direction:column;}
-    .annotated figcaption{order:-1; flex:none; margin-top:0; padding:0 0 40px;}
-    .annotated figcaption::before{left:24px; top:auto; bottom:0; width:1px; height:28px;}
-    .annotated figcaption::after{left:20px; top:auto; bottom:-5px;}
+  .flow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin-top:32px;}
+  .flow figure{margin:0; display:flex; flex-direction:column;}
+  .flow figcaption{position:relative; flex:1; margin:0; padding-bottom:40px; font-size:0.8rem; line-height:1.45;}
+  .flow figcaption::before{content:""; position:absolute; left:16px; bottom:0; width:1px; height:28px; background:var(--cobalt);}
+  .flow figcaption::after{content:""; position:absolute; left:12px; bottom:-5px; width:9px; height:9px; border-radius:50%; background:var(--cobalt);}
+  .flow .label{text-align:left; margin-bottom:6px;}
+  .flow .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .flow .screen img{display:block; width:100%; height:auto;}
+  @media (max-width:760px){
+    .flow{grid-template-columns:repeat(5,200px); overflow-x:auto; scroll-snap-type:x proximity; margin-right:-20px; padding:0 20px 12px 0;}
+    .flow figure{scroll-snap-align:start;}
   }
   @media (max-width:640px){ .pair{grid-template-columns:1fr;} .pair .frame{height:auto;} .phone{width:220px;} figure .frame{padding:18px;} }
 
@@ -281,9 +279,9 @@
 </div>
 <section class="wrap body-section" style="padding-top:24px;">
   <div class="bridge" style="margin-top:0;">
-    <div class="eyebrow" role="heading" aria-level="3">Conventions</div>
-    <p>Leverage external learning by matching familiar web patterns and expectations (Amélie Boucher, 12 web ergonomics criteria).</p>
-    <p><strong>→ Follow a pattern patients already know: chips above the results.</strong></p>
+    <div class="eyebrow" role="heading" aria-level="3">Main principle: Conventions</div>
+    <p>Leverage external learning by matching familiar web patterns and expectations.<br><em>Amélie Boucher, 12 web ergonomics criteria</em></p>
+    <p><strong><span aria-hidden="true">➡️</span> Follow a pattern patients already know: chips above the results.</strong></p>
   </div>
   <figure>
     <div class="frame plain"><a href="assets/filters/from-to.png"><img src="assets/filters/from-to.png" alt="From a floating “Filter” button at the bottom of the results to a bar of filter chips above them" style="width:100%;"></a></div>
@@ -326,22 +324,32 @@
   </blockquote>
 </section>
 
-<section class="wrap body-section intro">
+<section class="wrap body-section">
   <h2>Our proposal</h2>
   <p>Filters sit above the results as chips, always visible. “Filters” opens them all in one panel; the other chips go straight to a single filter.</p>
-</section>
-<div class="wide">
-  <div class="pair">
-    <figure class="annotated">
-      <a class="screen" href="assets/filters/proposal-srp.png"><img class="phone" src="assets/filters/proposal-srp.png" width="375" height="812" style="height:auto;" alt="French results page with three chips at the top: Filtres, Disponibilités and Secteur"></a>
-      <figcaption><span class="label after">1. See the filters</span><strong>Results page</strong>: the most useful filters are one tap away.</figcaption>
+  <div class="flow" tabindex="0" role="group" aria-label="Our proposal">
+    <figure>
+      <figcaption><span class="label after">1. Default</span>The most useful filters are one tap away.</figcaption>
+      <a class="screen" href="assets/filters/proposal-srp.png"><img src="assets/filters/proposal-srp.png" width="375" height="812" loading="lazy" alt="French results page with three chips at the top: Filtres, Disponibilités and Secteur"></a>
     </figure>
-    <figure class="annotated">
-      <a class="screen" href="assets/filters/proposal-filters.png"><img class="phone" src="assets/filters/proposal-filters.png" width="375" height="812" style="height:auto;" alt="French filter panel: availability from today to the next 14 days, fees, accessibility criteria, and a button to show results"></a>
-      <figcaption><span class="label after">2. Choose</span><strong>Filter panel</strong>: every filter in one place, applied with one button.</figcaption>
+    <figure>
+      <figcaption><span class="label after">2. Pressed</span>The chip changes colour as soon as it's tapped.</figcaption>
+      <a class="screen" href="assets/filters/proposal-pressed.png"><img src="assets/filters/proposal-pressed.png" width="375" height="812" loading="lazy" alt="Same results page: the Filtres chip is tinted blue while pressed"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">3. Open</span>Every filter in one panel.</figcaption>
+      <a class="screen" href="assets/filters/proposal-filters.png"><img src="assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="French filter panel: availability from today to the next 14 days, fees, accessibility criteria, and a button to show results"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">4. Selected</span>A filled checkbox marks the choice.</figcaption>
+      <a class="screen" href="assets/filters/proposal-selected.png"><img src="assets/filters/proposal-selected.png" width="375" height="812" loading="lazy" alt="Filter panel scrolled to the accessibility criteria, with accessible parking ticked"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">5. Applied</span>The chip turns dark and counts active filters.</figcaption>
+      <a class="screen" href="assets/filters/proposal-applied.png"><img src="assets/filters/proposal-applied.png" width="375" height="812" loading="lazy" alt="Results page: the Filtres chip is now dark and reads Filtres (1)"></a>
     </figure>
   </div>
-</div>
+</section>
 
 <section class="wrap body-section">
   <h2>A/B test results</h2>
