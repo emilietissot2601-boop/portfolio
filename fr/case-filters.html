@@ -405,6 +405,28 @@
 <section class="wrap body-section intro">
   <h2>Une liste, un niveau de profondeur</h2>
   <p>Le nouveau panneau liste des <strong>catégories</strong> de filtres, regroupées par thème (disponibilités, prix &amp; assurance, autres). Chacune ouvre un sous-niveau avec le composant le plus adapté : un calendrier pour les dates, un champ de recherche pour les assurances, des cases à cocher pour les choix multiples. Le premier niveau affiche toujours la sélection en cours.</p>
+  <div class="flow" tabindex="0" role="group" aria-label="Une liste, un niveau de profondeur">
+    <figure>
+      <figcaption><span class="label after">1. La liste</span>Les filtres longs tiennent sur une ligne, quel que soit leur nombre d’options.</figcaption>
+      <a class="screen" href="../assets/filters/level-list.png"><img src="../assets/filters/level-list.png" width="375" height="812" loading="lazy" alt="Panneau de filtres : options de disponibilité, puis une ligne pour le secteur de conventionnement et une pour les langues, chacune avec un lien Sélectionner"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">2. Un niveau plus bas</span>Chacun ouvre sa propre page, ici le secteur.</figcaption>
+      <a class="screen" href="../assets/filters/level-sector.png"><img src="../assets/filters/level-sector.png" width="375" height="812" loading="lazy" alt="Sous-niveau avec une flèche retour : liste des secteurs de conventionnement avec cases à cocher et bouton Enregistrer"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">3. Même logique</span>Les langues suivent la même mise en page.</figcaption>
+      <a class="screen" href="../assets/filters/level-languages.png"><img src="../assets/filters/level-languages.png" width="375" height="812" loading="lazy" alt="Sous-niveau des langues parlées : une liste de cases à cocher, aucune cochée"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">4. Sélectionner</span>On coche plusieurs options, puis on enregistre.</figcaption>
+      <a class="screen" href="../assets/filters/level-languages-selected.png"><img src="../assets/filters/level-languages-selected.png" width="375" height="812" loading="lazy" alt="Même liste de langues avec Espagnol et Grec cochés"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">5. Retour à la liste</span>La ligne compte ce qui est sélectionné.</figcaption>
+      <a class="screen" href="../assets/filters/level-list-updated.png"><img src="../assets/filters/level-list-updated.png" width="375" height="812" loading="lazy" alt="Retour au panneau de filtres : la ligne des langues indique 2 langues sélectionnées"></a>
+    </figure>
+  </div>
 </section>
 <section class="wrap body-section intro">
   <h2>Zoom : concevoir le filtre par note</h2>
@@ -414,10 +436,6 @@
 </div>
 
 <section class="wrap body-section intro">
-  <h3 style="margin-top:0;">Moyens de paiement <span class="pill wip">Prévu au T1</span></h3>
-  <p>Carte, espèces, chèque, et des options propres à chaque pays comme le virement et Satispay en Italie.</p>
-</section>
-<section class="wrap body-section intro" style="padding-top:56px;">
   <h3 style="margin-top:0;">Prix <span class="pill wip">Prévu au T1</span></h3>
   <p>Les honoraires comptaient déjà dans la data, surtout pour les patients qui cherchent un psychiatre. Un filtre dédié au prix leur permet de réduire la liste selon leur budget, avant même d’ouvrir un profil.</p>
   <p>C’est encore plus important en Italie, où les patients paient souvent leurs soins eux-mêmes.</p>

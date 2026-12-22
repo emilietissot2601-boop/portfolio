@@ -405,6 +405,28 @@
 <section class="wrap body-section intro">
   <h2>One list, one level deeper</h2>
   <p>The new panel lists filter <strong>categories</strong>, grouped by topic (availability, price &amp; insurance, other). Each opens a sub-level that uses the component best suited to its content: a calendar for dates, a search field for insurers, checkboxes for multiple choices. The main level always shows what's selected.</p>
+  <div class="flow" tabindex="0" role="group" aria-label="One list, one level deeper">
+    <figure>
+      <figcaption><span class="label after">1. List</span>Long filters take one line each, whatever their number of options.</figcaption>
+      <a class="screen" href="assets/filters/level-list.png"><img src="assets/filters/level-list.png" width="375" height="812" loading="lazy" alt="French filter panel: availability options, then one line for the fee sector and one for languages, each with a Sélectionner link"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">2. One level deeper</span>Each opens its own page, here the fee sector.</figcaption>
+      <a class="screen" href="assets/filters/level-sector.png"><img src="assets/filters/level-sector.png" width="375" height="812" loading="lazy" alt="Sub-level with a back arrow: list of fee sectors with checkboxes and an Enregistrer (save) button"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">3. Same pattern</span>Languages follow the same layout.</figcaption>
+      <a class="screen" href="assets/filters/level-languages.png"><img src="assets/filters/level-languages.png" width="375" height="812" loading="lazy" alt="Sub-level for spoken languages: a list of checkboxes, none ticked"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">4. Select</span>Patients can pick several options, then save.</figcaption>
+      <a class="screen" href="assets/filters/level-languages-selected.png"><img src="assets/filters/level-languages-selected.png" width="375" height="812" loading="lazy" alt="Same languages list with Spanish and Greek ticked"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">5. Back to the list</span>The line now counts what's selected.</figcaption>
+      <a class="screen" href="assets/filters/level-list-updated.png"><img src="assets/filters/level-list-updated.png" width="375" height="812" loading="lazy" alt="Back on the filter panel: the languages line now reads 2 langues sélectionnées (2 languages selected)"></a>
+    </figure>
+  </div>
 </section>
 <section class="wrap body-section intro">
   <h2>Zoom: designing the rating filter</h2>
@@ -414,10 +436,6 @@
 </div>
 
 <section class="wrap body-section intro">
-  <h3 style="margin-top:0;">Payment means <span class="pill wip">Planned for Q1</span></h3>
-  <p>Card, cash, cheque, plus country-specific options such as bank transfer and Satispay in Italy.</p>
-</section>
-<section class="wrap body-section intro" style="padding-top:56px;">
   <h3 style="margin-top:0;">Price <span class="pill wip">Planned for Q1</span></h3>
   <p>Fees already mattered in the data, especially for patients looking for a psychiatrist. A dedicated price filter lets them narrow the list to what they can afford before opening a profile.</p>
   <p>It matters even more in Italy, where patients often pay for care themselves.</p>
