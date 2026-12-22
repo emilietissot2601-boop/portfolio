@@ -119,6 +119,8 @@
 
   td .ab{display:block; margin-top:4px; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; font-weight:400; color:var(--ink-soft); white-space:nowrap;}
   @media (max-width:600px){ td .ab{white-space:normal; font-size:0.7rem;} th, td{padding:12px 6px;} }
+  .card:has(> .table-note){display:flex; flex-direction:column;}
+  .body-section .card > p.table-note{margin-top:auto; padding-top:12px;}
   p.table-note{margin-top:12px; font-size:0.85rem; color:var(--ink-soft);}
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
   blockquote p{font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.25rem; line-height:1.4; color:var(--ink) !important;}
@@ -296,12 +298,6 @@
     <div class="eyebrow" role="heading" aria-level="3">Principe clé : Conventions</div>
     <p>S’appuyer sur l’apprentissage externe, en respectant les modèles et les attentes déjà familiers sur le web.<br><em>Amélie Boucher, 12 critères d’ergonomie web</em></p>
     <p><strong><span aria-hidden="true">➡️</span> D’un bouton fixe en bas de la page à une barre de filtres horizontale et défilante au-dessus des résultats.</strong></p>
-  <figure>
-    <div class="fromto">
-      <a href="../assets/filters/bar-before.png"><img src="../assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Avant : un seul bouton de filtre flotte en bas des résultats"></a>
-      <a href="../assets/filters/bar-after.png"><img src="../assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="Après : une barre de chips est placée au-dessus des résultats"></a>
-    </div>
-  </figure>
   </div>
 </section>
 
@@ -408,7 +404,7 @@
 
 <section class="wrap body-section intro">
   <h2>Une liste, un niveau de profondeur</h2>
-  <p>Le nouveau panneau liste des catégories de filtres, regroupées par thème. Chacune ouvre un sous-niveau avec le composant le plus adapté : un calendrier pour les dates, un champ de recherche pour les assurances, des cases à cocher pour les choix multiples. Le premier niveau affiche toujours la sélection en cours.</p>
+  <p>Le nouveau panneau liste des catégories de filtres, regroupées par thème. Chacune ouvre un sous-niveau avec le composant le plus adapté à son contenu. Le premier niveau affiche toujours la sélection en cours.</p>
   <div class="flow" tabindex="0" role="group" aria-label="Une liste, un niveau de profondeur">
     <figure>
       <figcaption><span class="label after">1. La liste</span>Les filtres longs tiennent sur une ligne, quel que soit leur nombre d’options.</figcaption>
@@ -433,8 +429,38 @@
   </div>
 </section>
 <section class="wrap body-section intro">
-  <h2>Zoom : concevoir le filtre par note</h2>
-  <p>Les notes arrivaient en Italie, il fallait donc pouvoir filtrer par note. J’ai commencé par un benchmark des autres apps : bouton radio, case à cocher ou chip, présélection par défaut, granularité, et filtre ou tri.</p>
+  <h2>Zoom : concevoir de nouveaux filtres</h2>
+  <h3>Notes <span class="pill wip">Livré</span></h3>
+  <p>Comme les notes arrivaient en Italie, il fallait un filtre pour réduire la liste aux praticiens bien notés, avant même d’ouvrir un profil.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">Insight 01</div>
+      <h3>54 % consultent les avis avant de réserver</h3>
+      <p>Ils le font la plupart du temps ou à chaque fois avant de voir un spécialiste privé. Filtrer par note intègre cette étape à la recherche.</p>
+      <p class="table-note">Enquête auprès de plus de 280 patients, Italie</p>
+    </div>
+    <div class="card">
+      <div class="k">Insight 02</div>
+      <h3>Les notes, premier signal de confiance</h3>
+      <p>La confiance arrive juste après la localisation dans le choix d’un praticien, et ce sont les avis et les notes qui y pèsent le plus.</p>
+      <p class="table-note">10 entretiens avec des patients, Italie</p>
+    </div>
+  </div>
+  <p style="margin-top:32px;">J’ai exploré plusieurs façons de choisir une note, avant de retenir deux seuils clairs.</p>
+  <div class="flow four" tabindex="0" role="group" aria-label="Filtre par note : deux explorations et la version finale">
+    <figure>
+      <figcaption><span class="label after">A. Chaque étoile</span>Une liste complète de 1 à 5, avec des étoiles pour la parcourir plus vite.</figcaption>
+      <a class="screen" href="../assets/filters/rating-stars.png"><img src="../assets/filters/rating-stars.png" width="375" height="812" loading="lazy" alt="Panneau Ratings : six cases à cocher, de Any à 5 stars, chacune avec des étoiles jaunes"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">B. Des chips</span>Les mêmes choix dans un panneau plus compact.</figcaption>
+      <a class="screen" href="../assets/filters/rating-chips.png"><img src="../assets/filters/rating-chips.png" width="375" height="812" loading="lazy" alt="Panneau Ratings : les six mêmes options sous forme de petits chips avec une case et une étoile"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Version finale</span>Seulement les choix utiles : tous, plus de 4 ou plus de 4,5 étoiles.</figcaption>
+      <a class="screen" href="../assets/filters/rating-final.png"><img src="../assets/filters/rating-final.png" width="375" height="812" loading="lazy" alt="Panneau Ratings : trois boutons radio, tous les praticiens, plus de 4 étoiles, plus de 4,5 étoiles"></a>
+    </figure>
+  </div>
 </section>
 <div class="wide">
 </div>

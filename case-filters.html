@@ -119,6 +119,8 @@
 
   td .ab{display:block; margin-top:4px; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; font-weight:400; color:var(--ink-soft); white-space:nowrap;}
   @media (max-width:600px){ td .ab{white-space:normal; font-size:0.7rem;} th, td{padding:12px 6px;} }
+  .card:has(> .table-note){display:flex; flex-direction:column;}
+  .body-section .card > p.table-note{margin-top:auto; padding-top:12px;}
   p.table-note{margin-top:12px; font-size:0.85rem; color:var(--ink-soft);}
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
   blockquote p{font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.25rem; line-height:1.4; color:var(--ink) !important;}
@@ -296,12 +298,6 @@
     <div class="eyebrow" role="heading" aria-level="3">Main principle: Conventions</div>
     <p>Leverage external learning by matching familiar web patterns and expectations.<br><em>Amélie Boucher, 12 web ergonomics criteria</em></p>
     <p><strong><span aria-hidden="true">➡️</span> From a sticky button at the bottom of the page to a horizontal, scrollable filtering bar above the results.</strong></p>
-  <figure>
-    <div class="fromto">
-      <a href="assets/filters/bar-before.png"><img src="assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Before: a single filter button floats at the bottom of the results"></a>
-      <a href="assets/filters/bar-after.png"><img src="assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="After: a bar of filter chips sits above the results"></a>
-    </div>
-  </figure>
   </div>
 </section>
 
@@ -408,7 +404,7 @@
 
 <section class="wrap body-section intro">
   <h2>One list, one level deeper</h2>
-  <p>The new panel lists filter categories, grouped by topic. Each opens a sub-level that uses the component best suited to its content: a calendar for dates, a search field for insurers, checkboxes for multiple choices. The main level always shows what's selected.</p>
+  <p>The new panel lists filter categories, grouped by topic. Each opens a sub-level that uses the component best suited to its content. The main level always shows what's selected.</p>
   <div class="flow" tabindex="0" role="group" aria-label="One list, one level deeper">
     <figure>
       <figcaption><span class="label after">1. List</span>Long filters take one line each, whatever their number of options.</figcaption>
@@ -433,8 +429,38 @@
   </div>
 </section>
 <section class="wrap body-section intro">
-  <h2>Zoom: designing the rating filter</h2>
-  <p>Ratings were being introduced in Italy, so we needed a way to filter by them. I started with a benchmark of how other apps handle it: radio vs. checkbox vs. chip, default selection, granularity, and whether rating should be a filter or a sort.</p>
+  <h2>Zoom: designing new filters</h2>
+  <h3>Ratings <span class="pill wip">Shipped</span></h3>
+  <p>As ratings were being introduced in Italy, we needed a filter to narrow the list to well-rated practitioners before opening a profile.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">Insight 01</div>
+      <h3>54% check reviews before booking</h3>
+      <p>They do it most of the time or every time before seeing a private specialist. Filtering by rating brings that step into the search itself.</p>
+      <p class="table-note">Survey of 280+ patients, Italy</p>
+    </div>
+    <div class="card">
+      <div class="k">Insight 02</div>
+      <h3>Ratings are the strongest trust signal</h3>
+      <p>Trust comes right after location when patients choose a practitioner, and reviews and ratings weigh the most in it.</p>
+      <p class="table-note">10 patient interviews, Italy</p>
+    </div>
+  </div>
+  <p style="margin-top:32px;">I explored several ways to pick a rating before settling on two clear thresholds.</p>
+  <div class="flow four" tabindex="0" role="group" aria-label="Rating filter: two explorations and the final version">
+    <figure>
+      <figcaption><span class="label after">A. Every star</span>A full list from 1 to 5, with stars to scan it faster.</figcaption>
+      <a class="screen" href="assets/filters/rating-stars.png"><img src="assets/filters/rating-stars.png" width="375" height="812" loading="lazy" alt="Ratings panel: six checkboxes from Any to 5 stars, each with yellow stars"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">B. Chips</span>The same choices in a more compact panel.</figcaption>
+      <a class="screen" href="assets/filters/rating-chips.png"><img src="assets/filters/rating-chips.png" width="375" height="812" loading="lazy" alt="Ratings panel: the same six options as small chips with a checkbox and a star"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Final version</span>Only the useful choices: all, over 4 or over 4.5 stars.</figcaption>
+      <a class="screen" href="assets/filters/rating-final.png"><img src="assets/filters/rating-final.png" width="375" height="812" loading="lazy" alt="Ratings panel: three radio buttons, All practitioners, Ratings over 4 stars, Ratings over 4.5 stars"></a>
+    </figure>
+  </div>
 </section>
 <div class="wide">
 </div>
