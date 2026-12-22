@@ -174,9 +174,8 @@
 
   p.live{margin:28px 0 0;}
   .live a{color:var(--cobalt); font-weight:600; text-underline-offset:4px;}
-  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px;} /* same width as the .apps columns */
+  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px; justify-content:center;} /* same width as the .apps columns */
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
-  .fromto span{display:block; margin-bottom:14px; font-family:'Fraunces', serif; font-size:1.25rem; line-height:1.2;}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
@@ -284,15 +283,15 @@
     </div></div>
   </figure>
 </div>
-<section class="wrap body-section" style="padding-top:24px;">
+<section class="wrap body-section intro" style="padding-top:56px;">
   <div class="bridge" style="margin-top:0;">
     <div class="eyebrow" role="heading" aria-level="3">Main principle: Conventions</div>
     <p>Leverage external learning by matching familiar web patterns and expectations.<br><em>Amélie Boucher, 12 web ergonomics criteria</em></p>
-    <p><strong><span aria-hidden="true">➡️</span> Follow a pattern patients already know: chips above the results.</strong></p>
+    <p><strong><span aria-hidden="true">➡️</span> From a sticky button at the bottom of the page to a horizontal, scrollable filtering bar above the results.</strong></p>
   <figure>
     <div class="fromto">
-      <a href="assets/filters/bar-before.png"><span>From</span><img src="assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Before: a single filter button floats at the bottom of the results"></a>
-      <a href="assets/filters/bar-after.png"><span>To</span><img src="assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="After: a bar of filter chips sits above the results"></a>
+      <a href="assets/filters/bar-before.png"><img src="assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Before: a single filter button floats at the bottom of the results"></a>
+      <a href="assets/filters/bar-after.png"><img src="assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="After: a bar of filter chips sits above the results"></a>
     </div>
   </figure>
   </div>
@@ -311,9 +310,9 @@
       </ul>
     </div>
     <div class="card">
-      <div class="k">What we fixed</div>
+      <div class="k">What was considered an issue</div>
       <ul>
-        <li>3 users missed the filters further down the list.</li>
+        <li>Patients expected to activate their selection by clicking on the backdrop.</li>
         <li>“Reset” confused 3 out of 4, who expected to tap again to deselect.</li>
         <li>The empty state frustrated everyone: it needed a way out.</li>
       </ul>
@@ -368,7 +367,7 @@
     <table>
       <thead><tr><th>Filter</th><th>France</th><th>Germany</th></tr></thead>
       <tbody>
-        <tr><td>Main filters</td><td class="up">+55%<span class="ab">6.7% → 10.4%</span></td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
+        <tr><td>Any filter</td><td class="up">+55%<span class="ab">6.7% → 10.4%</span></td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
         <tr><td>Availability</td><td class="up">+47%<span class="ab">5.8% → 8.5%</span></td><td class="up">+54%<span class="ab">4.9% → 7.5%</span></td></tr>
         <tr><td>Language</td><td class="up">+44%<span class="ab">0.1% → 0.2%</span></td><td class="up">+25%<span class="ab">0.8% → 1%</span></td></tr>
         <tr><td>Insurance</td><td>—</td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>

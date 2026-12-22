@@ -174,9 +174,8 @@
 
   p.live{margin:28px 0 0;}
   .live a{color:var(--cobalt); font-weight:600; text-underline-offset:4px;}
-  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px;} /* same width as the .apps columns */
+  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px; justify-content:center;} /* same width as the .apps columns */
   .fromto a{display:block; text-decoration:none; color:var(--paper);}
-  .fromto span{display:block; margin-bottom:14px; font-family:'Fraunces', serif; font-size:1.25rem; line-height:1.2;}
   .fromto img{display:block; width:100%; height:auto;}
   @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
@@ -284,15 +283,15 @@
     </div></div>
   </figure>
 </div>
-<section class="wrap body-section" style="padding-top:24px;">
+<section class="wrap body-section intro" style="padding-top:56px;">
   <div class="bridge" style="margin-top:0;">
     <div class="eyebrow" role="heading" aria-level="3">Principe clé : Conventions</div>
     <p>S’appuyer sur l’apprentissage externe, en respectant les modèles et les attentes déjà familiers sur le web.<br><em>Amélie Boucher, 12 critères d’ergonomie web</em></p>
-    <p><strong><span aria-hidden="true">➡️</span> Reprendre un modèle que les patients connaissent déjà : des chips au-dessus des résultats.</strong></p>
+    <p><strong><span aria-hidden="true">➡️</span> D’un bouton fixe en bas de la page à une barre de filtres horizontale et défilante au-dessus des résultats.</strong></p>
   <figure>
     <div class="fromto">
-      <a href="../assets/filters/bar-before.png"><span>Avant</span><img src="../assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Avant : un seul bouton de filtre flotte en bas des résultats"></a>
-      <a href="../assets/filters/bar-after.png"><span>Après</span><img src="../assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="Après : une barre de chips est placée au-dessus des résultats"></a>
+      <a href="../assets/filters/bar-before.png"><img src="../assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Avant : un seul bouton de filtre flotte en bas des résultats"></a>
+      <a href="../assets/filters/bar-after.png"><img src="../assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="Après : une barre de chips est placée au-dessus des résultats"></a>
     </div>
   </figure>
   </div>
@@ -311,9 +310,9 @@
       </ul>
     </div>
     <div class="card">
-      <div class="k">Ce qu’on a corrigé</div>
+      <div class="k">Ce qui a posé problème</div>
       <ul>
-        <li>3 participants ont raté les filtres plus bas dans la liste.</li>
+        <li>Les patients s’attendaient à valider leur sélection en cliquant sur l’arrière-plan.</li>
         <li>« Réinitialiser » a dérouté 3 participants sur 4, qui voulaient retaper pour désélectionner.</li>
         <li>L’écran sans résultat frustrait tout le monde : il fallait une porte de sortie.</li>
       </ul>
@@ -368,7 +367,7 @@
     <table>
       <thead><tr><th>Filtre</th><th>France</th><th>Allemagne</th></tr></thead>
       <tbody>
-        <tr><td>Filtres principaux</td><td class="up">+55%<span class="ab">6,7 % → 10,4 %</span></td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
+        <tr><td>Au moins un filtre</td><td class="up">+55%<span class="ab">6,7 % → 10,4 %</span></td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
         <tr><td>Disponibilités</td><td class="up">+47%<span class="ab">5,8 % → 8,5 %</span></td><td class="up">+54%<span class="ab">4,9 % → 7,5 %</span></td></tr>
         <tr><td>Langue</td><td class="up">+44%<span class="ab">0,1 % → 0,2 %</span></td><td class="up">+25%<span class="ab">0,8 % → 1 %</span></td></tr>
         <tr><td>Assurance</td><td>—</td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
