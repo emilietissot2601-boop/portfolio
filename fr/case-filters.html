@@ -139,7 +139,7 @@
   .apps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 24px; width:100%;}
   .apps img{width:100%; height:auto;}
   .apps a{text-decoration:none;}
-  .apps span{display:block; margin-top:10px; font-size:0.84rem; font-weight:500; text-align:center;}
+  .apps span{display:block; margin-top:12px; font-size:0.84rem; color:var(--ink-soft); text-align:center;}
   @media (max-width:760px){ .apps{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px;} }
   figcaption{font-size:0.84rem; color:var(--ink-soft); margin-top:12px; max-width:680px;}
   .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
@@ -217,25 +217,25 @@
       <div class="k">Insight 01</div>
       <h3>L’usage dépend de la spécialité</h3>
       <p>Généralistes (18 %), pédiatres (16 %) et ORL (12 %) arrivent en tête, surtout via le filtre de disponibilité : ce sont des besoins urgents. Pour les psychiatres, ce sont les honoraires et le motif.</p>
-      <div class="so">→ « Disponibilités » passe en premier dans la barre.</div>
+      <div class="so"><span aria-hidden="true">➡️</span> « Disponibilités » passe en premier dans la barre.</div>
     </div>
     <div class="card">
       <div class="k">Insight 02</div>
       <h3>Plus de résultats, plus de filtres</h3>
       <p>L’usage passe de 3,6 % à 15 % à mesure que le nombre de résultats augmente. Avec 77 résultats médians en France contre 18 en Italie, l’impact serait plus fort sur les marchés matures.</p>
-      <div class="so">→ Mesurer d’abord en France et en Allemagne.</div>
+      <div class="so"><span aria-hidden="true">➡️</span> Mesurer d’abord en France et en Allemagne.</div>
     </div>
     <div class="card">
       <div class="k">Insight 03</div>
       <h3>Filtrer va de pair avec réserver</h3>
       <p>Les patients qui filtrent réservent plus souvent. C’est une corrélation, pas une preuve, mais c’était suffisant pour prioriser les filtres dans la roadmap.</p>
-      <div class="so">→ Un A/B test pour vérifier la causalité.</div>
+      <div class="so"><span aria-hidden="true">➡️</span> Un A/B test pour vérifier la causalité.</div>
     </div>
     <div class="card">
       <div class="k">Insight 04</div>
       <h3>Des filtres presque toujours disponibles</h3>
       <p>90 % des recherches ont au moins un filtre disponible, mais peu de patients s’en servaient. L’écart venait de la visibilité, pas d’un manque de filtres.</p>
-      <div class="so">→ Garder les filtres visibles au-dessus des résultats.</div>
+      <div class="so"><span aria-hidden="true">➡️</span> Garder les filtres visibles au-dessus des résultats.</div>
     </div>
   </div>
 </section>
@@ -243,24 +243,25 @@
 <section class="wrap body-section intro">
   <h2>Comment les autres apps affichent les filtres</h2>
   <p>Huit apps de recherche, de la santé au voyage, placent les filtres en haut des résultats. Six d’entre elles affichent les filtres un par un, sous forme de chips à faire défiler ; Zocdoc et Booking.com utilisent un seul bouton.</p>
-  <p><strong>→ Reprendre un modèle que les patients connaissent déjà : des chips au-dessus des résultats.</strong></p>
 </section>
 <div class="wrap">
   <figure>
     <div class="frame" style="background:none; padding:0;"><div class="apps">
-      <a href="../assets/filters/apps/zocdoc.png"><img src="../assets/filters/apps/zocdoc.png" width="358" height="812" loading="lazy" alt="Zocdoc — page de résultats avec les filtres en haut"><span>Zocdoc</span></a>
-      <a href="../assets/filters/apps/vinted.png"><img src="../assets/filters/apps/vinted.png" width="358" height="812" loading="lazy" alt="Vinted — page de résultats avec les filtres en haut"><span>Vinted</span></a>
-      <a href="../assets/filters/apps/uber-eats.png"><img src="../assets/filters/apps/uber-eats.png" width="358" height="812" loading="lazy" alt="Uber Eats — page de résultats avec les filtres en haut"><span>Uber Eats</span></a>
-      <a href="../assets/filters/apps/turo.png"><img src="../assets/filters/apps/turo.png" width="358" height="812" loading="lazy" alt="Turo — page de résultats avec les filtres en haut"><span>Turo</span></a>
-      <a href="../assets/filters/apps/booking.png"><img src="../assets/filters/apps/booking.png" width="358" height="812" loading="lazy" alt="Booking.com — page de résultats avec les filtres en haut"><span>Booking.com</span></a>
-      <a href="../assets/filters/apps/preply.png"><img src="../assets/filters/apps/preply.png" width="358" height="812" loading="lazy" alt="Preply — page de résultats avec les filtres en haut"><span>Preply</span></a>
-      <a href="../assets/filters/apps/airbnb.png"><img src="../assets/filters/apps/airbnb.png" width="358" height="812" loading="lazy" alt="Airbnb — page de résultats avec les filtres en haut"><span>Airbnb</span></a>
-      <a href="../assets/filters/apps/google-maps.png"><img src="../assets/filters/apps/google-maps.png" width="358" height="812" loading="lazy" alt="Google Maps — page de résultats avec les filtres en haut"><span>Google Maps</span></a>
+      <a href="../assets/filters/apps/zocdoc.png"><img src="../assets/filters/apps/zocdoc.png" width="358" height="775" loading="lazy" alt="Zocdoc — page de résultats avec les filtres en haut"><span>Zocdoc</span></a>
+      <a href="../assets/filters/apps/vinted.png"><img src="../assets/filters/apps/vinted.png" width="358" height="775" loading="lazy" alt="Vinted — page de résultats avec les filtres en haut"><span>Vinted</span></a>
+      <a href="../assets/filters/apps/uber-eats.png"><img src="../assets/filters/apps/uber-eats.png" width="358" height="775" loading="lazy" alt="Uber Eats — page de résultats avec les filtres en haut"><span>Uber Eats</span></a>
+      <a href="../assets/filters/apps/turo.png"><img src="../assets/filters/apps/turo.png" width="358" height="775" loading="lazy" alt="Turo — page de résultats avec les filtres en haut"><span>Turo</span></a>
+      <a href="../assets/filters/apps/booking.png"><img src="../assets/filters/apps/booking.png" width="358" height="775" loading="lazy" alt="Booking.com — page de résultats avec les filtres en haut"><span>Booking.com</span></a>
+      <a href="../assets/filters/apps/preply.png"><img src="../assets/filters/apps/preply.png" width="358" height="775" loading="lazy" alt="Preply — page de résultats avec les filtres en haut"><span>Preply</span></a>
+      <a href="../assets/filters/apps/airbnb.png"><img src="../assets/filters/apps/airbnb.png" width="358" height="775" loading="lazy" alt="Airbnb — page de résultats avec les filtres en haut"><span>Airbnb</span></a>
+      <a href="../assets/filters/apps/google-maps.png"><img src="../assets/filters/apps/google-maps.png" width="358" height="775" loading="lazy" alt="Google Maps — page de résultats avec les filtres en haut"><span>Google Maps</span></a>
     </div></div>
-    <figcaption>Pages de résultats avec les filtres en haut. Source : Mobbin.</figcaption>
   </figure>
 </div>
 <section class="wrap body-section" style="padding-top:24px;">
+  <h3>Conventions</h3>
+  <p>S’appuyer sur l’apprentissage externe, en respectant les modèles et les attentes déjà familiers sur le web (Amélie Boucher, 12 critères d’ergonomie web).</p>
+  <p><strong>→ Reprendre un modèle que les patients connaissent déjà : des chips au-dessus des résultats.</strong></p>
   <figure>
     <div class="frame plain"><a href="../assets/filters/from-to.png"><img src="../assets/filters/from-to.png" alt="D’un bouton flottant « Filtrer » en bas des résultats à une barre de filtres en chips au-dessus" style="width:100%;"></a></div>
     <figcaption>V2 : les filtres deviennent une barre de chips au-dessus des résultats, toujours visible.</figcaption>
