@@ -174,6 +174,11 @@
 
   p.live{margin:28px 0 0;}
   .live a{color:var(--cobalt); font-weight:600; text-underline-offset:4px;}
+  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px;} /* same width as the .apps columns */
+  .fromto a{display:block; text-decoration:none; color:var(--paper);}
+  .fromto span{display:block; margin-bottom:14px; font-family:'Fraunces', serif; font-size:1.25rem; line-height:1.2;}
+  .fromto img{display:block; width:100%; height:auto;}
+  @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .bridge .eyebrow{color:rgba(251,247,239,0.6);}
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
@@ -285,7 +290,10 @@
     <p>Leverage external learning by matching familiar web patterns and expectations.<br><em>Amélie Boucher, 12 web ergonomics criteria</em></p>
     <p><strong><span aria-hidden="true">➡️</span> Follow a pattern patients already know: chips above the results.</strong></p>
   <figure>
-    <div class="frame plain"><a href="assets/filters/from-to-transparent.png"><img src="assets/filters/from-to-transparent.png" alt="From a floating “Filter” button at the bottom of the results to a bar of filter chips above them" style="width:100%; max-width:600px; border:0; border-radius:0; background:none;"></a></div>
+    <div class="fromto">
+      <a href="assets/filters/bar-before.png"><span>From</span><img src="assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Before: a single filter button floats at the bottom of the results"></a>
+      <a href="assets/filters/bar-after.png"><span>To</span><img src="assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="After: a bar of filter chips sits above the results"></a>
+    </div>
   </figure>
   </div>
 </section>
@@ -350,10 +358,10 @@
       <a class="screen" href="assets/filters/proposal-applied.png"><img src="assets/filters/proposal-applied.png" width="375" height="812" loading="lazy" alt="Results page: two chips are now dark and read Filtres (1) and Aujourd’hui"></a>
     </figure>
   </div>
-  <p class="live"><a href="https://www.doctolib.fr/dermatologue/france" target="_blank" rel="noopener" title="(opens Doctolib in a new tab)">See the results page for dermatologists in France on Doctolib <span aria-hidden="true">↗</span></a></p>
+  <p class="live"><a href="https://www.doctolib.fr/dermatologue/france" target="_blank" rel="noopener" title="(opens Doctolib in a new tab)"><span aria-hidden="true">🚀</span> See it live!</a></p>
 </section>
 
-<section class="wrap body-section">
+<section class="wrap body-section intro">
   <h2>A/B test results</h2>
   <p>The new filter bar ran for two weeks on 100% of mobile traffic in France and Germany. Filter usage rose sharply and significantly, across almost every filter type.</p>
   <div class="table-wrap">

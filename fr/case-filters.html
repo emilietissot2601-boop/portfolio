@@ -174,6 +174,11 @@
 
   p.live{margin:28px 0 0;}
   .live a{color:var(--cobalt); font-weight:600; text-underline-offset:4px;}
+  .fromto{display:grid; grid-template-columns:repeat(2,calc((100% - 8px) / 4)); gap:0 24px;} /* same width as the .apps columns */
+  .fromto a{display:block; text-decoration:none; color:var(--paper);}
+  .fromto span{display:block; margin-bottom:14px; font-family:'Fraunces', serif; font-size:1.25rem; line-height:1.2;}
+  .fromto img{display:block; width:100%; height:auto;}
+  @media (max-width:760px){ .fromto{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;} }
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .bridge .eyebrow{color:rgba(251,247,239,0.6);}
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
@@ -285,7 +290,10 @@
     <p>S’appuyer sur l’apprentissage externe, en respectant les modèles et les attentes déjà familiers sur le web.<br><em>Amélie Boucher, 12 critères d’ergonomie web</em></p>
     <p><strong><span aria-hidden="true">➡️</span> Reprendre un modèle que les patients connaissent déjà : des chips au-dessus des résultats.</strong></p>
   <figure>
-    <div class="frame plain"><a href="../assets/filters/from-to-transparent.png"><img src="../assets/filters/from-to-transparent.png" alt="D’un bouton flottant « Filtrer » en bas des résultats à une barre de filtres en chips au-dessus" style="width:100%; max-width:600px; border:0; border-radius:0; background:none;"></a></div>
+    <div class="fromto">
+      <a href="../assets/filters/bar-before.png"><span>Avant</span><img src="../assets/filters/bar-before.png" width="750" height="1624" loading="lazy" alt="Avant : un seul bouton de filtre flotte en bas des résultats"></a>
+      <a href="../assets/filters/bar-after.png"><span>Après</span><img src="../assets/filters/bar-after.png" width="750" height="1624" loading="lazy" alt="Après : une barre de chips est placée au-dessus des résultats"></a>
+    </div>
   </figure>
   </div>
 </section>
@@ -350,10 +358,10 @@
       <a class="screen" href="../assets/filters/proposal-applied.png"><img src="../assets/filters/proposal-applied.png" width="375" height="812" loading="lazy" alt="Page de résultats : deux chips sont foncés et affichent Filtres (1) et Aujourd’hui"></a>
     </figure>
   </div>
-  <p class="live"><a href="https://www.doctolib.fr/dermatologue/france" target="_blank" rel="noopener" title="(s’ouvre dans un nouvel onglet)">Voir la page de résultats des dermatologues en France sur Doctolib <span aria-hidden="true">↗</span></a></p>
+  <p class="live"><a href="https://www.doctolib.fr/dermatologue/france" target="_blank" rel="noopener" title="(s’ouvre dans un nouvel onglet)"><span aria-hidden="true">🚀</span> À voir en ligne !</a></p>
 </section>
 
-<section class="wrap body-section">
+<section class="wrap body-section intro">
   <h2>Résultats de l’A/B test</h2>
   <p>La nouvelle barre de filtres a tourné deux semaines sur 100 % du trafic mobile en France et en Allemagne. L’usage des filtres a fortement et significativement augmenté, sur presque tous les types de filtres.</p>
   <div class="table-wrap">
