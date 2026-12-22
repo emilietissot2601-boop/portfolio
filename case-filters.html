@@ -122,7 +122,8 @@
   p.table-note{margin-top:12px; font-size:0.85rem; color:var(--ink-soft);}
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
   blockquote p{font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.25rem; line-height:1.4; color:var(--ink) !important;}
-  blockquote cite{display:block; margin-top:8px; font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
+  blockquote cite::before{content:"👤"; content:"👤" / ""; flex:none; font-size:1rem; line-height:1; letter-spacing:0;}
+  blockquote cite{display:flex; align-items:center; gap:8px; margin-top:8px; font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
 
   table{width:100%; border-collapse:collapse; margin-top:24px; font-size:0.92rem;}
   th, td{text-align:left; padding:12px 10px; border-bottom:1px solid var(--line);}
@@ -271,22 +272,39 @@
   </figure>
 </section>
 
+<section class="wrap body-section intro">
+  <h2>Our proposal</h2>
+  <p>Each filter gets its own chip above the results. Tapping it opens only that filter, and the chip then shows what's selected.</p>
+</section>
+<div class="wide">
+  <div class="pair">
+    <figure>
+      <div class="frame"><span class="label after">1. Choose</span><a href="assets/filters/proposal-panel.png"><img class="phone" src="assets/filters/proposal-panel.png" width="373" height="810" style="height:auto;" alt="Results page with a panel open at the bottom: the availability filter alone, with a specific date selected"></a></div>
+      <figcaption><strong>One chip, one filter</strong>: patients set their availability without leaving the results.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><span class="label after">2. See the results</span><a href="assets/filters/proposal-results.png"><img class="phone" src="assets/filters/proposal-results.png" width="373" height="810" style="height:auto;" alt="Results page with a bar of filter chips: the first one, now dark, shows the selected date"></a></div>
+      <figcaption><strong>Always visible</strong>: the active chip turns dark and shows the chosen value.</figcaption>
+    </figure>
+  </div>
+</div>
+
 <section class="wrap body-section">
   <h2>Testing with patients</h2>
-  <p>I ran moderated usability tests on the mobile app with four patients, two of whom had a visual impairment. They had two missions: modify a visible filter, then find a hidden one (a Spanish-speaking dentist).</p>
+  <p>I ran moderated usability tests on the mobile app with four patients, two of whom had a visual impairment. They had two missions: interact with a visible filter and interact with a hidden one (a Spanish-speaking dentist).</p>
   <div class="split">
     <div class="card">
       <div class="k">What worked</div>
       <ul>
         <li>3 out of 4 found the filter bar right away and scrolled it naturally.</li>
-        <li>Changing a filter was easy for everyone.</li>
-        <li>The layout felt “extremely legible and airy”, even without glasses.</li>
+        <li>Accessing and changing a filter was easy for everyone.</li>
+        <li>The layout felt legible and airy.</li>
       </ul>
     </div>
     <div class="card">
       <div class="k">What we fixed</div>
       <ul>
-        <li>“More filters” was unclear: 3 users missed the filters further down the list.</li>
+        <li>3 users missed the filters further down the list.</li>
         <li>“Reset” confused 3 out of 4, who expected to tap again to deselect.</li>
         <li>The empty state frustrated everyone: it needed a way out.</li>
       </ul>
@@ -294,15 +312,15 @@
   </div>
   <blockquote>
     <p>“The experience is very intuitive, especially the second time: it's fast and efficient.”</p>
-    <cite>Test participant</cite>
+    <cite>Participant 1</cite>
   </blockquote>
   <blockquote>
     <p>“It reminds me of food delivery apps like Uber Eats.”</p>
-    <cite>Test participant</cite>
+    <cite>Participant 2</cite>
   </blockquote>
   <blockquote>
     <p>“I guess I have to scroll because the little bubble is cropped.”</p>
-    <cite>Test participant</cite>
+    <cite>Participant 3</cite>
   </blockquote>
 </section>
 
@@ -313,11 +331,11 @@
     <table>
       <thead><tr><th>Filter</th><th>France</th><th>Germany</th></tr></thead>
       <tbody>
-        <tr><td>Any filter</td><td class="up">+55%<span class="ab">6.7% → 10.4%</span></td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
+        <tr><td>Main filters</td><td class="up">+55%<span class="ab">6.7% → 10.4%</span></td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
         <tr><td>Availability</td><td class="up">+47%<span class="ab">5.8% → 8.5%</span></td><td class="up">+54%<span class="ab">4.9% → 7.5%</span></td></tr>
         <tr><td>Language</td><td class="up">+44%<span class="ab">0.1% → 0.2%</span></td><td class="up">+25%<span class="ab">0.8% → 1%</span></td></tr>
         <tr><td>Insurance</td><td>—</td><td class="up">+44%<span class="ab">9.3% → 13.3%</span></td></tr>
-        <tr><td>Regulation sector</td><td>−8.9%<span class="ab">0.8% → 0.7%</span></td><td>—</td></tr>
+        <tr><td>Regulation sector</td><td class="up">−8.9%<span class="ab">0.8% → 0.7%</span></td><td>—</td></tr>
       </tbody>
     </table>
   </div>

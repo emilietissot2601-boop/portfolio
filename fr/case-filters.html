@@ -122,7 +122,8 @@
   p.table-note{margin-top:12px; font-size:0.85rem; color:var(--ink-soft);}
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
   blockquote p{font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.25rem; line-height:1.4; color:var(--ink) !important;}
-  blockquote cite{display:block; margin-top:8px; font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
+  blockquote cite::before{content:"👤"; content:"👤" / ""; flex:none; font-size:1rem; line-height:1; letter-spacing:0;}
+  blockquote cite{display:flex; align-items:center; gap:8px; margin-top:8px; font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
 
   table{width:100%; border-collapse:collapse; margin-top:24px; font-size:0.92rem;}
   th, td{text-align:left; padding:12px 10px; border-bottom:1px solid var(--line);}
@@ -271,22 +272,39 @@
   </figure>
 </section>
 
+<section class="wrap body-section intro">
+  <h2>Notre proposition</h2>
+  <p>Chaque filtre a son chip au-dessus des résultats. Un tap ouvre uniquement ce filtre, puis le chip affiche ce qui est sélectionné.</p>
+</section>
+<div class="wide">
+  <div class="pair">
+    <figure>
+      <div class="frame"><span class="label after">1. Choisir</span><a href="../assets/filters/proposal-panel.png"><img class="phone" src="../assets/filters/proposal-panel.png" width="373" height="810" style="height:auto;" alt="Page de résultats avec un panneau ouvert en bas : le filtre disponibilités seul, avec une date spécifique sélectionnée"></a></div>
+      <figcaption><strong>Un chip, un filtre</strong> : le patient règle ses disponibilités sans quitter les résultats.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><span class="label after">2. Voir les résultats</span><a href="../assets/filters/proposal-results.png"><img class="phone" src="../assets/filters/proposal-results.png" width="373" height="810" style="height:auto;" alt="Page de résultats avec une barre de chips : le premier, devenu foncé, affiche la date choisie"></a></div>
+      <figcaption><strong>Toujours visible</strong> : le chip actif devient foncé et affiche la valeur choisie.</figcaption>
+    </figure>
+  </div>
+</div>
+
 <section class="wrap body-section">
   <h2>Tester avec des patients</h2>
-  <p>J’ai mené des tests utilisateurs modérés sur l’app mobile avec quatre patients, dont deux avec une déficience visuelle. Deux missions : modifier un filtre visible, puis en trouver un caché (un dentiste hispanophone).</p>
+  <p>J’ai mené des tests utilisateurs modérés sur l’app mobile avec quatre patients, dont deux avec une déficience visuelle. Deux missions : interagir avec un filtre visible et interagir avec un filtre caché (un dentiste hispanophone).</p>
   <div class="split">
     <div class="card">
       <div class="k">Ce qui a marché</div>
       <ul>
         <li>3 sur 4 ont trouvé la barre de filtres tout de suite et l’ont fait défiler naturellement.</li>
-        <li>Modifier un filtre a été facile pour tout le monde.</li>
-        <li>L’interface a été jugée « très lisible et aérée », même sans lunettes.</li>
+        <li>Accéder à un filtre et le modifier a été facile pour tout le monde.</li>
+        <li>L’interface a été jugée lisible et aérée.</li>
       </ul>
     </div>
     <div class="card">
       <div class="k">Ce qu’on a corrigé</div>
       <ul>
-        <li>« Plus de filtres » n’était pas clair : 3 participants ont raté les filtres plus bas dans la liste.</li>
+        <li>3 participants ont raté les filtres plus bas dans la liste.</li>
         <li>« Réinitialiser » a dérouté 3 participants sur 4, qui voulaient retaper pour désélectionner.</li>
         <li>L’écran sans résultat frustrait tout le monde : il fallait une porte de sortie.</li>
       </ul>
@@ -294,15 +312,15 @@
   </div>
   <blockquote>
     <p>« L’expérience est très intuitive, surtout la deuxième fois : c’est rapide et efficace. »</p>
-    <cite>Participant au test</cite>
+    <cite>Participant 1</cite>
   </blockquote>
   <blockquote>
     <p>« Ça me rappelle les applis de livraison de repas comme Uber Eats. »</p>
-    <cite>Participant au test</cite>
+    <cite>Participant 2</cite>
   </blockquote>
   <blockquote>
     <p>« J’imagine que je dois faire défiler, parce que la petite bulle est coupée. »</p>
-    <cite>Participant au test</cite>
+    <cite>Participant 3</cite>
   </blockquote>
 </section>
 
@@ -313,11 +331,11 @@
     <table>
       <thead><tr><th>Filtre</th><th>France</th><th>Allemagne</th></tr></thead>
       <tbody>
-        <tr><td>Tous filtres</td><td class="up">+55%<span class="ab">6,7 % → 10,4 %</span></td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
+        <tr><td>Filtres principaux</td><td class="up">+55%<span class="ab">6,7 % → 10,4 %</span></td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
         <tr><td>Disponibilités</td><td class="up">+47%<span class="ab">5,8 % → 8,5 %</span></td><td class="up">+54%<span class="ab">4,9 % → 7,5 %</span></td></tr>
         <tr><td>Langue</td><td class="up">+44%<span class="ab">0,1 % → 0,2 %</span></td><td class="up">+25%<span class="ab">0,8 % → 1 %</span></td></tr>
         <tr><td>Assurance</td><td>—</td><td class="up">+44%<span class="ab">9,3 % → 13,3 %</span></td></tr>
-        <tr><td>Secteur de conventionnement</td><td>−8,9%<span class="ab">0,8 % → 0,7 %</span></td><td>—</td></tr>
+        <tr><td>Secteur de conventionnement</td><td class="up">−8,9%<span class="ab">0,8 % → 0,7 %</span></td><td>—</td></tr>
       </tbody>
     </table>
   </div>
