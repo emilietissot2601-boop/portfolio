@@ -172,6 +172,8 @@
   .pill{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:0.64rem; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); margin-left:6px; vertical-align:middle;}
   .pill.wip{background:var(--butter); border-color:var(--butter); color:var(--ink);}
 
+  p.live{margin:28px 0 0;}
+  .live a{color:var(--cobalt); font-weight:600; text-underline-offset:4px;}
   .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
   .bridge .eyebrow{color:rgba(251,247,239,0.6);}
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
@@ -340,14 +342,15 @@
       <a class="screen" href="assets/filters/proposal-filters.png"><img src="assets/filters/proposal-filters.png" width="375" height="812" loading="lazy" alt="French filter panel: availability from today to the next 14 days, fees, accessibility criteria, and a button to show results"></a>
     </figure>
     <figure>
-      <figcaption><span class="label after">4. Selected</span>A filled checkbox marks the choice.</figcaption>
-      <a class="screen" href="assets/filters/proposal-selected.png"><img src="assets/filters/proposal-selected.png" width="375" height="812" loading="lazy" alt="Filter panel scrolled to the accessibility criteria, with accessible parking ticked"></a>
+      <figcaption><span class="label after">4. Selected</span>A filled radio button marks the choice.</figcaption>
+      <a class="screen" href="assets/filters/proposal-selected.png"><img src="assets/filters/proposal-selected.png" width="375" height="812" loading="lazy" alt="Same filter panel with “Aujourd’hui” (today) selected under availability"></a>
     </figure>
     <figure>
-      <figcaption><span class="label after">5. Applied</span>The chip turns dark and counts active filters.</figcaption>
-      <a class="screen" href="assets/filters/proposal-applied.png"><img src="assets/filters/proposal-applied.png" width="375" height="812" loading="lazy" alt="Results page: the Filtres chip is now dark and reads Filtres (1)"></a>
+      <figcaption><span class="label after">5. Applied</span>Chips turn dark, with the filter count and the chosen value.</figcaption>
+      <a class="screen" href="assets/filters/proposal-applied.png"><img src="assets/filters/proposal-applied.png" width="375" height="812" loading="lazy" alt="Results page: two chips are now dark and read Filtres (1) and Aujourd’hui"></a>
     </figure>
   </div>
+  <p class="live"><a href="https://www.doctolib.fr/dermatologue/france" target="_blank" rel="noopener" title="(opens Doctolib in a new tab)">See the results page for dermatologists in France on Doctolib <span aria-hidden="true">↗</span></a></p>
 </section>
 
 <section class="wrap body-section">
