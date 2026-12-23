@@ -217,6 +217,12 @@
   @media (max-width:560px){ .lightbox{padding:72px 20px;} .lightbox img{max-height:calc(100vh - 144px); max-height:calc(100dvh - 144px);} .lightbox button{top:14px; right:14px;} }
   @media (prefers-reduced-motion:no-preference){ .lightbox[open], .lightbox[open]::backdrop{animation:lightbox-in .18s ease-out;} }
   @keyframes lightbox-in{from{opacity:0;}}
+  .body-section h3.tensions-title{font-size:1.5rem; margin:48px 0 0;}
+  .table-wrap.tensions{max-width:none;}
+  .tensions td{vertical-align:top; width:50%; padding:16px 16px 16px 0; color:var(--ink-soft);}
+  .tensions th{padding-left:0;}
+  .tensions td strong{display:block; margin-bottom:4px;}
+  @media (max-width:640px){ .tensions thead{display:none;} .tensions tr{display:block; padding:16px 0; border-bottom:1px solid var(--line);} .tensions td{display:block; width:auto; padding:0; border:0;} .tensions td + td{margin-top:8px; padding-left:14px; border-left:3px solid var(--accent); color:var(--ink);} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -296,16 +302,19 @@
       <h3>Enough reviews, without fatigue</h3>
       <p>We needed to reach more patients, including those who book offline, without sending them more e-mails.</p>
     </div>
-    <div class="card">
-      <div class="k">Bias</div>
-      <h3>A score can mislead</h3>
-      <p>Google mostly showed 5-star and 1-star reviews, and our old survey mostly reached happy patients.</p>
-    </div>
-    <div class="card">
-      <div class="k">Practitioners</div>
-      <h3>No reviews without them</h3>
-      <p>They can turn the review e-mail off. If they feel judged, there is nothing left to show.</p>
-    </div>
+  </div>
+  <h3 class="tensions-title">Five tensions in rating a practitioner</h3>
+  <div class="table-wrap tensions">
+    <table>
+      <thead><tr><th>Tension</th><th>How the design answers it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Patients can’t judge everything</strong>They know if they felt listened to, not if the diagnosis was right.</td><td>Questions about what they experienced: listening, clarity, equipment, waiting time.</td></tr>
+        <tr><td><strong>2. One score mixes everything</strong>Two stars: for the delay, or for the consultation?</td><td>A separate rating for each topic.</td></tr>
+        <tr><td><strong>3. Ratings are biased</strong>Google mostly showed 5-star and 1-star reviews, and our old survey mostly reached happy patients.</td><td>Asking after real visits, whether booked online or offline.</td></tr>
+        <tr><td><strong>4. Practitioners can hardly defend themselves</strong>Medical confidentiality limits what they can answer. If they feel judged, they can turn reviews off.</td><td>A 15-day notice before launch, and the choice to opt out.</td></tr>
+        <tr><td><strong>5. A review can reveal health information</strong>A comment may say more than the patient intended.</td><td>A reminder to leave medical details out, and consent before publication.</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 

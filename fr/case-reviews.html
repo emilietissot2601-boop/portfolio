@@ -217,6 +217,12 @@
   @media (max-width:560px){ .lightbox{padding:72px 20px;} .lightbox img{max-height:calc(100vh - 144px); max-height:calc(100dvh - 144px);} .lightbox button{top:14px; right:14px;} }
   @media (prefers-reduced-motion:no-preference){ .lightbox[open], .lightbox[open]::backdrop{animation:lightbox-in .18s ease-out;} }
   @keyframes lightbox-in{from{opacity:0;}}
+  .body-section h3.tensions-title{font-size:1.5rem; margin:48px 0 0;}
+  .table-wrap.tensions{max-width:none;}
+  .tensions td{vertical-align:top; width:50%; padding:16px 16px 16px 0; color:var(--ink-soft);}
+  .tensions th{padding-left:0;}
+  .tensions td strong{display:block; margin-bottom:4px;}
+  @media (max-width:640px){ .tensions thead{display:none;} .tensions tr{display:block; padding:16px 0; border-bottom:1px solid var(--line);} .tensions td{display:block; width:auto; padding:0; border:0;} .tensions td + td{margin-top:8px; padding-left:14px; border-left:3px solid var(--accent); color:var(--ink);} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -296,16 +302,19 @@
       <h3>Assez d’avis, sans lasser</h3>
       <p>Il fallait toucher plus de patients, y compris ceux qui réservent hors ligne, sans leur envoyer plus d’e-mails.</p>
     </div>
-    <div class="card">
-      <div class="k">Biais</div>
-      <h3>Une note peut tromper</h3>
-      <p>Google montrait surtout des 5 étoiles et des 1 étoile, et notre ancienne enquête touchait surtout des patients satisfaits.</p>
-    </div>
-    <div class="card">
-      <div class="k">Praticiens</div>
-      <h3>Pas d’avis sans eux</h3>
-      <p>Ils peuvent désactiver l’e-mail d’avis. S’ils se sentent jugés, il n’y a plus rien à montrer.</p>
-    </div>
+  </div>
+  <h3 class="tensions-title">Noter un praticien : cinq tensions</h3>
+  <div class="table-wrap tensions">
+    <table>
+      <thead><tr><th>Tension</th><th>La réponse du design</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Le patient ne peut pas tout juger</strong>Il sait s’il s’est senti écouté, pas si le diagnostic était bon.</td><td>Des questions sur ce qu’il a vécu : écoute, clarté, équipement, attente.</td></tr>
+        <tr><td><strong>2. Une seule note mélange tout</strong>Deux étoiles : pour le retard, ou pour la consultation ?</td><td>Une note séparée pour chaque sujet.</td></tr>
+        <tr><td><strong>3. Les notes sont biaisées</strong>Google montrait surtout des 5 étoiles et des 1 étoile, et notre ancienne enquête touchait surtout des patients satisfaits.</td><td>Une demande après de vraies visites, réservées en ligne ou non.</td></tr>
+        <tr><td><strong>4. Le praticien peut difficilement se défendre</strong>Le secret médical limite ce qu’il peut répondre. S’il se sent jugé, il peut désactiver les avis.</td><td>Un préavis de 15 jours avant le lancement, et le choix de refuser.</td></tr>
+        <tr><td><strong>5. Un avis peut révéler des informations de santé</strong>Un commentaire en dit parfois plus que le patient ne le voulait.</td><td>Un rappel pour éviter les détails médicaux, et un accord avant publication.</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
