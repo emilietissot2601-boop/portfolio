@@ -249,6 +249,8 @@
   .versus td.par b{color:var(--accent);}
   .versus td small{display:block; margin-top:4px; font-size:0.8rem; color:var(--ink-soft);}
   .versus tbody th{font-family:'Inter', sans-serif; font-size:0.92rem; letter-spacing:0; text-transform:none; color:var(--ink);}
+  .roles td{font-size:0.92rem; color:var(--ink-soft);}
+  .roles tr.on th, .roles tr.on td{color:var(--accent); font-weight:600;}
   @media (max-width:640px){ .versus thead th{font-size:0.6rem; letter-spacing:0.02em;} .versus tbody th{font-size:0.84rem;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
@@ -297,14 +299,30 @@
     </table>
   </div>
   <p style="margin-top:24px;">L’idée arrivait quatrième pour le grand public, et première pour les jeunes parents. <strong>Nous avons choisi un public précis, avec un besoin fort.</strong></p>
-  <h3 class="tests">Utile, mais difficile à faire payer</h3>
-  <p>Une deuxième enquête, auprès d’environ 2&nbsp;000 personnes en France qui gèrent toutes la santé d’au moins un proche, a montré la limite&nbsp;: trouver un service utile ne veut pas dire payer pour l’avoir.</p>
-  <div class="stats tested three">
-    <div class="stat"><div class="n">83&nbsp;%</div><div class="l">jugeaient le service utile ou très utile</div></div>
-    <div class="stat"><div class="n">54&nbsp;%</div><div class="l">fixaient leur limite à un service gratuit</div></div>
-    <div class="stat"><div class="n">20&nbsp;%</div><div class="l">fixaient leur limite à X&nbsp;€ par mois ou plus</div></div>
+  <h3 class="tests">Utile, mais assez pour payer&nbsp;?</h3>
+  <p>Une deuxième enquête a testé une idée de service, en deux versions, auprès de 2&nbsp;055 personnes en France qui gèrent toutes la santé d’au moins un proche. Elle posait deux questions&nbsp;: est-ce utile, et à partir de quel prix est-ce trop cher&nbsp;?</p>
+  <div class="versus" style="margin-top:20px;">
+    <table aria-label="Résultats de l’enquête pour les deux versions">
+      <thead><tr><td></td><th scope="col">Version A</th><th scope="col">Version B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Jugent le service utile ou très utile</th><td class="par"><b>85&nbsp;%</b></td><td class="par"><b>81&nbsp;%</b></td></tr>
+        <tr><th scope="row">Fixent leur limite à un service gratuit</th><td class="par"><b>50&nbsp;%</b></td><td class="par"><b>57&nbsp;%</b></td></tr>
+        <tr><th scope="row">Fixent leur limite à X&nbsp;€ par mois ou plus</th><td class="par"><b>22&nbsp;%</b></td><td class="par"><b>17&nbsp;%</b></td></tr>
+      </tbody>
+    </table>
   </div>
-  <p style="margin-top:20px;">Le design devait donc montrer la valeur avant le prix. La première version était prévue sans paiement.</p>
+  <p style="margin-top:28px;">Les deux versions donnent la même réponse&nbsp;: beaucoup d’intérêt, peu d’envie de payer. Pour décider quoi faire d’une idée comme celle-ci, l’équipe utilisait trois rôles&nbsp;:</p>
+  <div class="versus roles" style="margin-top:12px;">
+    <table aria-label="Les trois rôles possibles d’une idée">
+      <thead><tr><th scope="col">Rôle</th><th scope="col">Ce que disent les gens</th><th scope="col">Ce que ça apporte au produit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Leader</th><td>Beaucoup la veulent, beaucoup paieraient</td><td>C’est la valeur de base, comme la prise de rendez-vous en ligne pour Doctolib</td></tr>
+        <tr class="on"><th scope="row">Filler</th><td>Beaucoup la veulent, peu paieraient</td><td>Elle ajoute de la valeur, mais ne déclenche pas l’achat</td></tr>
+        <tr><th scope="row">Killer</th><td>Peu la veulent, peu paieraient</td><td>Elle apporte peu au produit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:24px;">D’après ces résultats, l’idée ressemblait à un <strong>filler</strong>&nbsp;: utile, mais pas assez pour se vendre seule. Le design devait donc montrer la valeur avant le prix. La première version était prévue sans paiement.</p>
 </section>
 
 <section class="wrap body-section">

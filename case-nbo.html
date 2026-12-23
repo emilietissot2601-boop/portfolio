@@ -249,6 +249,8 @@
   .versus td.par b{color:var(--accent);}
   .versus td small{display:block; margin-top:4px; font-size:0.8rem; color:var(--ink-soft);}
   .versus tbody th{font-family:'Inter', sans-serif; font-size:0.92rem; letter-spacing:0; text-transform:none; color:var(--ink);}
+  .roles td{font-size:0.92rem; color:var(--ink-soft);}
+  .roles tr.on th, .roles tr.on td{color:var(--accent); font-weight:600;}
   @media (max-width:640px){ .versus thead th{font-size:0.6rem; letter-spacing:0.02em;} .versus tbody th{font-size:0.84rem;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
@@ -297,14 +299,30 @@
     </table>
   </div>
   <p style="margin-top:24px;">The idea ranked fourth for the general public, and first for young parents. <strong>We chose a specific audience with a strong need.</strong></p>
-  <h3 class="tests">Useful, but hard to charge for</h3>
-  <p>A second survey, of about 2,000 people in France who all manage the health of at least one relative, showed the limit: finding a service useful doesn’t mean paying for it.</p>
-  <div class="stats tested three">
-    <div class="stat"><div class="n">83%</div><div class="l">found the service useful or very useful</div></div>
-    <div class="stat"><div class="n">54%</div><div class="l">set their limit at a free service</div></div>
-    <div class="stat"><div class="n">20%</div><div class="l">set their price limit at €X a month or more</div></div>
+  <h3 class="tests">Useful, but is it worth paying for?</h3>
+  <p>A second survey tested one service idea, in two versions, with 2,055 people in France who all manage the health of at least one relative. It asked two questions: is it useful, and at what price does it become too expensive?</p>
+  <div class="versus" style="margin-top:20px;">
+    <table aria-label="Survey results for the two versions">
+      <thead><tr><td></td><th scope="col">Version A</th><th scope="col">Version B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Find it useful or very useful</th><td class="par"><b>85%</b></td><td class="par"><b>81%</b></td></tr>
+        <tr><th scope="row">Set their limit at a free service</th><td class="par"><b>50%</b></td><td class="par"><b>57%</b></td></tr>
+        <tr><th scope="row">Set their limit at €X a month or more</th><td class="par"><b>22%</b></td><td class="par"><b>17%</b></td></tr>
+      </tbody>
+    </table>
   </div>
-  <p style="margin-top:20px;">So the design had to show the value before the price. The first version was planned without payment.</p>
+  <p style="margin-top:28px;">Both versions gave the same answer: a lot of interest, little willingness to pay. To decide what to do with an idea like this, the team used three roles:</p>
+  <div class="versus roles" style="margin-top:12px;">
+    <table aria-label="The three roles an idea can play">
+      <thead><tr><th scope="col">Role</th><th scope="col">What people say</th><th scope="col">What it does for the product</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Leader</th><td>Many want it, many would pay</td><td>It is the core value, like online booking for Doctolib</td></tr>
+        <tr class="on"><th scope="row">Filler</th><td>Many want it, few would pay</td><td>It adds value, but doesn’t trigger the purchase</td></tr>
+        <tr><th scope="row">Killer</th><td>Few want it, few would pay</td><td>It adds little to the product</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:24px;">On these results, the idea looked like a <strong>filler</strong>: useful, but not enough to sell on its own. So the design had to show the value before the price. The first version was planned without payment.</p>
 </section>
 
 <section class="wrap body-section">
