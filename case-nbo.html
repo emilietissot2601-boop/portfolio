@@ -213,10 +213,10 @@
   .when{margin:0 0 10px;}
   .map{margin-top:40px;} .map .label{text-align:left; margin-bottom:6px;} .map figcaption{margin:0 0 16px;}
   .map .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .map img{width:100%; height:auto;}
-  .tabs{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:end; margin:18px 0 20px;}
-  .tabs .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .tabs img{display:block; width:100%; height:auto;}
-  .tabs dl{margin:0; font-size:0.86rem; line-height:1.45;} .tabs dt{font-weight:600; color:var(--ink);} .tabs dd{margin:0 0 10px; color:var(--ink-soft);} .tabs dd:last-child{margin-bottom:0;}
-  .tabs .new{color:var(--accent);}
+  .navbar{position:relative; margin:16px 0 14px; border:1px solid var(--line); border-top:0; border-radius:0 0 18px 18px; overflow:hidden; background:#fff;} .navbar img{display:block; width:100%; height:auto;}
+  .navbar.last::after, .navbar.button::after{content:""; position:absolute; border:2px solid var(--accent); border-radius:10px;}
+  .navbar.last::after{left:81%; right:1%; top:50%; bottom:12%;} .navbar.button::after{left:83.5%; right:2.8%; top:6%; bottom:62%; border-radius:50%;}
+  .options .card > p{color:var(--ink); margin-bottom:12px;}
   .body-section .pros{list-style:none; padding:0;}
   .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
   .bridge.learned ul{color:var(--ink);}
@@ -313,7 +313,12 @@
     <div class="card">
       <div class="k">Product</div>
       <h3>A service or a brand?</h3>
-      <p>The offer mixed chat, articles and tracking tools. We first had to decide what we were really proposing before drawing it.</p>
+      <p>We first had to decide what we were really proposing before drawing it.</p>
+    </div>
+    <div class="card">
+      <div class="k">Scope</div>
+      <h3>Many different services and features</h3>
+      <p>A chat, a library with articles, videos and stories, and trackers. Each one works differently, but together they had to feel like a single service.</p>
     </div>
     <div class="card">
       <div class="k">Navigation</div>
@@ -394,7 +399,7 @@
 <section class="wrap body-section">
   <p class="eyebrow when">July to December 2024</p>
   <h2>2. How do you get a worried parent to the right person?</h2>
-  <p>The chat was the most valuable part for parents, and the hardest to design. A few questions come first, so the professional starts with the context.</p>
+  <p><strong>We decided to start with the chat, which would be the most complicated to develop.</strong> The chat was the most valuable part for parents, and the hardest to design. A few questions come first, so the professional starts with the context.</p>
   <p>Then I built a prototype for user testing, with two missions: discovering the service, then using it day to day. The main question: <strong>do parents see the difference between this chat and a message to their own doctor?</strong></p>
   <div class="flow four" tabindex="0" role="group" aria-label="Prototype">
     <figure>
@@ -434,6 +439,9 @@
       <ul><li>Rework the empty page, which looked like an ongoing conversation.</li><li>Say who is answering: 4 parents imagined it could be a robot.</li><li>Try the reverse order: the child first, then the type of exchange.</li><li>Separate the two services more clearly, and help find old messages.</li></ul>
     </div>
   </div>
+  <blockquote><p>“I prefer interactions with practitioners I already know.”</p><cite>A parent, during the tests</cite></blockquote>
+  <blockquote><p>“I have the feeling the conversation is already started.”</p><cite>A parent, during the tests</cite></blockquote>
+  <blockquote><p>“I like writing messages, because I always have a record of it.”</p><cite>A parent, during the tests</cite></blockquote>
   <p style="margin-top:40px;">These screens explore answers to the points to change.</p>
   <div class="flow four" tabindex="0" role="group" aria-label="Screens exploring the points to change">
     <figure>
@@ -449,9 +457,6 @@
       <a class="screen" href="assets/nbo/chat-nurse.png"><img src="assets/nbo/chat-nurse.png" width="375" height="812" loading="lazy" alt="Chat with the childcare team: Amélie Notomb, nurse, introduces herself"></a>
     </figure>
   </div>
-  <blockquote><p>“I prefer interactions with practitioners I already know.”</p><cite>A parent, during the tests</cite></blockquote>
-  <blockquote><p>“I have the feeling the conversation is already started.”</p><cite>A parent, during the tests</cite></blockquote>
-  <blockquote><p>“I like writing messages, because I always have a record of it.”</p><cite>A parent, during the tests</cite></blockquote>
   <div class="bridge">
     <p class="eyebrow">Where does it stand now?</p>
     <p>In late October 2025, Doctolib announced an AI medical assistant, open to parents first. Knowing who is answering, one of the main questions raised in these tests, matters even more today.</p>
@@ -461,25 +466,49 @@
 <section class="wrap body-section">
   <p class="eyebrow when">September to November 2024</p>
   <h2>3. Where does it live in the app?</h2>
-  <p>I compared two ways to add the service to the navigation, and presented them to the leadership team.</p>
-  <div class="split">
+  <p>I compared six ways to add the service to the navigation, and presented them to the leadership team. In every option, Home also shows a card for parents.</p>
+  <div class="split options">
     <div class="card">
       <div class="k">Option A</div>
       <h3>Spread across existing tabs</h3>
-      <div class="tabs">
-        <a class="screen" href="assets/nbo/nav-a.png"><img src="assets/nbo/nav-a.png" width="375" height="948" loading="lazy" alt="Homepage with five tabs: Home, Appointments, Health, Discussions, Account"></a>
-        <dl><dt>Home</dt><dd>A card for parents</dd><dt>Health</dt><dd>Tools and articles</dd><dt>Discussions</dt><dd>Doctors’ messages and expert chat</dd></dl>
-      </div>
+      <div class="navbar"><img src="assets/nbo/nav-tabs.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Discussions, Account"></div>
+      <p>Tools and articles go in Health, the chat goes in Discussions.</p>
       <ul class="pros"><li>+ The easiest way to start</li><li>+ Information is always shown in context</li><li>− Some sections quickly become crowded</li><li>− The service is hard to discover</li></ul>
     </div>
     <div class="card">
       <div class="k">Option B</div>
       <h3>A dedicated “Parents” tab</h3>
-      <div class="tabs">
-        <a class="screen" href="assets/nbo/nav-b.png"><img src="assets/nbo/nav-b.png" width="375" height="948" loading="lazy" alt="The same homepage with a Childcare tab. The account moves to the top right."></a>
-        <dl><dt>Home</dt><dd>A card for parents</dd><dt>Health</dt><dd>Tools and articles</dd><dt>Discussions</dt><dd>Doctors’ messages and expert chat</dd><dt class="new">Childcare (new)</dt><dd>Everything about the baby: chat, tools and articles</dd><dt>Account</dt><dd>Moves to the top of the page</dd></dl>
-      </div>
+      <div class="navbar last"><img src="assets/nbo/nav-parents.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Discussions, Childcare"></div>
+      <p>One tab for everything about the baby: chat, tools and articles. The account moves to the top of the page.</p>
       <ul class="pros"><li>+ The service is highly visible</li><li>+ The tab can grow with the offer</li><li>− Several entry points for the same content</li><li>− Lost space for users who don’t need the service</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option C</div>
+      <h3>A “Premium” tab</h3>
+      <div class="navbar last"><img src="assets/nbo/nav-premium.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Discussions, Premium"></div>
+      <p>One tab for the paid services only. The account moves to the top of the page.</p>
+      <ul class="pros"><li>+ The offer is highly visible</li><li>+ The tab could disappear after sign-up</li><li>− The same offer appears in several places</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option D</div>
+      <h3>A “Content” tab</h3>
+      <div class="navbar last"><img src="assets/nbo/nav-content.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Discussions, Content"></div>
+      <p>Articles get their own tab. Tools stay in Health, the chat in Discussions.</p>
+      <ul class="pros"><li>+ Each part has its own place</li><li>+ It could grow into a health companion</li><li>− Not enough content to start with</li><li>− It puts a lot of weight on one topic</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option E</div>
+      <h3>A “Chat” tab</h3>
+      <div class="navbar last"><img src="assets/nbo/nav-chat.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Messages, Chat"></div>
+      <p>The chat sits next to Messages. Tools and articles go in Health.</p>
+      <ul class="pros"><li>+ A clear line between a chat and a message</li><li>+ It works well if more chats are added</li><li>− Two similar features, two entry points</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option F</div>
+      <h3>A chatbot button</h3>
+      <div class="navbar button"><img src="assets/nbo/nav-chatbot.png" width="375" height="144" loading="lazy" alt="Tab bar: Home, Appointments, Health, Messages, Account, and a round chat button above them"></div>
+      <p>The chat opens from a button on the page. The tabs don’t change.</p>
+      <ul class="pros"><li>+ Users can ask in their own words</li><li>+ Easy to personalize as the offer grows</li><li>− Two similar features, two entry points</li></ul>
     </div>
   </div>
   <p style="margin-top:40px;">The next iteration rethought the whole structure, so that new services could be added later without redesigning the app. Three rules guided it: <strong>Home is for the whole family</strong>, <strong>Health is for one person</strong>, and <strong>content appears where it is useful</strong>.</p>

@@ -213,10 +213,10 @@
   .when{margin:0 0 10px;}
   .map{margin-top:40px;} .map .label{text-align:left; margin-bottom:6px;} .map figcaption{margin:0 0 16px;}
   .map .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .map img{width:100%; height:auto;}
-  .tabs{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:end; margin:18px 0 20px;}
-  .tabs .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .tabs img{display:block; width:100%; height:auto;}
-  .tabs dl{margin:0; font-size:0.86rem; line-height:1.45;} .tabs dt{font-weight:600; color:var(--ink);} .tabs dd{margin:0 0 10px; color:var(--ink-soft);} .tabs dd:last-child{margin-bottom:0;}
-  .tabs .new{color:var(--accent);}
+  .navbar{position:relative; margin:16px 0 14px; border:1px solid var(--line); border-top:0; border-radius:0 0 18px 18px; overflow:hidden; background:#fff;} .navbar img{display:block; width:100%; height:auto;}
+  .navbar.last::after, .navbar.button::after{content:""; position:absolute; border:2px solid var(--accent); border-radius:10px;}
+  .navbar.last::after{left:81%; right:1%; top:50%; bottom:12%;} .navbar.button::after{left:83.5%; right:2.8%; top:6%; bottom:62%; border-radius:50%;}
+  .options .card > p{color:var(--ink); margin-bottom:12px;}
   .body-section .pros{list-style:none; padding:0;}
   .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
   .bridge.learned ul{color:var(--ink);}
@@ -313,7 +313,12 @@
     <div class="card">
       <div class="k">Produit</div>
       <h3>Un service ou une marque ?</h3>
-      <p>L’offre mêlait chat, articles et outils de suivi. Avant de dessiner, il fallait décider ce qu’on proposait vraiment.</p>
+      <p>Avant de dessiner, il fallait décider ce qu’on proposait vraiment.</p>
+    </div>
+    <div class="card">
+      <div class="k">Périmètre</div>
+      <h3>Beaucoup de services et de fonctionnalités</h3>
+      <p>Un chat, une bibliothèque d’articles, de vidéos et de stories, et des outils de suivi. Chacun fonctionne différemment, mais l’ensemble devait former un seul service.</p>
     </div>
     <div class="card">
       <div class="k">Navigation</div>
@@ -394,7 +399,7 @@
 <section class="wrap body-section">
   <p class="eyebrow when">Juillet à décembre 2024</p>
   <h2>2. Comment orienter un parent inquiet vers la bonne personne ?</h2>
-  <p>Le chat était la partie la plus utile pour les parents, et la plus difficile à concevoir. Quelques questions passent en premier, pour que le professionnel démarre avec le contexte.</p>
+  <p><strong>Nous avons décidé de commencer par le chat, qui serait le plus compliqué à développer.</strong> Le chat était la partie la plus utile pour les parents, et la plus difficile à concevoir. Quelques questions passent en premier, pour que le professionnel démarre avec le contexte.</p>
   <p>J’ai ensuite créé un prototype pour les tests utilisateurs, avec deux missions : découvrir le service, puis l’utiliser au quotidien. La question principale : <strong>les parents voient-ils la différence entre ce chat et un message à leur médecin ?</strong></p>
   <div class="flow four" tabindex="0" role="group" aria-label="Prototype">
     <figure>
@@ -434,6 +439,9 @@
       <ul><li>Revoir la page vide, qui ressemblait à une conversation en cours.</li><li>Dire qui répond : 4 parents ont imaginé que ce pouvait être un robot.</li><li>Tester l’ordre inverse : l’enfant d’abord, puis le type d’échange.</li><li>Mieux séparer les deux services et aider à retrouver les anciens messages.</li></ul>
     </div>
   </div>
+  <blockquote><p>« Je préfère échanger avec des praticiens que je connais déjà. »</p><cite>Un parent, pendant les tests</cite></blockquote>
+  <blockquote><p>«&nbsp;J’ai l’impression que la conversation a déjà commencé.&nbsp;»</p><cite>Un parent, pendant les tests</cite></blockquote>
+  <blockquote><p>«&nbsp;J’aime écrire des messages, parce que j’en garde toujours une trace.&nbsp;»</p><cite>Un parent, pendant les tests</cite></blockquote>
   <p style="margin-top:40px;">Ces écrans explorent des réponses aux points à changer.</p>
   <div class="flow four" tabindex="0" role="group" aria-label="Écrans qui explorent les points à changer">
     <figure>
@@ -449,9 +457,6 @@
       <a class="screen" href="../assets/nbo/chat-nurse.png"><img src="../assets/nbo/chat-nurse.png" width="375" height="812" loading="lazy" alt="Chat avec l’équipe petite enfance&nbsp;: Amélie Notomb, infirmière, se présente"></a>
     </figure>
   </div>
-  <blockquote><p>« Je préfère échanger avec des praticiens que je connais déjà. »</p><cite>Un parent, pendant les tests</cite></blockquote>
-  <blockquote><p>«&nbsp;J’ai l’impression que la conversation a déjà commencé.&nbsp;»</p><cite>Un parent, pendant les tests</cite></blockquote>
-  <blockquote><p>«&nbsp;J’aime écrire des messages, parce que j’en garde toujours une trace.&nbsp;»</p><cite>Un parent, pendant les tests</cite></blockquote>
   <div class="bridge">
     <p class="eyebrow">Qu’en est-il maintenant&nbsp;?</p>
     <p>Fin octobre 2025, Doctolib a annoncé un assistant médical par IA, ouvert d’abord aux parents. Savoir qui répond, l’une des grandes questions soulevées par ces tests, compte encore plus aujourd’hui.</p>
@@ -461,25 +466,49 @@
 <section class="wrap body-section">
   <p class="eyebrow when">Septembre à novembre 2024</p>
   <h2>3. Quelle place dans l’app ?</h2>
-  <p>J’ai comparé deux façons d’ajouter le service à la navigation, et je les ai présentées à la direction.</p>
-  <div class="split">
+  <p>J’ai comparé six façons d’ajouter le service à la navigation, et je les ai présentées à la direction. Dans toutes les options, l’accueil affiche aussi une carte pour les parents.</p>
+  <div class="split options">
     <div class="card">
       <div class="k">Option A</div>
       <h3>Répartir dans les onglets existants</h3>
-      <div class="tabs">
-        <a class="screen" href="../assets/nbo/nav-a.png"><img src="../assets/nbo/nav-a.png" width="375" height="948" loading="lazy" alt="Accueil avec cinq onglets&nbsp;: Accueil, Rendez-vous, Santé, Discussions, Compte"></a>
-        <dl><dt>Accueil</dt><dd>Une carte pour les parents</dd><dt>Santé</dt><dd>Outils et articles</dd><dt>Discussions</dt><dd>Messages des médecins et chat avec les experts</dd></dl>
-      </div>
+      <div class="navbar"><img src="../assets/nbo/nav-tabs.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Discussions, Account"></div>
+      <p>Les outils et les articles vont dans Santé, le chat dans Discussions.</p>
       <ul class="pros"><li>+ Le plus simple pour démarrer</li><li>+ L’information s’affiche toujours en contexte</li><li>− Certaines sections se remplissent vite</li><li>− Le service est difficile à découvrir</li></ul>
     </div>
     <div class="card">
       <div class="k">Option B</div>
       <h3>Un onglet dédié « Parents »</h3>
-      <div class="tabs">
-        <a class="screen" href="../assets/nbo/nav-b.png"><img src="../assets/nbo/nav-b.png" width="375" height="948" loading="lazy" alt="Le même accueil avec un onglet Childcare. Le compte passe en haut à droite."></a>
-        <dl><dt>Accueil</dt><dd>Une carte pour les parents</dd><dt>Santé</dt><dd>Outils et articles</dd><dt>Discussions</dt><dd>Messages des médecins et chat avec les experts</dd><dt class="new">Childcare (nouveau)</dt><dd>Tout sur le bébé&nbsp;: chat, outils et articles</dd><dt>Compte</dt><dd>Passe en haut de la page</dd></dl>
-      </div>
+      <div class="navbar last"><img src="../assets/nbo/nav-parents.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Discussions, Childcare"></div>
+      <p>Un onglet pour tout ce qui concerne le bébé&nbsp;: chat, outils et articles. Le compte passe en haut de la page.</p>
       <ul class="pros"><li>+ Le service est très visible</li><li>+ L’onglet peut évoluer avec l’offre</li><li>− Plusieurs accès au même contenu</li><li>− De la place perdue pour ceux qui n’ont pas besoin du service</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option C</div>
+      <h3>Un onglet «&nbsp;Premium&nbsp;»</h3>
+      <div class="navbar last"><img src="../assets/nbo/nav-premium.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Discussions, Premium"></div>
+      <p>Un onglet réservé aux services payants. Le compte passe en haut de la page.</p>
+      <ul class="pros"><li>+ L’offre est très visible</li><li>+ L’onglet pourrait disparaître après l’inscription</li><li>− La même offre apparaît à plusieurs endroits</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option D</div>
+      <h3>Un onglet «&nbsp;Contenus&nbsp;»</h3>
+      <div class="navbar last"><img src="../assets/nbo/nav-content.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Discussions, Content"></div>
+      <p>Les articles ont leur propre onglet. Les outils restent dans Santé, le chat dans Discussions.</p>
+      <ul class="pros"><li>+ Chaque partie a sa place</li><li>+ Il pourrait devenir un compagnon de santé</li><li>− Pas assez de contenus pour démarrer</li><li>− Il donne beaucoup de poids à un seul sujet</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option E</div>
+      <h3>Un onglet «&nbsp;Chat&nbsp;»</h3>
+      <div class="navbar last"><img src="../assets/nbo/nav-chat.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Messages, Chat"></div>
+      <p>Le chat est à côté des Messages. Les outils et les articles vont dans Santé.</p>
+      <ul class="pros"><li>+ Une différence claire entre un chat et un message</li><li>+ Adapté si d’autres chats s’ajoutent</li><li>− Deux fonctions proches, deux accès</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option F</div>
+      <h3>Un bouton chatbot</h3>
+      <div class="navbar button"><img src="../assets/nbo/nav-chatbot.png" width="375" height="144" loading="lazy" alt="Barre d’onglets&nbsp;: Home, Appointments, Health, Messages, Account, et un bouton de chat rond au-dessus"></div>
+      <p>Le chat s’ouvre depuis un bouton sur la page. Les onglets ne changent pas.</p>
+      <ul class="pros"><li>+ Chacun peut demander avec ses propres mots</li><li>+ Facile à personnaliser quand l’offre grandit</li><li>− Deux fonctions proches, deux accès</li></ul>
     </div>
   </div>
   <p style="margin-top:40px;">L’itération suivante a repensé toute la structure, pour pouvoir ajouter d’autres services sans redessiner l’app. Trois règles l’ont guidée : <strong>l’accueil est pour toute la famille</strong>, <strong>Santé est pour une seule personne</strong>, et <strong>les contenus apparaissent là où ils sont utiles</strong>.</p>
