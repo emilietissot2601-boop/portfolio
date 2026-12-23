@@ -32,12 +32,6 @@
     font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
     letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;
   }
-  .tbd{position:relative; border-bottom:1.5px dashed var(--ink-soft);}
-  .tbd::after{
-    content:"draft — à remplacer"; position:absolute; left:0; top:100%;
-    font-family:'IBM Plex Mono', monospace; font-size:0.58rem; letter-spacing:0.04em;
-    text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; padding-top:3px;
-  }
   header.nav{
     position:sticky; top:0; z-index:50; background:rgba(251,247,239,0.9);
     backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
@@ -184,6 +178,10 @@
   .lang span{background:var(--ink); color:var(--paper); font-weight:600;}
   .lang a{opacity:0.65; color:inherit;}
   .lang a:hover{opacity:1;}
+  .body-section ol.order{list-style:none; padding:0; margin:28px 0 0; max-width:none; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; counter-reset:o;}
+  .order li{counter-increment:o; border-top:3px solid var(--accent); padding-top:12px; color:var(--ink); font-weight:600; font-size:0.95rem;}
+  .order li::before{content:counter(o); display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--accent); margin-bottom:2px;}
+  @media (max-width:640px){ .body-section ol.order{grid-template-columns:1fr; gap:14px;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -224,7 +222,6 @@
   <h2>Le problème</h2>
   <p>Le profil praticien, c’est là où le patient décide de réserver ou non. En Italie, cette décision tournait mal bien plus souvent que sur nos marchés matures : <strong>6 % des visites de profil menaient à un rendez-vous, contre 27 % en France et 19 % en Allemagne.</strong></p>
   <p>L’écart persistait même dans des villes bien pourvues comme Milan, ce qui écartait un manque de praticiens. Le problème, c’était la page elle-même.</p>
-  <div class="placeholder">Écran à ajouter : le profil mobile italien avant la refonte</div>
 </section>
 
 <section class="wrap body-section">
@@ -255,7 +252,7 @@
 <section class="wrap body-section">
   <h2>Ce que disaient les patients</h2>
   <p>Dix entretiens avec des patients italiens ont révélé un ordre clair dans leur choix d’un praticien. Il est devenu la colonne vertébrale du projet.</p>
-  <div class="placeholder">Schéma à ajouter : Localisation → Confiance → Expertise → Prix → Disponibilités</div>
+  <ol class="order"><li>Localisation</li><li>Confiance</li><li>Expertise</li><li>Prix</li><li>Disponibilités</li></ol>
   <p style="margin-top:20px;"><strong>La localisation passe en premier</strong>, puis la confiance, où les avis et les notes sont le signal le plus fort. Les patients abandonnaient un profil quand l’expertise du praticien n’était pas claire.</p>
 </section>
 
@@ -268,7 +265,6 @@
     <li><strong>Un bouton de réservation qui reste visible</strong> au scroll</li>
     <li><strong>Les boutons d’ouverture en bas</strong> de chaque section</li>
   </ul>
-  <div class="placeholder">Visuel à ajouter : benchmark des pages profil concurrentes</div>
 </section>
 
 <!-- ============ ACTE 2 ============ -->
@@ -303,135 +299,108 @@
       <div class="top"><span class="k">Expérimentation 01</span><span class="res up">+3,4 %</span></div>
       <h3>Refonte de la lisibilité</h3>
       <p>Des boutons explicites « Voir les X » en bas de chaque carte, des sections fusionnées, les horaires affichés en entier.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Rendre le contenu existant accessible paie.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 02</span><span class="res up">+5,1 %</span></div>
       <h3>Bouton « Réserver » toujours visible</h3>
       <p>Le bouton de réservation reste visible sur mobile pendant le scroll.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> +11 % de patients dans le parcours de réservation, le seul changement à faire autant bouger les entrées.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 03</span><span class="res up">+2,9 %</span></div>
       <h3>Section Expertise</h3>
       <p>L’expertise affichée par défaut en pastilles, plutôt que cachée dans un long texte.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> +3,3 % pour les généralistes et pédiatres (significatif) : le contenu utile à la décision aide.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 04</span><span class="res down">−4,1 % / stable</span></div>
       <h3>Lignes de résumé dans l’en-tête</h3>
       <p>Jusqu’à trois lignes sous le nom (avis, prix, expertise), testées en deux versions.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> La ligne prix n’a été touchée que par 7 à 8 % des patients : plus d’infos en haut ne fait pas plus de rendez-vous.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 05</span><span class="res down">−5,6 %</span></div>
       <h3>Carte sur le profil</h3>
       <p>La carte du praticien visible dès l’arrivée au lieu d’être derrière « Voir plus ».</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> +1,3 % pour les généralistes et pédiatres. La localisation compte, mais pas comme grand affichage.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 06</span><span class="res flat">Pas d’effet</span></div>
       <h3>Réorganisation des sections</h3>
       <p>Les sections du profil réordonnées selon l’ordre de décision des patients.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Réorganiser ce qu’on montre déjà ne change pas la décision.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 07</span><span class="res flat">Pas d’effet</span></div>
       <h3>Meet the team</h3>
       <p>Chiffres clés, filtres par spécialité et cartes praticien sur les profils d’établissement.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Utile pour naviguer, mais sans effet sur les rendez-vous.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 08</span><span class="res flat">Pas d’effet</span></div>
       <h3>Similar places nearby</h3>
       <p>Un carrousel de cinq alternatives proches en bas du profil.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Proposer « d’autres options » sur un profil n’ajoute pas de rendez-vous.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 09</span><span class="res flat">Pas d’effet</span></div>
       <h3>Timeline parcours & formations</h3>
       <p>Le parcours et les formations affichés en timeline.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> +2,2 % d’entrées dans le parcours, mais le contenu en bas de page atteint rarement les patients.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 10</span><span class="res flat">Pas d’effet</span></div>
       <h3>Section photos</h3>
       <p>Une galerie du cabinet sur le profil.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Vue par environ 24 % des visiteurs seulement : trop peu pour conclure.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 11</span><span class="res down">−4,9 % / +3,4 %</span></div>
       <h3>Téléphone sur la carte du profil</h3>
       <p>Afficher ou masquer le numéro du cabinet à côté du bouton de réservation.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Une porte de sortie facile concurrence la réservation en ligne.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 12</span><span class="res down">−6,5 %</span></div>
       <h3>Recherche carte en premier</h3>
       <p>Les résultats de recherche ouverts sur une carte plutôt qu’une liste.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> +9 % pour les généralistes et pédiatres : les spécialistes payants réagissent à l’inverse.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 13</span><span class="res flat">Classement ↑</span></div>
       <h3>Tri par pertinence V2</h3>
       <p>Un nouveau classement des résultats de recherche.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Le praticien réservé arrive n°1 dans 42 % des recherches (contre 37 %), sans changement du total de rendez-vous.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Expérimentation 14</span><span class="res flat">Livré</span></div>
       <h3>Filtre notes Google</h3>
       <p>Un filtre sur les notes Google dans les résultats.</p>
-      <div class="ph">Écran à ajouter</div>
       <p class="read"><strong>Lecture :</strong> Pas encore de preuve que les filtres convertissent.</p>
     </article>
   </div>
 </section>
 
-<section class="wrap body-section intro">
+<section class="wrap body-section">
   <h2>La base : rendre le contenu trouvable</h2>
   <p>Avant d’ajouter quoi que ce soit, j’ai rendu le contenu existant facile à trouver. Chaque bouton d’ouverture est passé en bas de sa carte et dit ce qu’il ouvre (« Voir les 6 formations » plutôt que « Voir plus »). Localisation et accessibilité ont fusionné en une seule carte. Les horaires, qui avaient le plus fort taux de clic sur « Voir plus », sont désormais entièrement visibles.</p>
   <p>Cette mise en page est devenue la base sur laquelle tous les autres changements viennent se brancher.</p>
   <div class="result-note"><span class="res up">+3,4 %</span><p><strong>Résultat :</strong> +3,4 % de rendez-vous une fois le contenu plus facile à atteindre.</p></div>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure><div class="placeholder" style="margin-top:0;">Avant</div><figcaption>« Voir plus » dans le coin, contenu replié.</figcaption></figure>
-    <figure><div class="placeholder" style="margin-top:0;">Après</div><figcaption>Des boutons explicites en bas de chaque carte.</figcaption></figure>
-  </div>
-</div>
 
-<section class="wrap body-section intro">
+<section class="wrap body-section">
   <h2>Zoom : l’en-tête du profil</h2>
   <p>Sur mobile, le haut du profil n’affichait qu’un nom, une photo, une spécialité et parfois une note. Il fallait parcourir toute la page pour en savoir plus.</p>
   <p>Le nouvel en-tête ajoute jusqu’à trois lignes sous le nom : <strong>la note et le nombre d’avis</strong> (avec les années d’expérience), <strong>le premier motif de consultation et son prix</strong>, et <strong>l’expertise</strong>, ou la taille de l’équipe pour un établissement. Chaque ligne n’apparaît que si la donnée existe : aucun état vide. Un tap ouvre le même détail que la section correspondante plus bas.</p>
   <p>Une barre de navigation fixe et swipeable sous l’en-tête liste uniquement les sections présentes sur ce profil.</p>
   <div class="result-note"><span class="res down">−4,1 % / stable</span><p><strong>Résultat :</strong> la première version a fait baisser les rendez-vous de 4,1 %, la seconde est restée stable. La ligne prix n’a été touchée que par 7 à 8 % des patients : plus d’infos en haut ne fait pas plus de rendez-vous.</p></div>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure><div class="placeholder" style="margin-top:0;">En-tête avant</div></figure>
-    <figure><div class="placeholder" style="margin-top:0;">En-tête après + navigation</div></figure>
-  </div>
-</div>
 
 <section class="wrap body-section intro">
   <h2>Zoom : une carte qu’on voit vraiment</h2>
   <p>La localisation est la première chose que regardent les patients italiens, mais la carte était cachée derrière un « Voir plus » ouvert par 3 % d’entre eux. Elle s’affiche maintenant dès l’arrivée, avec le bouton « Voir l’itinéraire » juste à côté.</p>
   <p>Le consentement reste obligatoire : les patients qui ne l’ont pas encore donné voient un court message dans la zone de la carte. En entretien, les patients italiens l’acceptaient volontiers quand l’intérêt était clair.</p>
-  <div class="placeholder">Écran à ajouter : la carte de localisation avec la carte visible et le consentement</div>
   <div class="result-note"><span class="res down">−5,6 %</span><p><strong>Résultat :</strong> les rendez-vous chez les spécialistes payants ont baissé de 5,6 % (+1,3 % pour les généralistes et pédiatres), alors que les patients plaçaient la localisation en tête en entretien.</p></div>
 </section>
 
@@ -449,7 +418,6 @@
       <p>Beaucoup de patients venus de Google retournaient à leurs résultats quand un profil ne leur convenait pas. Un carrousel en bas de page propose maintenant jusqu’à cinq alternatives proches.</p>
     </div>
   </div>
-  <div class="placeholder">Écrans à ajouter : Meet the team et Similar places nearby</div>
   <div class="result-note"><span class="res flat">Pas d’effet</span><p><strong>Résultat :</strong> ni Meet the team ni Similar places nearby n’ont changé significativement les rendez-vous. Réorganiser et proposer des alternatives n’a pas changé la décision.</p></div>
 </section>
 

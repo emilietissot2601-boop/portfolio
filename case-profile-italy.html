@@ -32,12 +32,6 @@
     font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
     letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;
   }
-  .tbd{position:relative; border-bottom:1.5px dashed var(--ink-soft);}
-  .tbd::after{
-    content:"draft — to be replaced"; position:absolute; left:0; top:100%;
-    font-family:'IBM Plex Mono', monospace; font-size:0.58rem; letter-spacing:0.04em;
-    text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; padding-top:3px;
-  }
   header.nav{
     position:sticky; top:0; z-index:50; background:rgba(251,247,239,0.9);
     backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
@@ -184,6 +178,10 @@
   .lang span{background:var(--ink); color:var(--paper); font-weight:600;}
   .lang a{opacity:0.65; color:inherit;}
   .lang a:hover{opacity:1;}
+  .body-section ol.order{list-style:none; padding:0; margin:28px 0 0; max-width:none; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; counter-reset:o;}
+  .order li{counter-increment:o; border-top:3px solid var(--accent); padding-top:12px; color:var(--ink); font-weight:600; font-size:0.95rem;}
+  .order li::before{content:counter(o); display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--accent); margin-bottom:2px;}
+  @media (max-width:640px){ .body-section ol.order{grid-template-columns:1fr; gap:14px;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -224,7 +222,6 @@
   <h2>The problem</h2>
   <p>The practitioner profile is where a patient decides whether to book. In Italy, that decision went the wrong way far more often than in our mature markets: <strong>6% of profile visits led to a booking, against 27% in France and 19% in Germany.</strong></p>
   <p>The gap held even in well-supplied cities such as Milan, which ruled out a lack of practitioners. The problem was the page itself.</p>
-  <div class="placeholder">Screen to add: the Italian mobile profile before the redesign</div>
 </section>
 
 <section class="wrap body-section">
@@ -255,7 +252,7 @@
 <section class="wrap body-section">
   <h2>What patients told us</h2>
   <p>Ten interviews with Italian patients revealed a clear order in how they choose a practitioner. It became the backbone of the whole project.</p>
-  <div class="placeholder">Diagram to add: Location → Trust → Expertise → Price → Availability</div>
+  <ol class="order"><li>Location</li><li>Trust</li><li>Expertise</li><li>Price</li><li>Availability</li></ol>
   <p style="margin-top:20px;"><strong>Location comes first</strong>, then trust, where reviews and ratings are the strongest signal. Patients dropped profiles when a practitioner's expertise was unclear.</p>
 </section>
 
@@ -268,7 +265,6 @@
     <li><strong>A sticky booking button</strong> while scrolling</li>
     <li><strong>Expand actions at the bottom</strong> of each section</li>
   </ul>
-  <div class="placeholder">Visual to add: benchmark of competitor profile pages</div>
 </section>
 
 <!-- ============ ACT 2 ============ -->
@@ -303,135 +299,108 @@
       <div class="top"><span class="k">Experiment 01</span><span class="res up">+3.4%</span></div>
       <h3>Discoverability redesign</h3>
       <p>Explicit “See all X” buttons at the bottom of each card, merged sections, opening hours shown in full.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> Making existing content reachable pays off.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 02</span><span class="res up">+5.1%</span></div>
       <h3>Sticky “Book” button</h3>
       <p>The booking button stays visible on mobile while patients scroll the profile.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> +11% more patients entering the booking funnel, the only change that moved entries that much.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 03</span><span class="res up">+2.9%</span></div>
       <h3>Expertise section</h3>
       <p>Expertise shown by default as pills, instead of hidden in long text.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> +3.3% for GPs and paediatricians (significant): decision content helps.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 04</span><span class="res down">−4.1% / flat</span></div>
       <h3>Hero summary rows</h3>
       <p>Up to three rows under the name (reviews, price, expertise), tested in two versions.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> The price row was tapped by only 7–8% of patients: more information up front isn’t more bookings.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 05</span><span class="res down">−5.6%</span></div>
       <h3>Map on the profile</h3>
       <p>The practitioner’s map visible on page load instead of behind “See more”.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> +1.3% for GPs and paediatricians. Location matters, but not as a big display.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 06</span><span class="res flat">No effect</span></div>
       <h3>Section reorder</h3>
       <p>Profile sections reordered to follow the patient decision order.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> Re-arranging what we already show doesn’t change the decision.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 07</span><span class="res flat">No effect</span></div>
       <h3>Meet the team</h3>
       <p>Key figures, specialty filters and practitioner cards on establishment profiles.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> Useful for navigation, but it didn’t move bookings.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 08</span><span class="res flat">No effect</span></div>
       <h3>Similar places nearby</h3>
       <p>A carousel of up to five comparable providers at the bottom of the profile.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> “Other options” on a profile don’t add bookings.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 09</span><span class="res flat">No effect</span></div>
       <h3>Training & experience timeline</h3>
       <p>Experience and training shown as a timeline.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> +2.2% funnel entries, but content far down the page rarely reaches patients.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 10</span><span class="res flat">No effect</span></div>
       <h3>Pictures section</h3>
       <p>A gallery of the practice on the profile.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> Seen by only ~24% of visitors: too low a reach to conclude.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 11</span><span class="res down">−4.9% / +3.4%</span></div>
       <h3>Phone number on the profile card</h3>
       <p>Showing vs. hiding the practice phone number next to the booking button.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> An easy way out of the flow competes with online booking.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 12</span><span class="res down">−6.5%</span></div>
       <h3>Map-first search</h3>
       <p>Search results opening on a map instead of a list.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> +9% for GPs and paediatricians: paid specialists react the opposite way.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 13</span><span class="res flat">Ranking ↑</span></div>
       <h3>Relevance sort V2</h3>
       <p>A new ranking of search results.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> The booked practitioner ranks #1 in 42% of searches (vs 37%), with no change in total bookings.</p>
     </article>
     <article class="exp">
       <div class="top"><span class="k">Experiment 14</span><span class="res flat">Shipped</span></div>
       <h3>Google ratings filter</h3>
       <p>A filter on Google ratings in search results.</p>
-      <div class="ph">Screen to add</div>
       <p class="read"><strong>Reading:</strong> No evidence yet that filters convert.</p>
     </article>
   </div>
 </section>
 
-<section class="wrap body-section intro">
+<section class="wrap body-section">
   <h2>The foundation: making content discoverable</h2>
   <p>Before adding anything, I made existing content findable. Every expand button moved to the bottom of its card and now says what it opens (“See all 6 trainings” rather than “See more”). Location and accessibility merged into one card. Opening hours, which had the highest “See more” click rate, are now fully visible.</p>
   <p>This layout became the base every other change plugs into.</p>
   <div class="result-note"><span class="res up">+3.4%</span><p><strong>Result:</strong> bookings went up 3.4% once content was easier to reach.</p></div>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure><div class="placeholder" style="margin-top:0;">Before</div><figcaption>“See more” in the corner, content collapsed.</figcaption></figure>
-    <figure><div class="placeholder" style="margin-top:0;">After</div><figcaption>Explicit expand buttons at the bottom of each card.</figcaption></figure>
-  </div>
-</div>
 
-<section class="wrap body-section intro">
+<section class="wrap body-section">
   <h2>Zoom: the profile hero</h2>
   <p>On mobile, the top of the profile only showed a name, a photo, a specialty and sometimes a rating. Patients had to scroll the whole page to learn anything else.</p>
   <p>The new hero adds up to three rows right below the name: <strong>rating and review count</strong> (plus years of experience), <strong>the first visit reason and its price</strong>, and <strong>expertise</strong>, or the team size for an establishment. Each row only shows when the data exists, so there are no empty states. Tapping a row opens the same detail as the matching section further down.</p>
   <p>A sticky, swipeable navigation bar under the hero lists only the sections this profile actually has.</p>
   <div class="result-note"><span class="res down">−4.1% / flat</span><p><strong>Result:</strong> the first version lowered bookings by 4.1%, the second was flat. The price row was tapped by only 7–8% of patients: more information up front isn’t more bookings.</p></div>
 </section>
-<div class="wide">
-  <div class="pair">
-    <figure><div class="placeholder" style="margin-top:0;">Hero before</div></figure>
-    <figure><div class="placeholder" style="margin-top:0;">Hero after + anchor navigation</div></figure>
-  </div>
-</div>
 
 <section class="wrap body-section intro">
   <h2>Zoom: a map you can actually see</h2>
   <p>Location is the first thing Italian patients look at, yet the map sat behind a “See more” that 3% of them opened. The map now shows on page load, with the “See itinerary” button next to it.</p>
   <p>Map consent remains mandatory: patients who haven't consented see a short prompt in the map area. In interviews, Italian patients accepted it readily when the value was clear.</p>
-  <div class="placeholder">Screen to add: location card with the visible map and consent prompt</div>
   <div class="result-note"><span class="res down">−5.6%</span><p><strong>Result:</strong> bookings with paid specialists dropped 5.6% (+1.3% for GPs and paediatricians), although patients ranked location first in interviews.</p></div>
 </section>
 
@@ -449,7 +418,6 @@
       <p>Many patients arriving from Google went back to their results when a profile wasn't the right fit. A carousel at the bottom of the page now suggests up to five comparable providers nearby.</p>
     </div>
   </div>
-  <div class="placeholder">Screens to add: Meet the team and Similar places nearby</div>
   <div class="result-note"><span class="res flat">No effect</span><p><strong>Result:</strong> neither Meet the team nor Similar places nearby changed bookings significantly. Re-arranging and adding options didn’t change the decision.</p></div>
 </section>
 
