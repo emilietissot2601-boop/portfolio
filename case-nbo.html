@@ -235,6 +235,17 @@
   .rules .k{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
   .rules h3{margin:8px 0 6px;} .rules p{margin:0; font-size:0.92rem;}
   @media (max-width:760px){ .body-section ol.studio{grid-template-columns:1fr; gap:20px;} }
+  /* Audience survey */
+  .duo{margin-top:28px;}
+  .duo .key{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:0.84rem; color:var(--ink); margin-bottom:20px;}
+  .duo .key i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px; vertical-align:-1px;}
+  .duo .all{background:#B9B3C9;} .duo .par{background:var(--accent);}
+  .duo-row{display:grid; grid-template-columns:200px minmax(0,1fr); gap:4px 20px; align-items:center; padding:12px 0; border-top:1px solid var(--line);}
+  .duo-row .name{font-size:0.92rem; color:var(--ink);} .duo-row.first .name{font-weight:600;}
+  .duo-bar{display:flex; align-items:center; gap:10px; font-size:0.84rem; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.5;}
+  .duo-bar span{display:block; height:10px; border-radius:0 4px 4px 0;}
+  .duo-row.first .duo-bar:last-child{font-weight:600;}
+  @media (max-width:640px){ .duo-row{grid-template-columns:1fr;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -301,6 +312,22 @@
     <div class="stat"><div class="n">20%</div><div class="l">set their price limit at €X a month or more</div></div>
   </div>
   <p style="margin-top:20px;">So the design had to show the value before the price. The first version was planned without payment.</p>
+</section>
+
+<section class="wrap body-section" id="audience">
+  <p class="eyebrow when">January 2024</p>
+  <h2>Why start with parents?</h2>
+  <p>Five service ideas were tested with 2,022 adults in France, without mentioning Doctolib. Among everyone, the service for parents came fourth. Among expecting parents and parents of children under 3, <strong>it came first</strong>.</p>
+  <figure class="duo">
+    <div class="key"><span><i class="all"></i>Everyone</span><span><i class="par"></i>Expecting parents and parents of children under 3</span></div>
+    <div class="duo-row first"><div class="name">Service for parents</div><div><div class="duo-bar"><span class="all" style="width:45.5%"></span>35%</div><div class="duo-bar"><span class="par" style="width:81.9%"></span>63%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 1</div><div><div class="duo-bar"><span class="all" style="width:70.2%"></span>54%</div><div class="duo-bar"><span class="par" style="width:79.3%"></span>61%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 2</div><div><div class="duo-bar"><span class="all" style="width:67.6%"></span>52%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 3</div><div><div class="duo-bar"><span class="all" style="width:58.5%"></span>45%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 4</div><div><div class="duo-bar"><span class="all" style="width:36.4%"></span>28%</div><div class="duo-bar"><span class="par" style="width:74.1%"></span>57%</div></div></div>
+    <figcaption style="margin-top:20px;">Share of people who would like or really like each service. Online survey, France, January 2024. Expecting parents and parents of children under 3 made up about 10% of respondents, so around 200 people.</figcaption>
+  </figure>
+  <p style="margin-top:28px;">These parents were also more willing to pay for it: 43%, compared with 24% of all respondents. A clear need, in a precise audience: a good place to start.</p>
 </section>
 
 <section class="wrap act">
