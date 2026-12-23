@@ -87,6 +87,7 @@
   .act .num{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:600;}
   .act h2{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; margin-top:10px; max-width:700px;}
   .act p{color:var(--ink-soft); max-width:640px; margin-top:14px;}
+  .act strong{color:var(--ink); font-weight:600;}
 
   .body-section{padding-top:48px; padding-bottom:48px; border-bottom:1px solid var(--line);}
   .body-section h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:16px;}
@@ -108,6 +109,7 @@
   .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px;}
   .split .card ul{margin:8px 0 0; padding-left:18px; font-size:0.92rem; color:var(--ink-soft);}
   .split .card li + li{margin-top:6px;}
+  .split.stack{grid-template-columns:1fr; margin-top:0;}
   @media (max-width:640px){ .split{grid-template-columns:1fr;} }
 
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
@@ -240,6 +242,14 @@
   .duo-bar span{display:block; height:10px; border-radius:0 4px 4px 0;}
   .duo-row.first .duo-bar:last-child{font-weight:600;}
   @media (max-width:640px){ .duo-row{grid-template-columns:1fr;} }
+  .versus{margin-top:36px; max-width:none;}
+  .versus table{margin-top:12px; table-layout:fixed;}
+  .versus th, .versus td{padding:14px 12px 14px 0; vertical-align:top;}
+  .versus td b{display:block; font-family:'Fraunces', serif; font-size:1.5rem; line-height:1.1; font-weight:700; color:var(--ink-soft);}
+  .versus td.par b{color:var(--accent);}
+  .versus td small{display:block; margin-top:4px; font-size:0.8rem; color:var(--ink-soft);}
+  .versus tbody th{font-family:'Inter', sans-serif; font-size:0.92rem; letter-spacing:0; text-transform:none; color:var(--ink);}
+  @media (max-width:640px){ .versus thead th{font-size:0.6rem; letter-spacing:0.02em;} .versus tbody th{font-size:0.84rem;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -261,31 +271,50 @@
   </div>
 </section>
 
-<section class="wrap">
-  <div class="meta-strip">
-    <div><div class="k">Scope</div><div class="v">Partner services, on-demand chat, content, tools, app navigation</div></div>
-    <div><div class="k">First audience</div><div class="v">Pregnant users and parents of children aged 0 to 3, in France</div></div>
-    <div><div class="k">Output</div><div class="v">Low-fidelity flows, navigation options, a prototype tested with 10 parents</div></div>
-  </div>
+<section class="wrap act" id="audience">
+  <div class="num">Part 1 · Context</div>
+  <h2>Why start with parents?</h2>
+  <p>In January 2024, five service ideas were tested with 2,022 adults in France, without mentioning Doctolib. Among everyone, the service for parents came fourth. Among expecting parents and parents of children under 3, <strong>it came first</strong>.</p>
 </section>
 
-<section class="wrap act">
-  <div class="num">Part 1 · Context</div>
+<section class="wrap body-section" style="padding-top:0;">
+  <figure class="duo">
+    <div class="key"><span><i class="all"></i>Everyone</span><span><i class="par"></i>Expecting parents and parents of children under 3</span></div>
+    <div class="duo-row first"><div class="name">Service for parents</div><div><div class="duo-bar"><span class="all" style="width:45.5%"></span>35%</div><div class="duo-bar"><span class="par" style="width:81.9%"></span>63%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 1</div><div><div class="duo-bar"><span class="all" style="width:70.2%"></span>54%</div><div class="duo-bar"><span class="par" style="width:79.3%"></span>61%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 2</div><div><div class="duo-bar"><span class="all" style="width:67.6%"></span>52%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 3</div><div><div class="duo-bar"><span class="all" style="width:58.5%"></span>45%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
+    <div class="duo-row"><div class="name">Other idea 4</div><div><div class="duo-bar"><span class="all" style="width:36.4%"></span>28%</div><div class="duo-bar"><span class="par" style="width:74.1%"></span>57%</div></div></div>
+    <figcaption style="margin-top:20px;">Share of people who would like or really like each service. Online survey, France, January 2024. Expecting parents and parents of children under 3 made up about 10% of respondents, so around 200 people.</figcaption>
+  </figure>
+  <div class="versus">
+    <table aria-label="What parents thought of the service">
+      <thead><tr><th scope="col">Service for parents</th><th scope="col">All respondents</th><th scope="col">Expecting and young parents</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Would like to have it</th><td><b>35%</b><small>4th out of 5</small></td><td class="par"><b>63%</b><small>1st out of 5</small></td></tr>
+        <tr><th scope="row">Willing to pay for it</th><td><b>24%</b></td><td class="par"><b>43%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:24px;">The idea ranked fourth for the general public, and first for young parents. <strong>We chose a specific audience with a strong need.</strong></p>
+  <h3 class="tests">Useful, but hard to charge for</h3>
+  <p>A second survey, of about 2,000 Doctolib users in France who all manage the health of at least one relative, showed the limit: finding a service useful doesn’t mean paying for it.</p>
+  <div class="stats tested three">
+    <div class="stat"><div class="n">83%</div><div class="l">found the service useful or very useful</div></div>
+    <div class="stat"><div class="n">54%</div><div class="l">set their limit at a free service</div></div>
+    <div class="stat"><div class="n">20%</div><div class="l">set their price limit at €X a month or more</div></div>
+  </div>
+  <p style="margin-top:20px;">So the design had to show the value before the price. The first version was planned without payment.</p>
+</section>
+
+<section class="wrap body-section">
   <h2>Why it was complex</h2>
   <p>There was no existing screen to improve. We had to define the product, its place in the app and its business model at the same time.</p>
-</section>
-
-<section class="wrap body-section" style="padding-top:12px;">
-  <div class="split">
+  <div class="split stack">
     <div class="card">
       <div class="k">Product</div>
       <h3>A service or a brand?</h3>
       <p>The offer mixed chat, articles and tracking tools. We first had to decide what we were really proposing before drawing it.</p>
-    </div>
-    <div class="card">
-      <div class="k">Care</div>
-      <h3>Parents write when they are worried</h3>
-      <p>They want a fast answer from the right person. But every chat with a professional has a cost, so questions had to be sorted first.</p>
     </div>
     <div class="card">
       <div class="k">Navigation</div>
@@ -297,67 +326,29 @@
       <h3>Paid features in a free app</h3>
       <p>We had to show what was free, what was paid and why it was worth it, while the scope was still moving.</p>
     </div>
+    <div class="card">
+      <div class="k">Decision</div>
+      <h3>Many stakeholders around the table</h3>
+      <p>Many people had a say in the decision, including the members of the steering committee. The design had to help them agree on a direction.</p>
+    </div>
+    <div class="card">
+      <div class="k">Pace</div>
+      <h3>A priority almost overnight</h3>
+      <p>The topic quickly became a priority and everything moved very fast. We had to keep designing while things were still changing.</p>
+    </div>
   </div>
-  <h3 class="tests">Useful, but hard to charge for</h3>
-  <p>A survey of about 2,000 Doctolib users in France, all managing the health of at least one relative, confirmed the tension.</p>
-  <div class="stats tested three">
-    <div class="stat"><div class="n">83%</div><div class="l">found the service useful or very useful</div></div>
-    <div class="stat"><div class="n">54%</div><div class="l">set their limit at a free service</div></div>
-    <div class="stat"><div class="n">20%</div><div class="l">set their price limit at €X a month or more</div></div>
-  </div>
-  <p style="margin-top:20px;">So the design had to show the value before the price. The first version was planned without payment.</p>
-</section>
-
-<section class="wrap body-section" id="audience">
-  <p class="eyebrow when">January 2024</p>
-  <h2>Why start with parents?</h2>
-  <p>Five service ideas were tested with 2,022 adults in France, without mentioning Doctolib. Among everyone, the service for parents came fourth. Among expecting parents and parents of children under 3, <strong>it came first</strong>.</p>
-  <figure class="duo">
-    <div class="key"><span><i class="all"></i>Everyone</span><span><i class="par"></i>Expecting parents and parents of children under 3</span></div>
-    <div class="duo-row first"><div class="name">Service for parents</div><div><div class="duo-bar"><span class="all" style="width:45.5%"></span>35%</div><div class="duo-bar"><span class="par" style="width:81.9%"></span>63%</div></div></div>
-    <div class="duo-row"><div class="name">Other idea 1</div><div><div class="duo-bar"><span class="all" style="width:70.2%"></span>54%</div><div class="duo-bar"><span class="par" style="width:79.3%"></span>61%</div></div></div>
-    <div class="duo-row"><div class="name">Other idea 2</div><div><div class="duo-bar"><span class="all" style="width:67.6%"></span>52%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
-    <div class="duo-row"><div class="name">Other idea 3</div><div><div class="duo-bar"><span class="all" style="width:58.5%"></span>45%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59%</div></div></div>
-    <div class="duo-row"><div class="name">Other idea 4</div><div><div class="duo-bar"><span class="all" style="width:36.4%"></span>28%</div><div class="duo-bar"><span class="par" style="width:74.1%"></span>57%</div></div></div>
-    <figcaption style="margin-top:20px;">Share of people who would like or really like each service. Online survey, France, January 2024. Expecting parents and parents of children under 3 made up about 10% of respondents, so around 200 people.</figcaption>
-  </figure>
-  <p style="margin-top:28px;">These parents were also more willing to pay for it: 43%, compared with 24% of all respondents. A clear need, in a precise audience: a good place to start.</p>
 </section>
 
 <section class="wrap act">
   <div class="num">Part 2 · What I worked on</div>
   <h2>From a broad idea to a testable service</h2>
-  <p>Four steps, each one answering a more precise question.</p>
-</section>
-
-<section class="wrap body-section">
-  <p class="eyebrow when">March 2024</p>
-  <h2>1. Could partner services live inside Doctolib?</h2>
-  <p>I started wide, with low-fidelity screens showing where a partner could appear in the app: when it is relevant, and only shares data if the patient agrees.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="1. Could partner services live inside Doctolib?">
-    <figure>
-      <figcaption><span class="label after">Discover</span>A card on the homepage introduces the service.</figcaption>
-      <a class="screen" href="assets/nbo/partner-home.png"><img src="assets/nbo/partner-home.png" width="375" height="812" loading="lazy" alt="Low-fidelity homepage with a partner card under the search"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Understand</span>One page explains the content, benefits and price.</figcaption>
-      <a class="screen" href="assets/nbo/partner-page.png"><img src="assets/nbo/partner-page.png" width="375" height="812" loading="lazy" alt="Low-fidelity partner page with content, reasons to join, benefits and price"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Use</span>The service appears in the messages patients already use.</figcaption>
-      <a class="screen" href="assets/nbo/partner-messages.png"><img src="assets/nbo/partner-messages.png" width="375" height="812" loading="lazy" alt="Low-fidelity Messages page with a partner card in the list"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Agree</span>Nothing is shared without a clear choice.</figcaption>
-      <a class="screen" href="assets/nbo/partner-consent.png"><img src="assets/nbo/partner-consent.png" width="375" height="812" loading="lazy" alt="Low-fidelity data sharing request with I accept and I refuse buttons"></a>
-    </figure>
-  </div>
+  <p>Three steps, each one answering a more precise question.</p>
 </section>
 
 <section class="wrap body-section" id="design-studio">
   <p class="eyebrow when">May 2024 · Focus</p>
   <h2>The design studio I facilitated</h2>
-  <p>Before going further, I brought product, design, engineering and parents together for an afternoon. The goal: imagine a service that helps parents manage their child’s health and get quick support, and leave with one low-fidelity solution per group to test with users.</p>
+  <p>I started by bringing product, design, engineering and parents together for an afternoon. The goal: imagine a service that helps parents manage their child’s health and get quick support, and leave with one low-fidelity solution per group to test with users.</p>
   <div class="stats tested">
     <div class="stat"><div class="n">4h30</div><div class="l">from the first insights to the final vote</div></div>
     <div class="stat"><div class="n">16</div><div class="l">participants, from product, design and engineering</div></div>
@@ -381,7 +372,7 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">July 2024</p>
-  <h2>2. What do parents need between appointments?</h2>
+  <h2>1. What do parents need between appointments?</h2>
   <p>We narrowed the scope to one audience and three situations. Each became a part of the service.</p>
   <div class="cards">
     <div class="card">
@@ -408,9 +399,9 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">July to December 2024</p>
-  <h2>3. How do you get a worried parent to the right person?</h2>
+  <h2>2. How do you get a worried parent to the right person?</h2>
   <p>The chat was the most valuable part for parents, and the hardest to design. A few questions come first, so the professional starts with the context.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="3. How do you get a worried parent to the right person?">
+  <div class="flow four" tabindex="0" role="group" aria-label="2. How do you get a worried parent to the right person?">
     <figure>
       <figcaption><span class="label after">Start</span>The promise is clear: an answer in under an hour.</figcaption>
       <a class="screen" href="assets/nbo/lofi-entry.png"><img src="assets/nbo/lofi-entry.png" width="375" height="812" loading="lazy" alt="Low-fidelity homepage with a card: a question about your baby?"></a>
@@ -472,7 +463,7 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">September to November 2024</p>
-  <h2>4. Where does it live in the app?</h2>
+  <h2>3. Where does it live in the app?</h2>
   <p>I compared two ways to add the service to the navigation, and presented them to the leadership team.</p>
   <div class="split">
     <div class="card">
@@ -487,7 +478,7 @@
     </div>
   </div>
   <p style="margin-top:40px;">The next iteration rethought the whole structure, so that new services could be added later without redesigning the app. Three rules guided it: <strong>Home is for the whole family</strong>, <strong>Health is for one person</strong>, and <strong>content appears where it is useful</strong>.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="4. Where does it live in the app?">
+  <div class="flow four" tabindex="0" role="group" aria-label="3. Where does it live in the app?">
     <figure>
       <figcaption><span class="label after">Home, first version</span>One service: young parents.</figcaption>
       <a class="screen" href="assets/nbo/home-baby.png"><img src="assets/nbo/home-baby.png" width="375" height="1194" loading="lazy" alt="Low-fidelity homepage with a card for young parents, appointments, reminders and baby content"></a>
@@ -507,7 +498,7 @@
   </div>
   <div class="bridge">
     <p class="eyebrow">Status <span class="pill wip">Exploration</span></p>
-    <p>This page shows the exploration phase, from March to December 2024. The screens are working documents, not the final product.</p>
+    <p>This page shows the exploration phase, from May to December 2024. The screens are working documents, not the final product.</p>
   </div>
 </section>
 

@@ -87,6 +87,7 @@
   .act .num{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:600;}
   .act h2{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; margin-top:10px; max-width:700px;}
   .act p{color:var(--ink-soft); max-width:640px; margin-top:14px;}
+  .act strong{color:var(--ink); font-weight:600;}
 
   .body-section{padding-top:48px; padding-bottom:48px; border-bottom:1px solid var(--line);}
   .body-section h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:16px;}
@@ -108,6 +109,7 @@
   .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px;}
   .split .card ul{margin:8px 0 0; padding-left:18px; font-size:0.92rem; color:var(--ink-soft);}
   .split .card li + li{margin-top:6px;}
+  .split.stack{grid-template-columns:1fr; margin-top:0;}
   @media (max-width:640px){ .split{grid-template-columns:1fr;} }
 
   blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
@@ -240,6 +242,14 @@
   .duo-bar span{display:block; height:10px; border-radius:0 4px 4px 0;}
   .duo-row.first .duo-bar:last-child{font-weight:600;}
   @media (max-width:640px){ .duo-row{grid-template-columns:1fr;} }
+  .versus{margin-top:36px; max-width:none;}
+  .versus table{margin-top:12px; table-layout:fixed;}
+  .versus th, .versus td{padding:14px 12px 14px 0; vertical-align:top;}
+  .versus td b{display:block; font-family:'Fraunces', serif; font-size:1.5rem; line-height:1.1; font-weight:700; color:var(--ink-soft);}
+  .versus td.par b{color:var(--accent);}
+  .versus td small{display:block; margin-top:4px; font-size:0.8rem; color:var(--ink-soft);}
+  .versus tbody th{font-family:'Inter', sans-serif; font-size:0.92rem; letter-spacing:0; text-transform:none; color:var(--ink);}
+  @media (max-width:640px){ .versus thead th{font-size:0.6rem; letter-spacing:0.02em;} .versus tbody th{font-size:0.84rem;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -261,31 +271,50 @@
   </div>
 </section>
 
-<section class="wrap">
-  <div class="meta-strip">
-    <div><div class="k">Périmètre</div><div class="v">Services partenaires, chat à la demande, contenus, outils, navigation de l’app</div></div>
-    <div><div class="k">Premier public</div><div class="v">Femmes enceintes et parents d’enfants de 0 à 3 ans, en France</div></div>
-    <div><div class="k">Livrables</div><div class="v">Parcours basse fidélité, options de navigation, prototype testé avec 10 parents</div></div>
-  </div>
+<section class="wrap act" id="audience">
+  <div class="num">Partie 1 · Contexte</div>
+  <h2>Pourquoi commencer par les parents&nbsp;?</h2>
+  <p>En janvier 2024, cinq idées de services ont été testées auprès de 2&nbsp;022 adultes en France, sans citer Doctolib. Pour l’ensemble, le service pour les parents arrivait quatrième. Pour les futurs parents et les parents d’enfants de moins de 3 ans, <strong>il arrivait premier</strong>.</p>
 </section>
 
-<section class="wrap act">
-  <div class="num">Partie 1 · Contexte</div>
+<section class="wrap body-section" style="padding-top:0;">
+  <figure class="duo">
+    <div class="key"><span><i class="all"></i>Tous les répondants</span><span><i class="par"></i>Futurs parents et parents d’enfants de moins de 3 ans</span></div>
+    <div class="duo-row first"><div class="name">Service pour les parents</div><div><div class="duo-bar"><span class="all" style="width:45.5%"></span>35&nbsp;%</div><div class="duo-bar"><span class="par" style="width:81.9%"></span>63&nbsp;%</div></div></div>
+    <div class="duo-row"><div class="name">Autre idée 1</div><div><div class="duo-bar"><span class="all" style="width:70.2%"></span>54&nbsp;%</div><div class="duo-bar"><span class="par" style="width:79.3%"></span>61&nbsp;%</div></div></div>
+    <div class="duo-row"><div class="name">Autre idée 2</div><div><div class="duo-bar"><span class="all" style="width:67.6%"></span>52&nbsp;%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59&nbsp;%</div></div></div>
+    <div class="duo-row"><div class="name">Autre idée 3</div><div><div class="duo-bar"><span class="all" style="width:58.5%"></span>45&nbsp;%</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59&nbsp;%</div></div></div>
+    <div class="duo-row"><div class="name">Autre idée 4</div><div><div class="duo-bar"><span class="all" style="width:36.4%"></span>28&nbsp;%</div><div class="duo-bar"><span class="par" style="width:74.1%"></span>57&nbsp;%</div></div></div>
+    <figcaption style="margin-top:20px;">Part des personnes qui aimeraient ou aimeraient beaucoup avoir chaque service. Enquête en ligne, France, janvier 2024. Les futurs parents et parents d’enfants de moins de 3 ans représentent environ 10&nbsp;% des répondants, soit autour de 200 personnes.</figcaption>
+  </figure>
+  <div class="versus">
+    <table aria-label="Ce que les parents pensaient du service">
+      <thead><tr><th scope="col">Service pour les parents</th><th scope="col">Tous les répondants</th><th scope="col">Futurs et jeunes parents</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Aimeraient l’avoir</th><td><b>35&nbsp;%</b><small>4e sur 5</small></td><td class="par"><b>63&nbsp;%</b><small>1er sur 5</small></td></tr>
+        <tr><th scope="row">Prêts à payer</th><td><b>24&nbsp;%</b></td><td class="par"><b>43&nbsp;%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:24px;">L’idée arrivait quatrième pour le grand public, et première pour les jeunes parents. <strong>Nous avons choisi un public précis, avec un besoin fort.</strong></p>
+  <h3 class="tests">Utile, mais difficile à faire payer</h3>
+  <p>Une deuxième enquête, auprès d’environ 2&nbsp;000 utilisateurs de Doctolib en France qui gèrent tous la santé d’au moins un proche, a montré la limite&nbsp;: trouver un service utile ne veut pas dire payer pour l’avoir.</p>
+  <div class="stats tested three">
+    <div class="stat"><div class="n">83&nbsp;%</div><div class="l">jugeaient le service utile ou très utile</div></div>
+    <div class="stat"><div class="n">54&nbsp;%</div><div class="l">fixaient leur limite à un service gratuit</div></div>
+    <div class="stat"><div class="n">20&nbsp;%</div><div class="l">fixaient leur limite à X&nbsp;€ par mois ou plus</div></div>
+  </div>
+  <p style="margin-top:20px;">Le design devait donc montrer la valeur avant le prix. La première version était prévue sans paiement.</p>
+</section>
+
+<section class="wrap body-section">
   <h2>Pourquoi c’était complexe</h2>
   <p>Il n’y avait pas d’écran existant à améliorer. Il fallait définir en même temps le produit, sa place dans l’app et son modèle économique.</p>
-</section>
-
-<section class="wrap body-section" style="padding-top:12px;">
-  <div class="split">
+  <div class="split stack">
     <div class="card">
       <div class="k">Produit</div>
       <h3>Un service ou une marque ?</h3>
       <p>L’offre mêlait chat, articles et outils de suivi. Avant de dessiner, il fallait décider ce qu’on proposait vraiment.</p>
-    </div>
-    <div class="card">
-      <div class="k">Soin</div>
-      <h3>Les parents écrivent quand ils sont inquiets</h3>
-      <p>Ils veulent une réponse rapide, de la bonne personne. Mais chaque échange avec un professionnel a un coût : il fallait d’abord trier les questions.</p>
     </div>
     <div class="card">
       <div class="k">Navigation</div>
@@ -297,67 +326,29 @@
       <h3>Du payant dans une app gratuite</h3>
       <p>Il fallait montrer ce qui est gratuit, ce qui est payant et pourquoi cela en vaut la peine, alors que le périmètre bougeait encore.</p>
     </div>
+    <div class="card">
+      <div class="k">Décision</div>
+      <h3>De nombreuses parties prenantes</h3>
+      <p>Beaucoup de personnes pesaient dans la décision, dont les membres du steerco. Le design devait les aider à s’accorder sur une direction.</p>
+    </div>
+    <div class="card">
+      <div class="k">Rythme</div>
+      <h3>Vite devenu une priorité</h3>
+      <p>Le sujet est rapidement devenu une priorité et tout bougeait très vite. Il fallait continuer à concevoir pendant que les choses changeaient.</p>
+    </div>
   </div>
-  <h3 class="tests">Utile, mais difficile à faire payer</h3>
-  <p>Une enquête auprès d’environ 2 000 utilisateurs de Doctolib en France, qui gèrent tous la santé d’au moins un proche, a confirmé cette tension.</p>
-  <div class="stats tested three">
-    <div class="stat"><div class="n">83 %</div><div class="l">jugeaient le service utile ou très utile</div></div>
-    <div class="stat"><div class="n">54 %</div><div class="l">fixaient leur limite à un service gratuit</div></div>
-    <div class="stat"><div class="n">20 %</div><div class="l">fixaient leur limite à X € par mois ou plus</div></div>
-  </div>
-  <p style="margin-top:20px;">Le design devait donc montrer la valeur avant le prix. La première version était prévue sans paiement.</p>
-</section>
-
-<section class="wrap body-section" id="audience">
-  <p class="eyebrow when">Janvier 2024</p>
-  <h2>Pourquoi commencer par les parents ?</h2>
-  <p>Cinq idées de services ont été testées auprès de 2 022 adultes en France, sans citer Doctolib. Pour l’ensemble, le service pour les parents arrivait quatrième. Pour les futurs parents et les parents d’enfants de moins de 3 ans, <strong>il arrivait premier</strong>.</p>
-  <figure class="duo">
-    <div class="key"><span><i class="all"></i>Tous les répondants</span><span><i class="par"></i>Futurs parents et parents d’enfants de moins de 3 ans</span></div>
-    <div class="duo-row first"><div class="name">Service pour les parents</div><div><div class="duo-bar"><span class="all" style="width:45.5%"></span>35 %</div><div class="duo-bar"><span class="par" style="width:81.9%"></span>63 %</div></div></div>
-    <div class="duo-row"><div class="name">Autre idée 1</div><div><div class="duo-bar"><span class="all" style="width:70.2%"></span>54 %</div><div class="duo-bar"><span class="par" style="width:79.3%"></span>61 %</div></div></div>
-    <div class="duo-row"><div class="name">Autre idée 2</div><div><div class="duo-bar"><span class="all" style="width:67.6%"></span>52 %</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59 %</div></div></div>
-    <div class="duo-row"><div class="name">Autre idée 3</div><div><div class="duo-bar"><span class="all" style="width:58.5%"></span>45 %</div><div class="duo-bar"><span class="par" style="width:76.7%"></span>59 %</div></div></div>
-    <div class="duo-row"><div class="name">Autre idée 4</div><div><div class="duo-bar"><span class="all" style="width:36.4%"></span>28 %</div><div class="duo-bar"><span class="par" style="width:74.1%"></span>57 %</div></div></div>
-    <figcaption style="margin-top:20px;">Part des personnes qui aimeraient ou aimeraient beaucoup avoir chaque service. Enquête en ligne, France, janvier 2024. Les futurs parents et parents d’enfants de moins de 3 ans représentent environ 10 % des répondants, soit autour de 200 personnes.</figcaption>
-  </figure>
-  <p style="margin-top:28px;">Ces parents étaient aussi plus prêts à payer pour ce service : 43 %, contre 24 % de l’ensemble. Un besoin clair, chez un public précis : un bon point de départ.</p>
 </section>
 
 <section class="wrap act">
   <div class="num">Partie 2 · Ce sur quoi j’ai travaillé</div>
   <h2>D’une idée large à un service testable</h2>
-  <p>Quatre étapes, chacune pour répondre à une question plus précise.</p>
-</section>
-
-<section class="wrap body-section">
-  <p class="eyebrow when">Mars 2024</p>
-  <h2>1. Des services partenaires peuvent-ils vivre dans Doctolib ?</h2>
-  <p>J’ai commencé large, avec des écrans basse fidélité montrant où un partenaire pourrait apparaître dans l’app : au bon moment, et sans partage de données si le patient ne l’accepte pas.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="1. Des services partenaires peuvent-ils vivre dans Doctolib ?">
-    <figure>
-      <figcaption><span class="label after">Découvrir</span>Une carte sur l’accueil présente le service.</figcaption>
-      <a class="screen" href="../assets/nbo/partner-home.png"><img src="../assets/nbo/partner-home.png" width="375" height="812" loading="lazy" alt="Accueil basse fidélité avec une carte partenaire sous la recherche"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Comprendre</span>Une page explique le contenu, les avantages et le prix.</figcaption>
-      <a class="screen" href="../assets/nbo/partner-page.png"><img src="../assets/nbo/partner-page.png" width="375" height="812" loading="lazy" alt="Page partenaire basse fidélité : contenu, raisons de rejoindre, avantages et prix"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Utiliser</span>Le service apparaît dans la messagerie déjà utilisée.</figcaption>
-      <a class="screen" href="../assets/nbo/partner-messages.png"><img src="../assets/nbo/partner-messages.png" width="375" height="812" loading="lazy" alt="Page Messages basse fidélité avec une carte partenaire dans la liste"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="label after">Accepter</span>Rien n’est partagé sans un choix clair.</figcaption>
-      <a class="screen" href="../assets/nbo/partner-consent.png"><img src="../assets/nbo/partner-consent.png" width="375" height="812" loading="lazy" alt="Demande de partage de données basse fidélité, avec accepter ou refuser"></a>
-    </figure>
-  </div>
+  <p>Trois étapes, chacune pour répondre à une question plus précise.</p>
 </section>
 
 <section class="wrap body-section" id="design-studio">
   <p class="eyebrow when">Mai 2024 · Focus</p>
   <h2>Le design studio que j’ai animé</h2>
-  <p>Avant d’aller plus loin, j’ai réuni produit, design, tech et parents pendant un après-midi. L’objectif : imaginer un service qui aide les parents à gérer la santé de leur enfant et à obtenir une aide rapide, et repartir avec une solution basse fidélité par groupe, à tester avec des utilisateurs.</p>
+  <p>J’ai commencé par réunir produit, design, tech et parents pendant un après-midi. L’objectif : imaginer un service qui aide les parents à gérer la santé de leur enfant et à obtenir une aide rapide, et repartir avec une solution basse fidélité par groupe, à tester avec des utilisateurs.</p>
   <div class="stats tested">
     <div class="stat"><div class="n">4 h 30</div><div class="l">des premiers enseignements au vote final</div></div>
     <div class="stat"><div class="n">16</div><div class="l">participants, côté produit, design et tech</div></div>
@@ -381,7 +372,7 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">Juillet 2024</p>
-  <h2>2. De quoi les parents ont-ils besoin entre deux rendez-vous ?</h2>
+  <h2>1. De quoi les parents ont-ils besoin entre deux rendez-vous ?</h2>
   <p>Nous avons resserré le sujet sur un public et trois situations. Chacune est devenue une partie du service.</p>
   <div class="cards">
     <div class="card">
@@ -408,9 +399,9 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">Juillet à décembre 2024</p>
-  <h2>3. Comment orienter un parent inquiet vers la bonne personne ?</h2>
+  <h2>2. Comment orienter un parent inquiet vers la bonne personne ?</h2>
   <p>Le chat était la partie la plus utile pour les parents, et la plus difficile à concevoir. Quelques questions passent en premier, pour que le professionnel démarre avec le contexte.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="3. Comment orienter un parent inquiet vers la bonne personne ?">
+  <div class="flow four" tabindex="0" role="group" aria-label="2. Comment orienter un parent inquiet vers la bonne personne ?">
     <figure>
       <figcaption><span class="label after">Commencer</span>La promesse est claire : une réponse en moins d’une heure.</figcaption>
       <a class="screen" href="../assets/nbo/lofi-entry.png"><img src="../assets/nbo/lofi-entry.png" width="375" height="812" loading="lazy" alt="Accueil basse fidélité avec une carte : une question sur votre bébé ?"></a>
@@ -472,7 +463,7 @@
 
 <section class="wrap body-section">
   <p class="eyebrow when">Septembre à novembre 2024</p>
-  <h2>4. Quelle place dans l’app ?</h2>
+  <h2>3. Quelle place dans l’app ?</h2>
   <p>J’ai comparé deux façons d’ajouter le service à la navigation, et je les ai présentées à la direction.</p>
   <div class="split">
     <div class="card">
@@ -487,7 +478,7 @@
     </div>
   </div>
   <p style="margin-top:40px;">L’itération suivante a repensé toute la structure, pour pouvoir ajouter d’autres services sans redessiner l’app. Trois règles l’ont guidée : <strong>l’accueil est pour toute la famille</strong>, <strong>Santé est pour une seule personne</strong>, et <strong>les contenus apparaissent là où ils sont utiles</strong>.</p>
-  <div class="flow four" tabindex="0" role="group" aria-label="4. Quelle place dans l’app ?">
+  <div class="flow four" tabindex="0" role="group" aria-label="3. Quelle place dans l’app ?">
     <figure>
       <figcaption><span class="label after">Accueil, première version</span>Un seul service : les jeunes parents.</figcaption>
       <a class="screen" href="../assets/nbo/home-baby.png"><img src="../assets/nbo/home-baby.png" width="375" height="1194" loading="lazy" alt="Accueil basse fidélité avec une carte jeunes parents, rendez-vous, rappels et contenus bébé"></a>
@@ -507,7 +498,7 @@
   </div>
   <div class="bridge">
     <p class="eyebrow">Statut <span class="pill wip">Exploration</span></p>
-    <p>Cette page montre la phase d’exploration, de mars à décembre 2024. Les écrans sont des documents de travail, pas le produit final.</p>
+    <p>Cette page montre la phase d’exploration, de mai à décembre 2024. Les écrans sont des documents de travail, pas le produit final.</p>
   </div>
 </section>
 
