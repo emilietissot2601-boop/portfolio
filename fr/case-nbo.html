@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nouvelles opportunités business — Doctolib — Emilie Tissot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EF; --ink:#16152B; --ink-soft:#6B6980;
+    --line: rgba(22,21,43,0.12);
+    --poppy:#FF4B3E; --cobalt:#2A3EFF; --butter:#FFC93C;
+    --accent: #6A3FC4;
+    --maxw: 860px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter', sans-serif; font-size:16px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0; line-height:1.08;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  .wide{max-width:1120px; margin:0 auto; padding:0 32px 56px;}
+  .body-section.intro{border-bottom:none; padding-bottom:0;}
+  @media (max-width:640px){ .wrap,.wide{padding-left:20px; padding-right:20px;} .nav-inner{padding:16px 20px;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;
+  }
+  .tbd{position:relative; border-bottom:1.5px dashed var(--ink-soft);}
+  .tbd::after{
+    content:"draft — à remplacer"; position:absolute; left:0; top:100%;
+    font-family:'IBM Plex Mono', monospace; font-size:0.58rem; letter-spacing:0.04em;
+    text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; padding-top:3px;
+  }
+  header.nav{
+    position:sticky; top:0; z-index:50; background:rgba(251,247,239,0.9);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:20px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .back{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    display:inline-flex; align-items:center; gap:8px; opacity:0.7; transition:opacity .2s, gap .2s;
+  }
+  .back:hover{opacity:1; gap:12px;}
+  .wordmark{font-family:'Fraunces', serif; font-weight:700; font-size:1.05rem;}
+
+  .hero{padding:76px 0 48px; border-bottom:1px solid var(--line); position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 90% -20%, rgba(106,63,196,0.18), transparent 55%),
+      var(--paper);
+  }
+  .tag{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px;
+    color:#fff; background:var(--accent); margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(2rem, 5vw, 3.4rem); font-weight:700; max-width:720px;}
+  .hero .lead{max-width:600px; margin-top:20px; color:var(--ink-soft); font-size:1.03rem;}
+
+  .meta-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    padding:32px 0; border-bottom:1px solid var(--line);
+  }
+  .meta-strip .k{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px;
+  }
+  .meta-strip .v{font-size:0.98rem; font-weight:500;}
+  @media (max-width:640px){ .meta-strip{grid-template-columns:1fr; gap:18px;} }
+
+  /* Key figures */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:40px 0; border-bottom:1px solid var(--line);}
+  .stat{padding:0 20px; border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none; padding-left:0;}
+  .stat .n{font-family:'Fraunces', serif; font-weight:700; font-size:clamp(2rem,4vw,2.8rem); line-height:1; color:var(--accent);}
+  .stat .l{font-size:0.86rem; color:var(--ink-soft); margin-top:10px; line-height:1.45;}
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr; gap:28px 0;}
+    .stat:nth-child(3){border-left:none; padding-left:0;}
+  }
+
+  /* Acts */
+  .act{padding-top:72px; padding-bottom:8px;}
+  .act .num{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .act h2{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:700; margin-top:10px; max-width:700px;}
+  .act p{color:var(--ink-soft); max-width:640px; margin-top:14px;}
+
+  .body-section{padding-top:48px; padding-bottom:48px; border-bottom:1px solid var(--line);}
+  .body-section h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:600; margin-bottom:16px;}
+  .body-section h3{font-size:1.2rem; font-weight:600; margin:32px 0 10px;}
+  .body-section p{color:var(--ink-soft); max-width:680px;}
+  .body-section p + p{margin-top:12px;}
+  .body-section ul{color:var(--ink-soft); max-width:680px; padding-left:20px;}
+  .body-section strong{color:var(--ink); font-weight:600;}
+
+  /* Cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px;}
+  .card{border:1px solid var(--line); border-radius:16px; padding:22px; background:rgba(255,255,255,0.5);}
+  .card .k{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .card h3{font-size:1.12rem; margin:10px 0 8px; font-weight:600;}
+  .card p{font-size:0.92rem; line-height:1.6; margin:0;}
+  .card .so{margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:0.88rem; color:var(--ink);}
+  @media (max-width:760px){ .cards{grid-template-columns:1fr;} }
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px;}
+  .split .card ul{margin:8px 0 0; padding-left:18px; font-size:0.92rem; color:var(--ink-soft);}
+  .split .card li + li{margin-top:6px;}
+  @media (max-width:640px){ .split{grid-template-columns:1fr;} }
+
+  blockquote{margin:28px 0 0; padding:0 0 0 20px; border-left:3px solid var(--accent); max-width:640px;}
+  blockquote p{font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.25rem; line-height:1.4; color:var(--ink) !important;}
+  blockquote cite{display:block; margin-top:8px; font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
+
+  table{width:100%; border-collapse:collapse; margin-top:24px; font-size:0.92rem;}
+  th, td{text-align:left; padding:12px 10px; border-bottom:1px solid var(--line);}
+  th{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
+  td.up{font-weight:600; color:var(--accent);}
+  .table-wrap{overflow-x:auto; max-width:680px;}
+
+  /* Figures */
+  figure{margin:32px 0 0;}
+  figure .frame{background:#EEF4FC; border-radius:18px; padding:28px; display:flex; justify-content:center; align-items:flex-start; gap:28px; flex-wrap:wrap;}
+  figure .frame a{display:block;}
+  figure .frame img{border-radius:10px; box-shadow:0 1px 2px rgba(22,21,43,0.06), 0 8px 24px rgba(22,21,43,0.08); background:#fff;}
+  figure .frame.plain{padding:0; background:none;}
+  figure .frame.plain img{box-shadow:none; border:1px solid var(--line);}
+  .phone{width:260px;}
+  .phone-sm{width:220px;}
+  figcaption{font-size:0.84rem; color:var(--ink-soft); margin-top:12px; max-width:680px;}
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;}
+  .pair figure{margin:0;}
+  .pair .frame{height:100%;}
+  .label{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:14px; width:100%; text-align:center;}
+  .label.before{color:var(--ink-soft);}
+  .label.after{color:var(--cobalt);}
+  @media (max-width:640px){ .pair{grid-template-columns:1fr;} .phone{width:220px;} figure .frame{padding:18px;} }
+
+  .placeholder{border:1.5px dashed var(--ink-soft); border-radius:18px; padding:48px 24px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); margin-top:28px;}
+
+  .pill{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:0.64rem; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); margin-left:6px; vertical-align:middle;}
+  .pill.wip{background:var(--butter); border-color:var(--butter); color:var(--ink);}
+
+  .bridge{margin:56px 0 0; padding:32px; border-radius:18px; background:var(--ink); color:var(--paper);}
+  .bridge .eyebrow{color:rgba(251,247,239,0.6);}
+  .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
+  .bridge ul{margin:14px 0 0; padding-left:20px; color:rgba(251,247,239,0.85); max-width:680px;}
+
+  .cta-row{
+    padding-top:56px; padding-bottom:56px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
+  }
+  .btn-outline{
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem;
+    border:1px solid var(--line); padding:13px 22px; border-radius:999px; text-decoration:none;
+  }
+
+  .nav-right{display:flex; align-items:center; gap:14px;}
+  .lang{display:inline-flex; align-items:center; gap:2px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; border:1px solid var(--line); border-radius:999px; padding:3px;}
+  .lang a, .lang span{padding:5px 10px; border-radius:999px; line-height:1; text-decoration:none;}
+  .lang span{background:var(--ink); color:var(--paper); font-weight:600;}
+  .lang a{opacity:0.65; color:inherit;}
+  .lang a:hover{opacity:1;}
+  /* Card sorting results */
+  .ranks{display:grid; grid-template-columns:repeat(3,1fr); gap:32px 16px;}
+  .ranks > div{padding-right:12px;}
+  .rank-title{font-family:'Inter', sans-serif; font-size:0.92rem; font-weight:600; color:var(--ink); line-height:1.4;}
+  .rank-n{font-size:0.8rem; color:var(--ink-soft); margin-top:2px;}
+  .body-section .ranks ul{list-style:none; margin:16px 0 0; padding:0; font-size:0.84rem; line-height:1.4;}
+  .ranks li + li{margin-top:12px;}
+  .ranks .row{display:flex; justify-content:space-between; gap:12px; color:var(--ink);}
+  .ranks .row b{font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .ranks .bar{display:block; height:6px; margin-top:5px; border-radius:0 4px 4px 0; background:rgba(184,134,11,0.38);}
+  .ranks .top .bar{background:var(--accent);}
+  .ranks .top .row{font-weight:600;}
+  @media (max-width:760px){ .ranks{grid-template-columns:1fr;} .ranks > div{padding-right:0;} }
+  /* Screens */
+  .flow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin-top:32px;}
+  .flow figure{margin:0; display:flex; flex-direction:column;}
+  .flow figcaption{position:relative; flex:1; margin:0; padding-bottom:40px; font-size:0.8rem; line-height:1.45;}
+  .flow figcaption::before{content:""; position:absolute; left:16px; bottom:0; width:1px; height:28px; background:var(--cobalt);}
+  .flow figcaption::after{content:""; position:absolute; left:12px; bottom:-5px; width:9px; height:9px; border-radius:50%; background:var(--cobalt);}
+  .flow .label{text-align:left; margin-bottom:6px;}
+  .flow .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;}
+  .flow .screen img{display:block; width:100%; height:auto;}
+  @media (max-width:760px){
+    .flow{grid-template-columns:repeat(5,200px); overflow-x:auto; scroll-snap-type:x proximity; margin-right:-20px; padding:0 20px 12px 0;}
+    .flow figure{scroll-snap-align:start;}
+  }
+  .flow.four{grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px;}
+  .flow.four figure{display:grid; grid-template-rows:subgrid; grid-row:span 2; align-items:start;}
+  .flow.four figcaption{align-self:stretch;}
+  @media (max-width:760px){ .flow.four{grid-template-columns:repeat(4,200px); gap:0 16px;} .flow.four.single{grid-template-columns:200px;} }
+  .flow.two{grid-template-columns:1fr 1fr; gap:0 24px;}
+  .flow.two figure{display:grid; grid-template-rows:subgrid; grid-row:span 2;}
+  @media (max-width:760px){ .flow.two{grid-template-columns:1fr; margin-right:0; padding:0; overflow:visible;} .flow.two figure + figure{margin-top:32px;} }
+  /* Image modal */
+  a:has(> img), a.screen{cursor:zoom-in;}
+  .lightbox{position:fixed; inset:0; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:24px; border:0; background:transparent; cursor:zoom-out;}
+  .lightbox[open]{display:grid; place-items:center;}
+  .lightbox::backdrop{background:rgba(22,21,43,0.78);}
+  .lightbox img{display:block; width:auto; height:auto; max-width:min(375px,100%); max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px); border-radius:16px; background:#fff; cursor:default;}
+  .lightbox button{position:absolute; top:20px; right:20px; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer;}
+  .lightbox button:focus-visible{outline:3px solid var(--cobalt); outline-offset:3px; box-shadow:0 0 0 3px #fff;}
+  .lightbox.wide-img img{max-width:min(1200px,100%);}
+  @media (max-width:560px){ .lightbox{padding:72px 20px;} .lightbox img{max-height:calc(100vh - 144px); max-height:calc(100dvh - 144px);} .lightbox button{top:14px; right:14px;} }
+  @media (prefers-reduced-motion:no-preference){ .lightbox[open], .lightbox[open]::backdrop{animation:lightbox-in .18s ease-out;} }
+  @keyframes lightbox-in{from{opacity:0;}}
+  .when{margin:0 0 10px;}
+  .map{margin-top:40px;} .map .label{text-align:left; margin-bottom:6px;} .map figcaption{margin:0 0 16px;}
+  .map .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .map img{width:100%; height:auto;}
+  .body-section .pros{list-style:none; padding:0;}
+  .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
+  .bridge.learned ul{color:var(--ink);}
+  .bridge.learned li + li{margin-top:8px;}
+  .body-section h3.tests{font-size:1.5rem; margin:56px 0 12px;}
+  .stats.tested{border-bottom:none; padding:28px 0 4px;}
+  .stats.three{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:760px){ .stats.three{grid-template-columns:1fr;} .stats.three .stat{border-left:none; padding-left:0;} }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="back" href="index.html">← Retour au portfolio</a>
+    <div style="display:flex; align-items:center; gap:20px;"><span class="wordmark">Emilie Tissot</span><div class="lang"><a href="../case-nbo.html" hreflang="en" lang="en">EN</a><span>FR</span></div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">04 — Nouvelles opportunités business</span>
+    <h1>Faire entrer de nouveaux services de santé dans une app pensée pour le rendez-vous</h1>
+    <p class="lead">Les patients ouvrent Doctolib pour prendre rendez-vous, puis repartent. L’ambition : faire de Doctolib leur compagnon de santé. En 2024, j’ai exploré comment l’app pourrait les accompagner entre deux rendez-vous, en commençant par les parents d’enfants de 0 à 3 ans.</p>
+    <p class="eyebrow" style="margin-top:20px;">Doctolib — 2024 — App mobile — Exploration et prototype</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="meta-strip">
+    <div><div class="k">Périmètre</div><div class="v">Services partenaires, chat à la demande, contenus, outils, navigation de l’app</div></div>
+    <div><div class="k">Premier public</div><div class="v">Femmes enceintes et parents d’enfants de 0 à 3 ans, en France</div></div>
+    <div><div class="k">Livrables</div><div class="v">Parcours basse fidélité, options de navigation, prototype testé avec 10 parents</div></div>
+  </div>
+</section>
+
+<section class="wrap act">
+  <div class="num">Partie 1 · Contexte</div>
+  <h2>Pourquoi c’était complexe</h2>
+  <p>Il n’y avait pas d’écran existant à améliorer. Il fallait définir en même temps le produit, sa place dans l’app et son modèle économique.</p>
+</section>
+
+<section class="wrap body-section" style="padding-top:12px;">
+  <div class="split">
+    <div class="card">
+      <div class="k">Produit</div>
+      <h3>Un service ou une marque ?</h3>
+      <p>L’offre mêlait chat, articles et outils de suivi. Avant de dessiner, il fallait décider ce qu’on proposait vraiment.</p>
+    </div>
+    <div class="card">
+      <div class="k">Soin</div>
+      <h3>Les parents écrivent quand ils sont inquiets</h3>
+      <p>Ils veulent une réponse rapide, de la bonne personne. Mais chaque échange avec un professionnel a un coût : il fallait d’abord trier les questions.</p>
+    </div>
+    <div class="card">
+      <div class="k">Navigation</div>
+      <h3>Un nouveau service dans une app connue</h3>
+      <p>Il devait être facile à trouver, sans cacher les rendez-vous ni se confondre avec les messages à son médecin.</p>
+    </div>
+    <div class="card">
+      <div class="k">Business</div>
+      <h3>Du payant dans une app gratuite</h3>
+      <p>Il fallait montrer ce qui est gratuit, ce qui est payant et pourquoi cela en vaut la peine, alors que le périmètre bougeait encore.</p>
+    </div>
+  </div>
+  <h3 class="tests">Utile, mais difficile à faire payer</h3>
+  <p>Une enquête auprès d’environ 2 000 utilisateurs de Doctolib en France, qui gèrent tous la santé d’au moins un proche, a confirmé cette tension.</p>
+  <div class="stats tested three">
+    <div class="stat"><div class="n">83 %</div><div class="l">jugeaient le service utile ou très utile</div></div>
+    <div class="stat"><div class="n">54 %</div><div class="l">fixaient leur limite à un service gratuit</div></div>
+    <div class="stat"><div class="n">20 %</div><div class="l">fixaient leur limite à X € par mois ou plus</div></div>
+  </div>
+  <p style="margin-top:20px;">Le design devait donc montrer la valeur avant le prix. La première version était prévue sans paiement.</p>
+</section>
+
+<section class="wrap act">
+  <div class="num">Partie 2 · Ce sur quoi j’ai travaillé</div>
+  <h2>D’une idée large à un service testable</h2>
+  <p>Quatre étapes, chacune pour répondre à une question plus précise.</p>
+</section>
+
+<section class="wrap body-section">
+  <p class="eyebrow when">Mars 2024</p>
+  <h2>1. Des services partenaires peuvent-ils vivre dans Doctolib ?</h2>
+  <p>J’ai commencé large, avec des écrans basse fidélité montrant où un partenaire pourrait apparaître dans l’app : au bon moment, et sans partage de données si le patient ne l’accepte pas.</p>
+  <div class="flow four" tabindex="0" role="group" aria-label="1. Des services partenaires peuvent-ils vivre dans Doctolib ?">
+    <figure>
+      <figcaption><span class="label after">Découvrir</span>Une carte sur l’accueil présente le service.</figcaption>
+      <a class="screen" href="../assets/nbo/partner-home.png"><img src="../assets/nbo/partner-home.png" width="375" height="812" loading="lazy" alt="Accueil basse fidélité avec une carte partenaire sous la recherche"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Comprendre</span>Une page explique le contenu, les avantages et le prix.</figcaption>
+      <a class="screen" href="../assets/nbo/partner-page.png"><img src="../assets/nbo/partner-page.png" width="375" height="812" loading="lazy" alt="Page partenaire basse fidélité : contenu, raisons de rejoindre, avantages et prix"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Utiliser</span>Le service apparaît dans la messagerie déjà utilisée.</figcaption>
+      <a class="screen" href="../assets/nbo/partner-messages.png"><img src="../assets/nbo/partner-messages.png" width="375" height="812" loading="lazy" alt="Page Messages basse fidélité avec une carte partenaire dans la liste"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Accepter</span>Rien n’est partagé sans un choix clair.</figcaption>
+      <a class="screen" href="../assets/nbo/partner-consent.png"><img src="../assets/nbo/partner-consent.png" width="375" height="812" loading="lazy" alt="Demande de partage de données basse fidélité, avec accepter ou refuser"></a>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap body-section">
+  <p class="eyebrow when">Juillet 2024</p>
+  <h2>2. De quoi les parents ont-ils besoin entre deux rendez-vous ?</h2>
+  <p>Nous avons resserré le sujet sur un public et trois situations. Chacune est devenue une partie du service.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="k">Chat à la demande</div>
+      <h3>« Ces rougeurs, c’est grave ? »</h3>
+      <p>Échanger avec un expert de la petite enfance et savoir s’il faut consulter.</p>
+    </div>
+    <div class="card">
+      <div class="k">Contenus</div>
+      <h3>« Comment commencer la diversification ? »</h3>
+      <p>Trouver des articles fiables, adaptés à l’âge de l’enfant.</p>
+    </div>
+    <div class="card">
+      <div class="k">Outils</div>
+      <h3>« Mon enfant grandit-il normalement ? »</h3>
+      <p>Suivre les nuits, les biberons, le poids et la taille.</p>
+    </div>
+  </div>
+  <figure class="map">
+    <figcaption><span class="label after">Les trois besoins au même endroit</span>Depuis la page de l’enfant, les parents accèdent au chat, aux articles et aux outils de suivi.</figcaption>
+    <a class="screen" href="../assets/nbo/parent-map.png"><img src="../assets/nbo/parent-map.png" width="2400" height="840" loading="lazy" alt="Plan basse fidélité du service parents : la page de l’enfant mène au chat, aux articles et aux outils de suivi"></a>
+  </figure>
+</section>
+
+<section class="wrap body-section">
+  <p class="eyebrow when">Juillet à décembre 2024</p>
+  <h2>3. Comment orienter un parent inquiet vers la bonne personne ?</h2>
+  <p>Le chat était la partie la plus utile pour les parents, et la plus difficile à concevoir. Quelques questions passent en premier, pour que le professionnel démarre avec le contexte.</p>
+  <div class="flow four" tabindex="0" role="group" aria-label="3. Comment orienter un parent inquiet vers la bonne personne ?">
+    <figure>
+      <figcaption><span class="label after">Commencer</span>La promesse est claire : une réponse en moins d’une heure.</figcaption>
+      <a class="screen" href="../assets/nbo/lofi-entry.png"><img src="../assets/nbo/lofi-entry.png" width="375" height="812" loading="lazy" alt="Accueil basse fidélité avec une carte : une question sur votre bébé ?"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Décrire</span>Le parent écrit librement ou choisit un sujet.</figcaption>
+      <a class="screen" href="../assets/nbo/lofi-start.png"><img src="../assets/nbo/lofi-start.png" width="375" height="812" loading="lazy" alt="Ouverture du chat basse fidélité : comment pouvons-nous vous aider ?"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Trier</span>Des questions courtes ajoutent les détails utiles.</figcaption>
+      <a class="screen" href="../assets/nbo/lofi-questions.png"><img src="../assets/nbo/lofi-questions.png" width="375" height="812" loading="lazy" alt="Chat basse fidélité avec des réponses proposées sur les rougeurs"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Passer le relais</span>Le pédiatre reçoit un résumé.</figcaption>
+      <a class="screen" href="../assets/nbo/lofi-handover.png"><img src="../assets/nbo/lofi-handover.png" width="375" height="812" loading="lazy" alt="Chat basse fidélité transmis à une pédiatre"></a>
+    </figure>
+  </div>
+  <p style="margin-top:40px;">J’ai ensuite créé un prototype pour les tests utilisateurs, avec deux missions : découvrir le service, puis l’utiliser au quotidien. La question principale : <strong>les parents voient-ils la différence entre ce chat et un message à leur médecin ?</strong></p>
+  <div class="flow four" tabindex="0" role="group" aria-label="Prototype">
+    <figure>
+      <figcaption><span class="label after">Séparer</span>Les experts ont leur propre conversation.</figcaption>
+      <a class="screen" href="../assets/nbo/chat-entry.png"><img src="../assets/nbo/chat-entry.png" width="375" height="812" loading="lazy" alt="Page Messages avec une conversation Experts en puériculture"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Comparer</span>Deux choix, chacun avec son usage.</figcaption>
+      <a class="screen" href="../assets/nbo/chat-choice.png"><img src="../assets/nbo/chat-choice.png" width="375" height="812" loading="lazy" alt="Nouveau message : discuter avec des experts en puériculture ou écrire à ses soignants"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Choisir l’enfant</span>Les adultes sont visibles, mais pas sélectionnables.</figcaption>
+      <a class="screen" href="../assets/nbo/chat-child.png"><img src="../assets/nbo/chat-child.png" width="375" height="812" loading="lazy" alt="Choix du proche : deux adultes grisés, deux enfants disponibles"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Revenir</span>Chats et messages des médecins dans une même liste.</figcaption>
+      <a class="screen" href="../assets/nbo/chat-ongoing.png"><img src="../assets/nbo/chat-ongoing.png" width="375" height="812" loading="lazy" alt="Page Messages mêlant messages des médecins et conversation avec les experts"></a>
+    </figure>
+  </div>
+  <h3 class="tests">Ce que 10 parents nous ont montré</h3>
+  <p>J’ai testé le prototype en entretien avec 10 parents. La réponse était plutôt oui : ils comprenaient la différence entre les deux services. Mais les premières étapes étaient à revoir.</p>
+  <div class="stats tested">
+    <div class="stat"><div class="n">8/10</div><div class="l">ont facilement trouvé l’entrée vers les messages</div></div>
+    <div class="stat"><div class="n">7/10</div><div class="l">ont bien vu que les deux conversations n’ont pas le même but</div></div>
+    <div class="stat"><div class="n">6/10</div><div class="l">ont cru que la conversation avait déjà commencé</div></div>
+    <div class="stat"><div class="n">7/10</div><div class="l">voulaient pouvoir revenir à une ancienne conversation</div></div>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="k">Ce qui marche</div>
+      <h3>À garder</h3>
+      <ul><li>« Discuter » évoque un échange rapide, « envoyer un message » une réponse plus tard.</li><li>Tous ont compris pourquoi les adultes n’étaient pas sélectionnables.</li><li>Tous les parents lisent d’abord les titres en gras.</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Ce qui bloque</div>
+      <h3>À changer</h3>
+      <ul><li>Revoir la page vide, qui ressemblait à une conversation en cours.</li><li>Dire qui répond : 4 parents ont imaginé que ce pouvait être un robot.</li><li>Tester l’ordre inverse : l’enfant d’abord, puis le type d’échange.</li><li>Mieux séparer les deux services et aider à retrouver les anciens messages.</li></ul>
+    </div>
+  </div>
+  <blockquote><p>« Je préfère échanger avec des praticiens que je connais déjà. »</p><cite>Un parent, pendant les tests</cite></blockquote>
+</section>
+
+<section class="wrap body-section">
+  <p class="eyebrow when">Septembre à novembre 2024</p>
+  <h2>4. Quelle place dans l’app ?</h2>
+  <p>J’ai comparé deux façons d’ajouter le service à la navigation, et je les ai présentées à la direction.</p>
+  <div class="split">
+    <div class="card">
+      <div class="k">Option A</div>
+      <h3>Répartir dans les onglets existants</h3>
+      <ul class="pros"><li>+ Le plus simple pour démarrer</li><li>− « Santé » se remplit vite</li><li>− Le service est difficile à découvrir</li></ul>
+    </div>
+    <div class="card">
+      <div class="k">Option B</div>
+      <h3>Un onglet dédié « Parents »</h3>
+      <ul class="pros"><li>+ Le service est très visible</li><li>+ L’onglet peut évoluer avec l’offre</li><li>− Plusieurs accès au même contenu</li></ul>
+    </div>
+  </div>
+  <p style="margin-top:40px;">L’itération suivante a repensé toute la structure, pour pouvoir ajouter d’autres services sans redessiner l’app. Trois règles l’ont guidée : <strong>l’accueil est pour toute la famille</strong>, <strong>Santé est pour une seule personne</strong>, et <strong>les contenus apparaissent là où ils sont utiles</strong>.</p>
+  <div class="flow four" tabindex="0" role="group" aria-label="4. Quelle place dans l’app ?">
+    <figure>
+      <figcaption><span class="label after">Accueil, première version</span>Un seul service : les jeunes parents.</figcaption>
+      <a class="screen" href="../assets/nbo/home-baby.png"><img src="../assets/nbo/home-baby.png" width="375" height="1194" loading="lazy" alt="Accueil basse fidélité avec une carte jeunes parents, rendez-vous, rappels et contenus bébé"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Accueil, plus tard</span>Plusieurs services, même structure.</figcaption>
+      <a class="screen" href="../assets/nbo/home-services.png"><img src="../assets/nbo/home-services.png" width="375" height="1194" loading="lazy" alt="Accueil basse fidélité avec trois services : bébé, futur service 1 et futur service 2"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Santé</span>Un enfant, ses données et les conseils associés.</figcaption>
+      <a class="screen" href="../assets/nbo/health.png"><img src="../assets/nbo/health.png" width="375" height="1194" loading="lazy" alt="Page Santé basse fidélité d’un enfant avec sommeil, poids et taille"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="label after">Discussions</span>Médecins, experts et communauté réunis.</figcaption>
+      <a class="screen" href="../assets/nbo/discussions.png"><img src="../assets/nbo/discussions.png" width="375" height="1194" loading="lazy" alt="Page Discussions basse fidélité avec communautés et conversations"></a>
+    </figure>
+  </div>
+  <div class="bridge">
+    <p class="eyebrow">Statut <span class="pill wip">Exploration</span></p>
+    <p>Cette page montre la phase d’exploration, de mars à décembre 2024. Les écrans sont des documents de travail, pas le produit final.</p>
+  </div>
+</section>
+
+<section class="wrap body-section" style="border-bottom:none;">
+  <div class="bridge learned">
+  <h2>Ce que j’ai appris</h2>
+  <ul>
+    <li><strong>Définir l’offre avant les écrans.</strong> La question la plus difficile était ce qu’on proposait, pas à quoi ça ressemblait.</li>
+    <li><strong>La basse fidélité garde le débat au bon niveau.</strong> Elle permet de parler de structure et de priorités sans se perdre dans les détails.</li>
+    <li><strong>Commencer petit, prévoir la suite.</strong> Un seul public a rendu le service concret. La structure laissait de la place aux suivants.</li>
+  </ul>
+  </div>
+</section>
+
+<section class="wrap cta-row">
+  <a class="back" href="index.html">← Retour au portfolio</a>
+  <a class="btn-outline" href="case-filters.html">Projet suivant →</a>
+</section>
+
+<dialog class="lightbox" aria-label="Image agrandie">
+  <img alt="">
+  <button type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+</dialog>
+<script>
+  (function(){
+    var box = document.querySelector('.lightbox'), big = box.querySelector('img'), root = document.documentElement;
+    if (!box.showModal) return; // Older browsers keep the plain link
+    document.addEventListener('click', function(e){
+      var link = e.target.closest('a[href]');
+      if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var img = link.querySelector('img');
+      if (!img || !/\.(png|jpe?g|gif|webp)$/i.test(link.getAttribute('href'))) return;
+      e.preventDefault();
+      big.src = img.currentSrc || link.href;
+      big.alt = img.alt;
+      box.classList.toggle('wide-img', img.width > img.height);
+      if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable';
+      root.style.overflow = 'hidden';
+      box.showModal();
+    });
+    // Close on the button or anywhere outside the image; Esc is built in
+    box.addEventListener('click', function(e){ if (e.target !== big) box.close(); });
+    box.addEventListener('close', function(){ root.style.overflow = root.style.scrollbarGutter = ''; big.removeAttribute('src'); });
+  })();
+</script>
+</body>
+</html>

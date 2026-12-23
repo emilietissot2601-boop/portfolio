@@ -174,9 +174,11 @@
   .row[data-c="poppy"]:hover::before{background:var(--poppy);}
   .row[data-c="cobalt"]:hover::before{background:var(--cobalt);}
   .row[data-c="butter"]:hover::before{background:var(--butter);}
+  .row[data-c="violet"]:hover::before{background:#6A3FC4;}
   .row[data-c="poppy"]:hover{background:rgba(255,75,62,0.05);}
   .row[data-c="cobalt"]:hover{background:rgba(42,62,255,0.05);}
   .row[data-c="butter"]:hover{background:rgba(255,201,60,0.08);}
+  .row[data-c="violet"]:hover{background:rgba(106,63,196,0.08);}
   .thumb{
     width:64px; height:64px; flex:none;
     border-radius:12px;
@@ -191,6 +193,7 @@
   .row[data-c="poppy"] .thumb{background:rgba(255,75,62,0.08); border-color:rgba(255,75,62,0.4); color:var(--poppy);}
   .row[data-c="cobalt"] .thumb{background:rgba(42,62,255,0.08); border-color:rgba(42,62,255,0.4); color:var(--cobalt);}
   .row[data-c="butter"] .thumb{background:rgba(255,201,60,0.14); border-color:#B8860B; color:#B8860B;}
+  .row[data-c="violet"] .thumb{background:rgba(106,63,196,0.14); border-color:#6A3FC4; color:#6A3FC4;}
   .row .thumb.has-img{border:none; background:none; padding:0;}
   .thumb.has-img img{width:100%; height:100%; object-fit:contain; display:block;}
   .row-main{display:flex; flex-direction:column; gap:4px;}
@@ -201,6 +204,7 @@
   .row[data-c="poppy"] .code{color:var(--poppy);}
   .row[data-c="cobalt"] .code{color:var(--cobalt);}
   .row[data-c="butter"] .code{color:#B8860B;}
+  .row[data-c="violet"] .code{color:#6A3FC4;}
   .row h3{font-size:clamp(1.3rem, 2.2vw, 1.7rem); font-weight:600;}
   .row .tags{
     grid-column:1 / -1; margin-left:128px; margin-top:-10px;
@@ -368,7 +372,7 @@
     <div class="section-head reveal">
       <div>
         <p class="eyebrow">Sélection</p>
-        <h2>Trois projets, un fil conducteur</h2>
+        <h2>Quatre projets, un fil conducteur</h2>
       </div>
       <p>Descriptions et résultats sont encore des ébauches à remplacer.</p>
     </div>
@@ -403,6 +407,16 @@
         <span class="arrow">→</span>
         <p class="row-desc">Doctolib n’affichait que cinq avis Google sur une partie des profils italiens. J’ai conçu la collecte de nos propres avis vérifiés après chaque rendez-vous, à partir de ce que les patients nous ont dit d’un avis utile.</p>
         <span class="tags">Doctolib — 2026 — E-mail, push, web mobile &amp; app — Italie</span>
+      </a>
+      <a class="row" data-c="violet" href="case-nbo.html">
+        <div class="thumb" aria-hidden="true">🌱</div>
+        <div class="row-main">
+          <span class="code">04 — Nouvelles opportunités business</span>
+          <h3>Faire entrer de nouveaux services de santé dans une app pensée pour le rendez-vous</h3>
+        </div>
+        <span class="arrow">→</span>
+        <p class="row-desc">Les patients ouvrent Doctolib pour prendre rendez-vous, puis repartent. L’ambition : faire de Doctolib leur compagnon de santé. En 2024, j’ai exploré comment l’app pourrait les accompagner entre deux rendez-vous, en commençant par les parents d’enfants de 0 à 3 ans.</p>
+        <span class="tags">Doctolib — 2024 — App mobile — Exploration et prototype</span>
       </a>
     </div>
   </div>

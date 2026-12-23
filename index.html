@@ -174,9 +174,11 @@
   .row[data-c="poppy"]:hover::before{background:var(--poppy);}
   .row[data-c="cobalt"]:hover::before{background:var(--cobalt);}
   .row[data-c="butter"]:hover::before{background:var(--butter);}
+  .row[data-c="violet"]:hover::before{background:#6A3FC4;}
   .row[data-c="poppy"]:hover{background:rgba(255,75,62,0.05);}
   .row[data-c="cobalt"]:hover{background:rgba(42,62,255,0.05);}
   .row[data-c="butter"]:hover{background:rgba(255,201,60,0.08);}
+  .row[data-c="violet"]:hover{background:rgba(106,63,196,0.08);}
   .thumb{
     width:64px; height:64px; flex:none;
     border-radius:12px;
@@ -191,6 +193,7 @@
   .row[data-c="poppy"] .thumb{background:rgba(255,75,62,0.08); border-color:rgba(255,75,62,0.4); color:var(--poppy);}
   .row[data-c="cobalt"] .thumb{background:rgba(42,62,255,0.08); border-color:rgba(42,62,255,0.4); color:var(--cobalt);}
   .row[data-c="butter"] .thumb{background:rgba(255,201,60,0.14); border-color:#B8860B; color:#B8860B;}
+  .row[data-c="violet"] .thumb{background:rgba(106,63,196,0.14); border-color:#6A3FC4; color:#6A3FC4;}
   .row .thumb.has-img{border:none; background:none; padding:0;}
   .thumb.has-img img{width:100%; height:100%; object-fit:contain; display:block;}
   .row-main{display:flex; flex-direction:column; gap:4px;}
@@ -201,6 +204,7 @@
   .row[data-c="poppy"] .code{color:var(--poppy);}
   .row[data-c="cobalt"] .code{color:var(--cobalt);}
   .row[data-c="butter"] .code{color:#B8860B;}
+  .row[data-c="violet"] .code{color:#6A3FC4;}
   .row h3{font-size:clamp(1.3rem, 2.2vw, 1.7rem); font-weight:600;}
   .row .tags{
     grid-column:1 / -1; margin-left:128px; margin-top:-10px;
@@ -368,7 +372,7 @@
     <div class="section-head reveal">
       <div>
         <p class="eyebrow">Selected work</p>
-        <h2>Three projects, one thread</h2>
+        <h2>Four projects, one thread</h2>
       </div>
       <p>Descriptions and results are still drafts to be replaced.</p>
     </div>
@@ -403,6 +407,16 @@
         <span class="arrow">→</span>
         <p class="row-desc">Doctolib only showed five Google reviews on a fraction of Italian profiles. I designed how we collect our own verified reviews after each appointment, based on what patients told us makes a review useful.</p>
         <span class="tags">Doctolib — 2026 — Email, push, mobile web &amp; app — Italy</span>
+      </a>
+      <a class="row" data-c="violet" href="case-nbo.html">
+        <div class="thumb" aria-hidden="true">🌱</div>
+        <div class="row-main">
+          <span class="code">04 — New business opportunities</span>
+          <h3>Adding new health services to an app built for booking</h3>
+        </div>
+        <span class="arrow">→</span>
+        <p class="row-desc">Patients open Doctolib to book an appointment, then leave. The ambition: make Doctolib their health companion. In 2024, I explored how the app could support them between appointments, starting with parents of children aged 0 to 3.</p>
+        <span class="tags">Doctolib — 2024 — Mobile app — Exploration and prototype</span>
       </a>
     </div>
   </div>
