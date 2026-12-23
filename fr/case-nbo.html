@@ -224,6 +224,17 @@
   .stats.tested{border-bottom:none; padding:28px 0 4px;}
   .stats.three{grid-template-columns:repeat(3,1fr);}
   @media (max-width:760px){ .stats.three{grid-template-columns:1fr;} .stats.three .stat{border-left:none; padding-left:0;} }
+  /* Design studio focus */
+  .studio{margin:0; padding:0 0 0; list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; counter-reset:st;}
+  .body-section ol.studio{padding:0; margin-top:20px; max-width:none;}
+  .studio li{counter-increment:st; border-top:3px solid var(--accent); padding-top:14px; font-size:0.86rem; line-height:1.5; color:var(--ink-soft);}
+  .studio b{display:block; color:var(--ink); font-size:0.95rem; line-height:1.35; font-weight:600;}
+  .studio b::before{content:counter(st) ". ";}
+  .studio time{display:block; margin:4px 0 8px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; font-weight:600; color:var(--accent);}
+  .rules{margin-top:32px; padding:24px 28px; border-radius:16px; background:rgba(106,63,196,0.08);}
+  .rules .k{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .rules h3{margin:8px 0 6px;} .rules p{margin:0; font-size:0.92rem;}
+  @media (max-width:760px){ .body-section ol.studio{grid-template-columns:1fr; gap:20px;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -319,6 +330,31 @@
       <figcaption><span class="label after">Accepter</span>Rien n’est partagé sans un choix clair.</figcaption>
       <a class="screen" href="../assets/nbo/partner-consent.png"><img src="../assets/nbo/partner-consent.png" width="375" height="812" loading="lazy" alt="Demande de partage de données basse fidélité, avec accepter ou refuser"></a>
     </figure>
+  </div>
+</section>
+
+<section class="wrap body-section" id="design-studio">
+  <p class="eyebrow when">Mai 2024 · Focus</p>
+  <h2>Le design studio que j’ai animé</h2>
+  <p>Avant d’aller plus loin, j’ai réuni produit, design, tech et parents pendant un après-midi. L’objectif : imaginer un service qui aide les parents à gérer la santé de leur enfant et à obtenir une aide rapide, et repartir avec une solution basse fidélité par groupe, à tester avec des utilisateurs.</p>
+  <div class="stats tested">
+    <div class="stat"><div class="n">4 h 30</div><div class="l">des premiers enseignements au vote final</div></div>
+    <div class="stat"><div class="n">16</div><div class="l">participants, côté produit, design et tech</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">groupes en parallèle, dont un que j’ai accompagné</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">parent dans chaque groupe, pour rester proche du quotidien</div></div>
+  </div>
+  <h3>Le déroulé de l’après-midi</h3>
+  <ol class="studio">
+    <li><b>S’inspirer</b><time>50 min</time>Résultats de recherche, témoignages de trois parents et benchmark d’apps de santé.</li>
+    <li><b>Dessiner seul</b><time>10 min</time>Chacun dessine d’abord, pour que les plus discrets comptent aussi.</li>
+    <li><b>Améliorer à deux</b><time>2 × 15 min</time>On dessine en binôme, avec une revue entre les tours.</li>
+    <li><b>Construire en groupe</b><time>30 min</time>Un premier vote, puis une solution commune par groupe.</li>
+    <li><b>Présenter et voter</b><time>40 min</time>Chaque groupe partage son idée, et tout le monde vote.</li>
+  </ol>
+  <div class="rules">
+    <div class="k">Trois règles</div>
+    <h3>Tout le monde peut dessiner. Chaque idée compte. On a le droit de voler des idées.</h3>
+    <p>Le but : aider ceux qui ne dessinent jamais à participer.</p>
   </div>
 </section>
 

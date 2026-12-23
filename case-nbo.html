@@ -224,6 +224,17 @@
   .stats.tested{border-bottom:none; padding:28px 0 4px;}
   .stats.three{grid-template-columns:repeat(3,1fr);}
   @media (max-width:760px){ .stats.three{grid-template-columns:1fr;} .stats.three .stat{border-left:none; padding-left:0;} }
+  /* Design studio focus */
+  .studio{margin:0; padding:0 0 0; list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; counter-reset:st;}
+  .body-section ol.studio{padding:0; margin-top:20px; max-width:none;}
+  .studio li{counter-increment:st; border-top:3px solid var(--accent); padding-top:14px; font-size:0.86rem; line-height:1.5; color:var(--ink-soft);}
+  .studio b{display:block; color:var(--ink); font-size:0.95rem; line-height:1.35; font-weight:600;}
+  .studio b::before{content:counter(st) ". ";}
+  .studio time{display:block; margin:4px 0 8px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; font-weight:600; color:var(--accent);}
+  .rules{margin-top:32px; padding:24px 28px; border-radius:16px; background:rgba(106,63,196,0.08);}
+  .rules .k{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+  .rules h3{margin:8px 0 6px;} .rules p{margin:0; font-size:0.92rem;}
+  @media (max-width:760px){ .body-section ol.studio{grid-template-columns:1fr; gap:20px;} }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2316152B'%3E%3Crect x='10' y='10' width='80' height='14'/%3E%3Crect x='10' y='10' width='14' height='80'/%3E%3Crect x='10' y='44' width='48' height='14'/%3E%3Crect x='10' y='76' width='48' height='14'/%3E%3Crect x='63' y='10' width='14' height='80'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -319,6 +330,31 @@
       <figcaption><span class="label after">Agree</span>Nothing is shared without a clear choice.</figcaption>
       <a class="screen" href="assets/nbo/partner-consent.png"><img src="assets/nbo/partner-consent.png" width="375" height="812" loading="lazy" alt="Low-fidelity data sharing request with I accept and I refuse buttons"></a>
     </figure>
+  </div>
+</section>
+
+<section class="wrap body-section" id="design-studio">
+  <p class="eyebrow when">May 2024 · Focus</p>
+  <h2>The design studio I facilitated</h2>
+  <p>Before going further, I brought product, design, engineering and parents together for an afternoon. The goal: imagine a service that helps parents manage their child’s health and get quick support, and leave with one low-fidelity solution per group to test with users.</p>
+  <div class="stats tested">
+    <div class="stat"><div class="n">4h30</div><div class="l">from the first insights to the final vote</div></div>
+    <div class="stat"><div class="n">16</div><div class="l">participants, from product, design and engineering</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">groups working in parallel, one of them led by me</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">parent in each group, to keep ideas close to real life</div></div>
+  </div>
+  <h3>How the afternoon worked</h3>
+  <ol class="studio">
+    <li><b>Get inspired</b><time>50 min</time>Research insights, stories from three parents and a benchmark of health apps.</li>
+    <li><b>Sketch alone</b><time>10 min</time>Everyone draws first, so quieter voices count too.</li>
+    <li><b>Improve in pairs</b><time>2 × 15 min</time>Pairs sketch together, with a review between rounds.</li>
+    <li><b>Build as a group</b><time>30 min</time>A first vote, then one shared solution per group.</li>
+    <li><b>Present and vote</b><time>40 min</time>Each group shares its idea, and everyone votes.</li>
+  </ol>
+  <div class="rules">
+    <div class="k">Three rules</div>
+    <h3>Anyone can sketch. Every idea matters. Stealing ideas is encouraged.</h3>
+    <p>The aim: help people who never draw to take part.</p>
   </div>
 </section>
 
