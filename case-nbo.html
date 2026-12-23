@@ -213,6 +213,10 @@
   .when{margin:0 0 10px;}
   .map{margin-top:40px;} .map .label{text-align:left; margin-bottom:6px;} .map figcaption{margin:0 0 16px;}
   .map .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .map img{width:100%; height:auto;}
+  .tabs{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:end; margin:18px 0 20px;}
+  .tabs .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .tabs img{display:block; width:100%; height:auto;}
+  .tabs dl{margin:0; font-size:0.86rem; line-height:1.45;} .tabs dt{font-weight:600; color:var(--ink);} .tabs dd{margin:0 0 10px; color:var(--ink-soft);} .tabs dd:last-child{margin-bottom:0;}
+  .tabs .new{color:var(--accent);}
   .body-section .pros{list-style:none; padding:0;}
   .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
   .bridge.learned ul{color:var(--ink);}
@@ -462,11 +466,19 @@
     <div class="card">
       <div class="k">Option A</div>
       <h3>Spread across existing tabs</h3>
+      <div class="tabs">
+        <a class="screen" href="assets/nbo/nav-a.png"><img src="assets/nbo/nav-a.png" width="375" height="948" loading="lazy" alt="Homepage with five tabs: Home, Appointments, Health, Discussions, Account"></a>
+        <dl><dt>Home</dt><dd>A card for parents</dd><dt>Health</dt><dd>Tools and articles</dd><dt>Discussions</dt><dd>Doctors’ messages and expert chat</dd></dl>
+      </div>
       <ul class="pros"><li>+ The easiest way to start</li><li>+ Information is always shown in context</li><li>− Some sections quickly become crowded</li><li>− The service is hard to discover</li></ul>
     </div>
     <div class="card">
       <div class="k">Option B</div>
       <h3>A dedicated “Parents” tab</h3>
+      <div class="tabs">
+        <a class="screen" href="assets/nbo/nav-b.png"><img src="assets/nbo/nav-b.png" width="375" height="948" loading="lazy" alt="The same homepage with a Childcare tab. The account moves to the top right."></a>
+        <dl><dt>Home</dt><dd>A card for parents</dd><dt>Health</dt><dd>Tools and articles</dd><dt>Discussions</dt><dd>Doctors’ messages and expert chat</dd><dt class="new">Childcare (new)</dt><dd>Everything about the baby: chat, tools and articles</dd><dt>Account</dt><dd>Moves to the top of the page</dd></dl>
+      </div>
       <ul class="pros"><li>+ The service is highly visible</li><li>+ The tab can grow with the offer</li><li>− Several entry points for the same content</li><li>− Lost space for users who don’t need the service</li></ul>
     </div>
   </div>

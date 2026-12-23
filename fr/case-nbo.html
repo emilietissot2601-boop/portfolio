@@ -213,6 +213,10 @@
   .when{margin:0 0 10px;}
   .map{margin-top:40px;} .map .label{text-align:left; margin-bottom:6px;} .map figcaption{margin:0 0 16px;}
   .map .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .map img{width:100%; height:auto;}
+  .tabs{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:end; margin:18px 0 20px;}
+  .tabs .screen{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff;} .tabs img{display:block; width:100%; height:auto;}
+  .tabs dl{margin:0; font-size:0.86rem; line-height:1.45;} .tabs dt{font-weight:600; color:var(--ink);} .tabs dd{margin:0 0 10px; color:var(--ink-soft);} .tabs dd:last-child{margin-bottom:0;}
+  .tabs .new{color:var(--accent);}
   .body-section .pros{list-style:none; padding:0;}
   .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
   .bridge.learned ul{color:var(--ink);}
@@ -462,11 +466,19 @@
     <div class="card">
       <div class="k">Option A</div>
       <h3>Répartir dans les onglets existants</h3>
+      <div class="tabs">
+        <a class="screen" href="../assets/nbo/nav-a.png"><img src="../assets/nbo/nav-a.png" width="375" height="948" loading="lazy" alt="Accueil avec cinq onglets&nbsp;: Accueil, Rendez-vous, Santé, Discussions, Compte"></a>
+        <dl><dt>Accueil</dt><dd>Une carte pour les parents</dd><dt>Santé</dt><dd>Outils et articles</dd><dt>Discussions</dt><dd>Messages des médecins et chat avec les experts</dd></dl>
+      </div>
       <ul class="pros"><li>+ Le plus simple pour démarrer</li><li>+ L’information s’affiche toujours en contexte</li><li>− Certaines sections se remplissent vite</li><li>− Le service est difficile à découvrir</li></ul>
     </div>
     <div class="card">
       <div class="k">Option B</div>
       <h3>Un onglet dédié « Parents »</h3>
+      <div class="tabs">
+        <a class="screen" href="../assets/nbo/nav-b.png"><img src="../assets/nbo/nav-b.png" width="375" height="948" loading="lazy" alt="Le même accueil avec un onglet Childcare. Le compte passe en haut à droite."></a>
+        <dl><dt>Accueil</dt><dd>Une carte pour les parents</dd><dt>Santé</dt><dd>Outils et articles</dd><dt>Discussions</dt><dd>Messages des médecins et chat avec les experts</dd><dt class="new">Childcare (nouveau)</dt><dd>Tout sur le bébé&nbsp;: chat, outils et articles</dd><dt>Compte</dt><dd>Passe en haut de la page</dd></dl>
+      </div>
       <ul class="pros"><li>+ Le service est très visible</li><li>+ L’onglet peut évoluer avec l’offre</li><li>− Plusieurs accès au même contenu</li><li>− De la place perdue pour ceux qui n’ont pas besoin du service</li></ul>
     </div>
   </div>
