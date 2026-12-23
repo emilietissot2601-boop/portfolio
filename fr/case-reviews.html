@@ -154,6 +154,10 @@
   .bridge p{color:rgba(251,247,239,0.85) !important; max-width:680px; margin-top:12px;}
   .bridge ul{margin:14px 0 0; padding-left:20px; color:rgba(251,247,239,0.85); max-width:680px;}
 
+  .bridge.learned{margin-top:0; background:var(--butter); color:var(--ink);}
+  .bridge.learned ul{color:var(--ink);}
+  .bridge.learned li + li{margin-top:8px;}
+
   .cta-row{
     padding-top:56px; padding-bottom:56px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
   }
@@ -471,12 +475,14 @@
 </section>
 
 <section class="wrap body-section" style="border-bottom:none;">
+  <div class="bridge learned">
   <h2>Ce que j’ai appris</h2>
   <ul>
     <li><strong>La collecte est aussi un sujet de design.</strong> Ce qu’on demande, et quand, décide de ce qu’on pourra montrer ensuite.</li>
     <li><strong>La confiance vient de la preuve.</strong> Les patients se soucient moins du nombre d’avis que de savoir qu’ils sont réels.</li>
     <li><strong>Concevoir pour les deux côtés.</strong> Sans les praticiens, il n’y a pas d’avis à montrer.</li>
   </ul>
+  </div>
 </section>
 
 <section class="wrap cta-row">
